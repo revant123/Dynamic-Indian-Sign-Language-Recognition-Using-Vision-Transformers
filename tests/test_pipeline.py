@@ -86,7 +86,8 @@ def test_temporal_head_shapes_and_attention():
         assert out.shape == (3, 5)
         if kind == "transformer":
             assert att.shape == (3, 16)
-            assert torch.allclose(att.sum(-1) <= 1.0 + 1e-5, torch.ones(3, dtype=torch.bool))
+            # CLS-to-frame weights: non-negative, and sum to <= 1 (the rest is CLS attending to itself)
+            assert bool((att >= 0).all()) and bool((att.sum(-1) <= 1.0 + 1e-5).all())
 
 
 def test_full_two_stage_pipeline(ws, tmp_path):
