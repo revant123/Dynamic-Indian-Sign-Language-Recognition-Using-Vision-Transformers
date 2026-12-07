@@ -1,0 +1,224 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+
+% Placeholder for numbers that will come from the Colab runs (results/results_table.tex).
+\newcommand{\tbd}{\textcolor{red}{\textbf{TBD}}}
+\newcommand{\note}[1]{\textcolor{blue}{[#1]}}
+
+\begin{document}
+
+\title{Dynamic Indian Sign Language Recognition with a Data-Efficient Vision Transformer and Temporal Attention under Leakage-Free Evaluation}
+
+\author{
+\IEEEauthorblockN{Arin Dhakar, Vishwaroop Singh, R. L. Jasmine}
+\IEEEauthorblockA{Department of Computing Technologies, School of Computing\\
+SRM Institute of Science and Technology, Kattankulathur, Chennai, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Most Indian Sign Language (ISL) words are dynamic: their meaning lies in how the hands move, not in a single handshape. The strongest published results on the INCLUDE benchmark come from models that see only skeleton keypoints, while the one Vision Transformer (ViT) study on Indian signs we found classifies static images. We study whether an appearance-based ViT, given a lightweight temporal model, can recognise dynamic ISL words, and how its accuracy holds up under strict evaluation. Our system samples 16 frames uniformly from each video, crops the signer using pose landmarks, encodes each frame with an ImageNet-pretrained DeiT-Small, and classifies the sequence of frame embeddings with a two-layer temporal transformer. Everything is trained on a single free Colab GPU. On INCLUDE-50 with video-level splits, the model reaches \tbd\% top-1 accuracy (\tbd\% top-5), against \tbd\% for a ResNet-18 baseline and \tbd\% for order-blind averaging of the same frame features. We further quantify how much a random frame-level split inflates accuracy (\tbd{} points), report accuracy on signers unseen during training (\tbd\%), and visualise where the model attends. The pipeline is deployed as a real-time webcam application that samples its input window by time to match training.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Indian Sign Language, sign language recognition, Vision Transformer, DeiT, temporal attention, data leakage, signer-independent evaluation
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Indian Sign Language is a complete language with its own grammar, syntax and vocabulary, used by over 5 million deaf people in India~\cite{sridhar2020include}. Interpreters are in short supply~\cite{joshi2024isign}, so automatic recognition of ISL could help in places where none is available, such as hospital counters, banks and classrooms. Yet ISL has far fewer public resources than American or Chinese Sign Language. The first large public ISL word dataset, INCLUDE, appeared only in 2020~\cite{sridhar2020include}.
+
+Recognising ISL \emph{words} is harder than recognising fingerspelled alphabets because most word signs are defined by motion over time. A classifier that looks at one image cannot tell apart signs that share a handshape but differ in movement. Our own earlier prototype hit exactly this limit: a CNN on single images handled 24 static alphabets but had to exclude J and Z, which need motion.
+
+Two lines of work dominate dynamic ISL recognition. \emph{Pose-based} models reduce each frame to body and hand keypoints and model their trajectories with recurrent, transformer or graph networks~\cite{sridhar2020include,selvaraj2022openhands,patra2024hwgat}. These are accurate and cheap, but they discard hand texture and facial cues, and they inherit the failures of the pose estimator: Patra et al.\ note that single-view pose estimation gives inconsistent keypoints, especially for the hands, under motion blur, occlusion and low resolution~\cite{patra2024hwgat}. \emph{Appearance-based} transformers, which see the actual image, have been applied to Indian signs only for static images~\cite{kothadiya2023signformer}. Video transformers that do model motion appearance-wise~\cite{brettmann2025barriers} need GPUs that are out of reach for many student and low-resource settings.
+
+This paper asks how far an appearance-based, data-efficient ViT can go on dynamic ISL when trained on free hardware and evaluated strictly. Our contributions are:
+\begin{enumerate}
+\item A two-stage model for dynamic ISL words: an ImageNet-pretrained DeiT-Small~\cite{touvron2021deit} frame encoder followed by a two-layer temporal transformer over 16 frame embeddings, trainable end to end on one free Colab T4 GPU.
+\item A leakage-free pipeline: splits are fixed per video before any frame is extracted, and model selection uses held-out validation videos only. We measure how much a random frame-level split, common in image-based sign recognition, inflates accuracy.
+\item Controlled ablations on INCLUDE-50: ViT vs CNN encoders, temporal attention vs averaging vs a recurrent head, 8 vs 16 frames, signer crop vs centre crop, and DeiT-Small vs DeiT-Tiny for speed. We also evaluate on signers unseen in training, and visualise spatial and temporal attention.
+\item A real-time webcam deployment whose input window is sampled by timestamp, so live clips match the temporal statistics of training clips.
+\end{enumerate}
+
+%======================================================================
+\section{Related Work}
+%======================================================================
+\subsection{ISL datasets and recognition}
+INCLUDE contains 0.27 million frames across 4,287 videos over 263 word signs from 15 categories~\cite{sridhar2020include}. Its best reported model, which uses a pretrained feature extractor and encoder and trains only a decoder, reaches 94.5\% on the 50-sign subset INCLUDE-50 and 85.6\% on the full set~\cite{sridhar2020include}. Patra et al.\ released FDMSE-ISL, with 2,002 signs in 40,033 videos by 20 deaf signers, and a skeleton-based Hierarchical Windowed Graph Attention Network (HWGAT) that reports 97.67\% top-1 on INCLUDE~\cite{patra2024hwgat}. iSign provides over 118k ISL video--sentence pairs for sentence-level processing~\cite{joshi2024isign}. Badhe and Kulkarni combine CNN frame features with a transformer temporal encoder on a 22-class set of 1,100 videos~\cite{badhe2025hybrid}.
+
+\subsection{Pose-based recognition}
+OpenHands standardises on pose keypoints extracted with MediaPipe Holistic~\cite{zhang2020mediapipe,bazarevsky2020blazepose}, releases four pose-based models (LSTM, BERT, ST-GCN, SL-GCN) across six sign languages including Indian, and shows that self-supervised pretraining on Indian sign data helps~\cite{selvaraj2022openhands}. On INCLUDE, HWGAT's comparison table reports 96.57\% for SL-GCN and 96.69\% for ST-GCN~\cite{patra2024hwgat}. The common limitation of these methods is the input: keypoints cannot encode fine finger configuration or appearance, and they fail when the pose estimator does.
+
+\subsection{Transformers for images, video and signs}
+ViT splits an image into $16\times16$ patches and applies self-attention between all patches from the first layer~\cite{dosovitskiy2021vit}. It needs very large pretraining corpora to beat CNNs. DeiT reaches 79.8\% ImageNet top-1 with a 22M-parameter model trained on ImageNet-1k alone~\cite{touvron2021deit}, which makes it a natural choice for small datasets. SIGNFORMER applies a ViT encoder with four self-attention layers to static Indian sign images and reports 99.29\% accuracy~\cite{kothadiya2023signformer}, but by design cannot model motion. For word-level ASL, video transformers outperform 3D CNNs: fine-tuned VideoMAE~\cite{tong2022videomae} reaches 75.58\% top-1 on WLASL100 against 65.89\% for I3D~\cite{brettmann2025barriers,li2020wlasl}. Joint space--time models such as TimeSformer~\cite{bertasius2021timesformer} are, however, expensive to train. Our factorised design (a frame encoder, then a small temporal transformer over CLS embeddings) trades some modelling power for a much lower compute cost.
+
+\subsection{Evaluation pitfalls}
+Frames of one clip are near-duplicates. If frames, rather than videos, are split at random, test frames have near-copies in the training set. Signer overlap between partitions inflates results in a similar way: Pal et al.\ show that benchmarks with signer overlap give overly positive estimates that do not generalise~\cite{pal2023signeroverlap}. Signer-independent splits address this. MS-ASL derived signer identities from face embeddings for exactly this purpose~\cite{joze2019msasl}. We adopt video-level splits throughout, measure the effect of a frame-level split directly, and add a signer-independent test.
+
+%======================================================================
+\section{Method}
+%======================================================================
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.1cm, text width=2.15cm, fill=blue!4},
+  core/.style={box, fill=orange!15},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (v) {ISL video\\(one word sign)};
+\node[box, right=0.35cm of v] (s) {Uniform sampling\\$T=16$ frames};
+\node[box, right=0.35cm of s] (c) {Pose-guided\\signer crop,\\$224\times224$};
+\node[core, right=0.35cm of c] (e) {DeiT-Small\\(shared, per frame)\\CLS $\in\mathbb{R}^{384}$};
+\node[core, right=0.35cm of e] (t) {Temporal\\transformer\\(2 layers)};
+\node[box, right=0.35cm of t] (p) {Softmax over\\$C$ signs $\rightarrow$ text};
+\foreach \a/\b in {v/s,s/c,c/e,e/t,t/p} \draw[arr] (\a) -- (\b);
+\node[font=\scriptsize, below=0.12cm of e, text width=2.3cm, align=center] {Stage 1: fine-tuned on single frames};
+\node[font=\scriptsize, below=0.12cm of t, text width=2.4cm, align=center] {Stage 2: trained on cached features};
+\end{tikzpicture}
+\caption{Overview. Frames are sampled before any learning takes place, and splits are fixed per video, so no clip contributes to both training and testing.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Problem formulation}
+Given a video $V=\{I_1,\dots,I_N\}$ of one isolated sign, predict its label $y\in\{1,\dots,C\}$. Fig.~\ref{fig:pipeline} summarises the system.
+
+\subsection{Frame sampling and signer crop}
+We select $T=16$ frame indices spread uniformly over the clip, trimming a fraction $\tau=0.05$ at each end where the hands are usually at rest:
+\begin{equation}
+n_t=\operatorname{round}\!\Big(a+\tfrac{t-1}{T-1}\,(b-a)\Big),\quad t=1,\dots,T,
+\end{equation}
+where $a=\lfloor\tau(N{-}1)\rfloor$ and $b=\lceil(1{-}\tau)(N{-}1)\rceil$. Uniform sampling normalises signing speed: every clip is represented by the same number of frames regardless of duration. We run the MediaPipe BlazePose model~\cite{bazarevsky2020blazepose} on a subset of the sampled frames and take the union of visible upper-body landmarks (face, shoulders, elbows, wrists, hands, hips) over all of them. A square box around this union, with a 15\% margin, defines a \emph{single crop per video}. A fixed box avoids frame-to-frame jitter that the temporal model could mistake for motion. If no person is detected we fall back to a centre crop and log it. Crops are resized to $224\times224$.
+
+\subsection{Frame encoder}
+Each frame $x_t$ is split into $14\times14=196$ patches of $16\times16$ pixels, linearly embedded, prefixed with a learnable CLS token, and processed by the 12 transformer blocks of DeiT-Small (embedding width $D=384$, 6 heads, 21.7M parameters)~\cite{touvron2021deit}. Self-attention relates every patch to every other patch from the first block, so relations between the two hands, and between hands and face, can be modelled directly~\cite{dosovitskiy2021vit}. The final CLS state gives the frame embedding $f_t=E_\theta(x_t)\in\mathbb{R}^{D}$. We use the non-distilled DeiT-Small weights, so no teacher network is needed.
+
+\subsection{Temporal head}
+The sequence $F=[f_1,\dots,f_T]$ is layer-normalised, prefixed with a learnable token $z_0$, and given learned positional embeddings $P\in\mathbb{R}^{(T+1)\times D}$:
+\begin{align}
+Z^{(0)}&=[z_0;\,\mathrm{LN}(f_1);\dots;\mathrm{LN}(f_T)]+P,\\
+Z'^{(l)}&=Z^{(l-1)}+\mathrm{MHSA}\big(\mathrm{LN}(Z^{(l-1)})\big),\\
+Z^{(l)}&=Z'^{(l)}+\mathrm{MLP}\big(\mathrm{LN}(Z'^{(l)})\big),\quad l=1,2,\\
+\hat{y}&=\mathrm{softmax}\big(W\,\mathrm{LN}(Z^{(2)}_0)\big).
+\end{align}
+We use 6 heads, an MLP ratio of 2 and dropout 0.2 (2.4M parameters). Unlike averaging, the positional embeddings make the head sensitive to frame \emph{order}, which is what separates signs that share handshapes but differ in movement direction. The last layer's attention from $z_0$ to each frame indicates which moments of the sign the decision relies on.
+
+\subsection{Two-stage training}
+\emph{Stage 1} fine-tunes DeiT-Small as a frame classifier: every frame inherits its video's label, and the training loss is label-smoothed cross-entropy. \emph{Stage 2} freezes the encoder, caches $F$ for every video, and trains the temporal head on the cached features. This takes minutes instead of hours and lets us compare temporal heads cheaply on identical features. Because the encoder has fitted the clean training frames, their features are easier than those of test videos. To narrow this gap we also cache $K=4$ augmented passes over each training video, and apply feature-space temporal augmentation (random frame replacement, $\pm15\%$ speed change, Gaussian noise).
+
+\subsection{Real-time inference}
+In training, the 16 frames of a clip span the whole sign, about two to three seconds. A naive buffer of the last 16 webcam frames would span about 0.5\,s at 30 fps and present motion at the wrong speed. Our server instead keeps the last 2.5\,s of timestamped frames and samples 16 of them uniformly \emph{by time}. Frames are preprocessed exactly as in training, are never mirrored (mirroring would swap the dominant hand), and pass through a motion-energy gate. A word is emitted only after it wins two consecutive predictions above a confidence threshold.
+
+%======================================================================
+\section{Experimental Setup}
+%======================================================================
+\subsection{Data and splits}
+We use INCLUDE-50 with its official train/test partition of 766 training and 192 test videos~\cite{sridhar2020include}. Since INCLUDE provides no validation set, we hold out a stratified 10\% of each class's training videos for model selection, as HWGAT also did~\cite{patra2024hwgat}. The test set is used once. All splits are assigned per video before frame extraction. For the \emph{unseen-signer} protocol, we first label signer identities, since the released metadata has none: face-crop embeddings are clustered and the clusters are verified manually. All videos of the held-out signer(s) then form the test set. \note{fill in: number of signers found, held-out signer(s), split sizes.}
+
+\subsection{Implementation}
+Stage 1: AdamW, learning rate $5\times10^{-5}$ for the backbone and $10\times$ that for the new head, weight decay 0.05, cosine schedule with one warm-up epoch, label smoothing 0.1, stochastic depth 0.1, batch 64, up to 15 epochs with early stopping (patience 5) on validation video accuracy, fp16 mixed precision, and gradient clipping at 1.0. Augmentation: random resized crop (scale 0.75--1), rotation up to $\pm10^\circ$, translation up to 5\%, and colour jitter, applied with identical parameters to all frames of a clip. There is \emph{no horizontal flip}, because flipping swaps the dominant hand and can change a sign's meaning. Stage 2: AdamW with a one-cycle schedule (peak $5\times10^{-4}$), batch 32, up to 150 epochs with early stopping (patience 30). Hardware: one NVIDIA T4 (16\,GB) on free Google Colab. Code: PyTorch and timm.
+
+\subsection{Baselines and metrics}
+Frame encoders: ResNet-18~\cite{he2016resnet} (ImageNet-pretrained, 11.2M parameters), a small two-layer CNN at $64\times64$ in the style of our earlier prototype (0.3M), DeiT-Tiny (5.5M) and DeiT-Small (21.7M). Temporal heads: mean pooling (order-blind), a bidirectional GRU, and our transformer. We report video-level top-1 and top-5 accuracy and macro-F1. The main configuration is repeated over three seeds (mean $\pm$ std). Published INCLUDE-50 and INCLUDE results are listed for context only, since they use different input modalities and, for INCLUDE, the full 263-sign set.
+
+\subsection{Leakage experiment}
+We train the identical DeiT-Small frame model twice: once on our video-level split, and once on a random 80/20 split of all frames, in which the test frames' source videos also contribute training frames. The difference in reported accuracy measures the inflation caused by frame-level splitting.
+
+%======================================================================
+\section{Results}
+%======================================================================
+\note{All numbers below are placeholders until the Colab runs finish. \texttt{collect\_results.py} writes them to \texttt{results/}.}
+
+\begin{table}[t]
+\centering
+\caption{INCLUDE-50 test results (video-level split).}
+\label{tab:main}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Encoder & Temporal head & Top-1 & Top-5 & Macro-F1 \\
+\midrule
+Small CNN ($64^2$) & mean & \tbd & \tbd & \tbd \\
+ResNet-18 & transformer & \tbd & \tbd & \tbd \\
+DeiT-Tiny & transformer & \tbd & \tbd & \tbd \\
+DeiT-Small & mean & \tbd & \tbd & \tbd \\
+DeiT-Small & GRU & \tbd & \tbd & \tbd \\
+\textbf{DeiT-Small} & \textbf{transformer} & \tbd & \tbd & \tbd \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Published, for context (different modality / subset)}}\\
+INCLUDE best~\cite{sridhar2020include} & -- & 94.5 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Ablations with DeiT-Small (top-1, \%).}
+\label{tab:ablation}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Configuration & Top-1 \\
+\midrule
+Full model (crop, 16 frames, transformer head) & \tbd \\
+\quad centre crop instead of signer crop & \tbd \\
+\quad 8 frames instead of 16 & \tbd \\
+\quad mean pooling instead of temporal transformer & \tbd \\
+\quad no augmented feature views & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Evaluation protocol matters (DeiT-Small).}
+\label{tab:leak}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Protocol & Frame top-1 & Video top-1 \\
+\midrule
+Random frame split (leaky) & \tbd & -- \\
+Video-level split (ours) & \tbd & \tbd \\
+Unseen signer & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main comparison}
+\note{Discuss Table~\ref{tab:main}: ViT vs CNN encoders at similar budgets; how close the appearance-based model comes to pose-based results; which signs are confused (from \texttt{confused\_pairs} in results.json).}
+
+\subsection{Does temporal modelling help?}
+\note{Transformer vs mean vs GRU on identical features. Name the sign pairs the temporal head fixes that averaging gets wrong.}
+
+\subsection{Leakage and generalisation}
+\note{Report inflation = random-split accuracy $-$ video-split accuracy (Table~\ref{tab:leak}), and the drop on unseen signers.}
+
+\subsection{What the model attends to}
+\note{Insert 2 figures from \texttt{islvit.explain}: one correct, one error, with attention-rollout overlays and the temporal attention bar.}
+
+\subsection{Real-time performance}
+\note{Latency per prediction (ms) for DeiT-Small vs DeiT-Tiny on CPU and GPU, from the server's \texttt{latency\_ms}.}
+
+%======================================================================
+\section{Limitations and Future Work}
+%======================================================================
+INCLUDE was recorded in a controlled setting by a small number of signers, so accuracy in the wild will be lower; the unseen-signer test measures part of this gap. Fifty signs is a proof of method, not a usable vocabulary. The same pipeline scales to all 263 INCLUDE signs and to FDMSE-ISL's 2,002~\cite{patra2024hwgat}. Our factorised design cannot model fine space--time interactions inside a frame pair the way joint video transformers do~\cite{bertasius2021timesformer,tong2022videomae}. A natural next step is to fuse our appearance stream with a pose stream: the pipeline already runs MediaPipe, and the two modalities fail in different situations. Sentence-level recognition with continuous signing is left for future work~\cite{joshi2024isign}.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+We presented a data-efficient, appearance-based approach to dynamic ISL word recognition that pairs a DeiT-Small frame encoder with a temporal transformer and runs on free hardware. We evaluated it with video-level and signer-independent splits, quantified how much frame-level splitting inflates accuracy, and deployed it in real time with a time-sampled input window. \note{One sentence of headline results.}
+
+\section*{Acknowledgment}
+We thank AI4Bharat and IIT Madras for releasing INCLUDE.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

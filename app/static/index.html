@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISL-ViT live demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f1b33; color: #eef2f8; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  h1 { grid-column: 1 / -1; font-size: 1.3rem; margin: 0; }
+  video { width: 100%; border-radius: 10px; transform: scaleX(-1); /* preview only: frames sent are NOT mirrored */ background: #000; }
+  .panel { background: #1a2a4d; border-radius: 10px; padding: 16px; }
+  .top div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .bar { height: 6px; background: #f39c32; border-radius: 3px; margin-bottom: 6px; }
+  #transcript { font-size: 1.4rem; min-height: 3rem; line-height: 1.5; }
+  #status { font-size: .85rem; opacity: .75; }
+  button { background: #f39c32; border: 0; color: #111; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-right: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Indian Sign Language → text (DeiT-Small + temporal attention)</h1>
+  <div>
+    <video id="cam" autoplay playsinline muted></video>
+    <p><button id="start">Start</button><button id="clear">Clear</button><span id="status">idle</span></p>
+  </div>
+  <div class="panel">
+    <h3>Top predictions</h3>
+    <div class="top" id="top"></div>
+    <h3>Transcript</h3>
+    <div id="transcript"></div>
+  </div>
+</main>
+<script>
+const FPS = 10;                 // 10 fps x 2.5 s window = 25 frames, server samples 16 by time
+const video = document.getElementById('cam');
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+let ws = null, timer = null;
+
+function render(res) {
+  document.getElementById('status').textContent =
+    `${res.status} · motion ${res.motion.toFixed(1)} · ${res.latency_ms ?? '-'} ms`;
+  document.getElementById('top').innerHTML = res.top.map(([w, p]) =>
+    `<div><span>${w}</span><span>${(p * 100).toFixed(0)}%</span></div><div class="bar" style="width:${p * 100}%"></div>`).join('');
+  if (res.word) document.getElementById('transcript').textContent += res.word + ' ';
+}
+
+document.getElementById('start').onclick = async () => {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+  video.srcObject = stream;
+  await video.play();
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+  ws.onmessage = (e) => render(JSON.parse(e.data));
+  ws.onopen = () => {
+    timer = setInterval(() => {
+      if (ws.readyState !== 1 || ws.bufferedAmount > 1e6) return;   // drop frames if the link is slow
+      ctx.drawImage(video, 0, 0);                                     // raw, un-mirrored frame
+      ws.send(JSON.stringify({ t: performance.timeOrigin + performance.now(),
+                               image: canvas.toDataURL('image/jpeg', 0.7) }));
+    }, 1000 / FPS);
+  };
+  ws.onclose = () => clearInterval(timer);
+};
+document.getElementById('clear').onclick = () => {
+  document.getElementById('transcript').textContent = '';
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: 'reset' }));
+};
+</script>
+</body>
+</html>
