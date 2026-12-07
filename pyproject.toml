@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "islvit"
+version = "0.1.0"
+description = "Dynamic Indian Sign Language recognition with a DeiT-Small Vision Transformer and a temporal attention head"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "timm>=0.9",
+  "opencv-python-headless>=4.8",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "matplotlib",
+  "tqdm",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+crop = ["mediapipe>=0.10"]
+app = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
