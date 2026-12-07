@@ -27,13 +27,13 @@ import torch
 def _face_crop(img_bgr: np.ndarray, detector) -> np.ndarray | None:
     if detector is None:
         return None
-    res = detector.process(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB))
-    if not res.detections:
+    box = detector(img_bgr)
+    if box is None:
         return None
     h, w = img_bgr.shape[:2]
-    b = res.detections[0].location_data.relative_bounding_box
-    x0, y0 = max(0, int((b.xmin - 0.2 * b.width) * w)), max(0, int((b.ymin - 0.3 * b.height) * h))
-    x1, y1 = min(w, int((b.xmin + 1.2 * b.width) * w)), min(h, int((b.ymin + 1.2 * b.height) * h))
+    bx, by, bw, bh = box
+    x0, y0 = max(0, int((bx - 0.2 * bw) * w)), max(0, int((by - 0.3 * bh) * h))
+    x1, y1 = min(w, int((bx + 1.2 * bw) * w)), min(h, int((by + 1.2 * bh) * h))
     return img_bgr[y0:y1, x0:x1] if x1 > x0 and y1 > y0 else None
 
 
@@ -46,11 +46,9 @@ def propose(manifest: str, frames_dir: str, out_dir: str, k: int = 7,
     df = pd.read_csv(manifest)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    try:
-        import mediapipe as mp
-        detector = mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5)
-    except Exception:
-        detector = None
+    from .pose import face_detector
+    detector, _ = face_detector()
+    if detector is None:
         print("[signers] MediaPipe unavailable; clustering whole signer crops")
 
     model = timm.create_model(backbone, pretrained=pretrained, num_classes=0).eval()

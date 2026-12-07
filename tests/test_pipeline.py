@@ -189,3 +189,17 @@ def test_deit_path_explain_and_realtime(ws, tmp_path):
             if i == 24:
                 got = w.receive_json()
         assert got["status"] in {"sign", "idle"}
+
+
+def test_pose_crop_path_runs(ws, tmp_path):
+    """Extraction WITH the pose crop: must work with whichever MediaPipe API is installed
+    (or fall back to a centre crop), never crash. Synthetic clips have no person -> 'centre'."""
+    pytest.importorskip("mediapipe")
+    out = tmp_path / "crop"
+    one = ws["df"].head(2)
+    m = tmp_path / "m.csv"
+    one.to_csv(m, index=False)
+    subprocess.run([sys.executable, "-m", "islvit.data.extract_frames", "--manifest", str(m),
+                    "--video-root", str(ws["root"] / "videos"), "--out", str(out), "--workers", "2"], check=True)
+    log = pd.read_csv(out / "extract_log.csv")
+    assert log.ok.all() and set(log.crop) <= {"pose", "centre"}

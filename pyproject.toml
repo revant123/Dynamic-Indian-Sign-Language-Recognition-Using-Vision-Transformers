@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-crop = ["mediapipe>=0.10"]
+crop = ["mediapipe>=0.10.30"]
 app = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
 dev = ["pytest", "httpx"]
 
