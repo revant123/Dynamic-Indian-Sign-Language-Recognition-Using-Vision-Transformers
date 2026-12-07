@@ -62,7 +62,11 @@ tests/                    CPU smoke tests on synthetic videos
 
 ## Quick start
 
-**Colab (training):** open `notebooks/ISL_ViT_Colab.ipynb`, select a T4 GPU, and run the cells top to bottom. Checkpoints and results go to `MyDrive/islvit/`.
+**Kaggle (training, recommended):**
+1. `notebooks/kaggle_1_data_prep.ipynb`: CPU, Internet On, *Save & Run All*. It builds the manifest, downloads the INCLUDE-50 videos and extracts the frames.
+2. `notebooks/kaggle_2_train.ipynb`: GPU T4 x2, Internet On, with notebook 1's output added as input. *Save & Run All* trains every model, two at a time.
+
+**Colab (alternative):** `notebooks/ISL_ViT_Colab.ipynb`.
 
 **Local (tests and demo):**
 
