@@ -54,6 +54,7 @@ src/islvit/
   explain.py              attention rollout + temporal attention figures
   collect_results.py      all runs → results.md / .csv / LaTeX table
   realtime.py             time-based buffer, motion gate, stable word emission
+  sync.py                 Google Drive backup/restore via rclone (resumable Kaggle runs)
 app/                      FastAPI WebSocket server + browser client
 notebooks/                Colab notebook that runs every experiment
 paper/                    IEEE-format research paper (LaTeX)
@@ -66,7 +67,9 @@ tests/                    CPU smoke tests on synthetic videos
 1. `notebooks/kaggle_1_data_prep.ipynb`: CPU, Internet On, *Save & Run All*. It builds the manifest, downloads the INCLUDE-50 videos and extracts the frames.
 2. `notebooks/kaggle_2_train.ipynb`: GPU T4 x2, Internet On, with notebook 1's output added as input. *Save & Run All* trains every model, two at a time.
 
-**Colab (alternative):** `notebooks/ISL_ViT_Colab.ipynb`.
+**Google Drive backup (Kaggle):** checkpoints and results are copied to `My Drive/islvit/` every 5 minutes with rclone. If a session stops, re-running the notebook restores them, skips finished runs and resumes unfinished ones from their last epoch. Setup: run `rclone config create gdrive drive scope=drive` on your laptop, then paste the output of `rclone config show gdrive` into a Kaggle secret named `RCLONE_CONF` (details in `src/islvit/sync.py`).
+
+**Colab (alternative):** `notebooks/ISL_ViT_Colab.ipynb` (saves to Drive directly).
 
 **Local (tests and demo):**
 
