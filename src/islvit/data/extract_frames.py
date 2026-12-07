@@ -33,20 +33,17 @@ import pandas as pd
 # elbows, wrists, hand points, hips.
 SIGNING_LANDMARKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
 
-_POSE = None  # one MediaPipe object per worker process
+_POSE = None  # one MediaPipe detector per worker process: frame_bgr -> 33 (x, y, vis) or None
 
 
 def _init_worker(use_crop: bool) -> None:
     global _POSE
     if not use_crop:
         return
-    try:
-        import mediapipe as mp
-        _POSE = mp.solutions.pose.Pose(static_image_mode=True, model_complexity=1,
-                                       min_detection_confidence=0.5)
-    except Exception as e:  # mediapipe not installed or API changed
-        print(f"[extract] MediaPipe unavailable ({e}); using centre crop")
-        _POSE = None
+    from .pose import pose_detector
+    _POSE, api = pose_detector()
+    if _POSE is None:
+        print("[extract] MediaPipe unavailable; using centre crop")
 
 
 def sample_indices(n_frames: int, t: int, trim: float = 0.05) -> np.ndarray:
@@ -97,14 +94,14 @@ def signer_box(frames: list[np.ndarray], margin: float = 0.15) -> tuple[int, int
     h, w = frames[0].shape[:2]
     xs, ys = [], []
     for f in frames[:: max(1, len(frames) // 8)]:  # ~8 frames is enough for a stable box
-        res = _POSE.process(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
-        if not res.pose_landmarks:
+        lms = _POSE(f)
+        if not lms:
             continue
         for k in SIGNING_LANDMARKS:
-            lm = res.pose_landmarks.landmark[k]
-            if lm.visibility > 0.5:
-                xs.append(lm.x * w)
-                ys.append(lm.y * h)
+            x, y, vis = lms[k]
+            if vis > 0.5:
+                xs.append(x * w)
+                ys.append(y * h)
     if len(xs) < 4:
         return None
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
