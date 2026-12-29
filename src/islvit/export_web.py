@@ -18,7 +18,8 @@ import torch
 from .models.pose import FEAT_DIM, features, load_pose, prefix, trim
 from .train_pose import load_split
 
-SOURCES = {"bridgeconn": "Outside dictionary videos (a signer it never saw, {w} words)",
+SOURCES = {"isl_connect": "Real-world videos (3 Deaf signers it never saw, {w} words)",
+           "bridgeconn": "Outside dictionary videos (a signer it never saw, {w} words)",
            "webcam_a": "Outside home videos (3 people it never saw, {w} words)"}
 
 
