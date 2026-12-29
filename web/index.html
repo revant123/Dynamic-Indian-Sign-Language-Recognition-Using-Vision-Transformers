@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indian Sign Language to text</title>
-<meta name="description" content="Recognises 50 Indian Sign Language words from your camera or a video, inside your browser.">
+<meta name="description" content="Reads Indian Sign Language words, letters and numbers from your camera or a video and builds a sentence, inside your browser.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>Indian Sign Language to text</h1>
-  <p>Sign one word at a time, or upload a video of one word. Your video never leaves this device.</p>
+  <p>Sign words, letters or numbers, or upload a video. Your video never leaves this device.</p>
 </header>
 <main>
   <section class="stage" aria-label="Video">
+    <fieldset class="modes">
+      <legend>What are you signing?</legend>
+      <label><input type="radio" name="mode" value="words" checked><span>Words</span></label>
+      <label><input type="radio" name="mode" value="letters"><span>Letters A–Z</span></label>
+      <label><input type="radio" name="mode" value="numbers"><span>Numbers 0–9</span></label>
+    </fieldset>
     <div class="view" id="view">
       <video id="video" playsinline muted></video>
       <canvas id="overlay" aria-hidden="true"></canvas>
@@ -34,9 +40,15 @@
     <h2 id="topTitle">Best 3 matches</h2>
     <ol id="top" class="top" aria-labelledby="topTitle"></ol>
     <p id="topHelp" class="help" hidden>Wrong answer? Choose the right word.</p>
-    <h2>Words so far</h2>
+    <h2>Signs so far</h2>
     <p id="transcript" class="transcript">–</p>
-    <button id="clear" class="quiet">Clear words</button>
+    <h2>Sentence</h2>
+    <p id="sentence" class="sentence" aria-live="polite">Your sentence appears here.</p>
+    <div class="row">
+      <button id="speak" disabled>Speak</button>
+      <button id="undo" class="quiet" disabled>Remove last</button>
+      <button id="clear" class="quiet" disabled>Clear</button>
+    </div>
   </section>
 </main>
 <section class="about">
@@ -44,12 +56,14 @@
     <summary>How to get a good result</summary>
     <ul>
       <li>Keep your head, both shoulders and both hands in view, about 1–2 metres from the camera.</li>
-      <li>Start with your hands down, make the sign once, then lower your hands.</li>
+      <li><b>Words:</b> make the sign once, then lower your hands or hold still for a moment before the next word.</li>
+      <li><b>Letters and numbers:</b> hold each one still until it is typed. Lower your hands to start a new word.</li>
+      <li>Sign in Indian Sign Language order, such as “Yesterday, I, market, go”. The sentence is put into English order.</li>
       <li>The background does not need to be plain. Very dark rooms and harsh, washed-out light make hands hard to find.</li>
     </ul>
   </details>
   <details>
-    <summary>The 50 words it knows</summary>
+    <summary>The <span id="count"></span> words it knows</summary>
     <p id="words"></p>
   </details>
   <details>
