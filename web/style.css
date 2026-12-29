@@ -1,4 +1,4 @@
-/* Sanket: a night-sky lab for learning Indian Sign Language.
+/* Indian Sign Language to text: a night-sky lab for learning Indian Sign Language.
    Violet is the model's colour (hand bones, primary actions); cyan is what it found (fingertips, correct, mastered). */
 :root {
   --bg:#090B14; --surface:#121626; --surface-2:#191E33; --raise:#20263F;
