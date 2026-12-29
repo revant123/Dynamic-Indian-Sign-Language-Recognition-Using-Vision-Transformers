@@ -14,7 +14,7 @@ export function hand(host, { live = false, label = '' } = {}) {
   svg.setAttribute('viewBox', '0 0 200 240'); svg.classList.add('hand');
   if (label) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label); } else svg.setAttribute('aria-hidden', 'true');
   const id = `g${Math.random().toString(36).slice(2, 8)}`;
-  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient></defs>`;
+  svg.innerHTML = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="100" y1="230" x2="150" y2="40"><stop offset="0" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient></defs>`;
   const g = document.createElementNS(NS, 'g');
   const lines = BONES.map(([a, b], i) => {
     const l = document.createElementNS(NS, 'line');
