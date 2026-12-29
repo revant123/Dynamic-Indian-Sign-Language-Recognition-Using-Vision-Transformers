@@ -26,9 +26,7 @@ async function load() {
   const files = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm');
   const make = async (Kind, path, extra) => {
     const opts = (delegate) => ({ baseOptions: { modelAssetPath: MODELS + path, delegate }, runningMode: 'VIDEO', ...extra });
-    // Some browsers create the GPU tracker but cannot run it (no WebGL): try it on a blank picture, and use the CPU if it fails.
-    let m = null;
-    try { m = await Kind.createFromOptions(files, opts('GPU')); probe(m); return m; } catch { m?.close?.(); return Kind.createFromOptions(files, opts('CPU')); }
+    try { return await Kind.createFromOptions(files, opts('GPU')); } catch { return Kind.createFromOptions(files, opts('CPU')); }
   };
   const net = (name) => ort.InferenceSession.create(`model/${name}.onnx`);
   let words, letters, numbers;
@@ -40,12 +38,6 @@ async function load() {
       { numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5 }),
   ].map(step));
   nets = { words, letters, numbers };
-}
-
-function probe(m) {
-  const c = Object.assign(document.createElement('canvas'), { width: 64, height: 48 });
-  c.getContext('2d').fillRect(0, 0, 64, 48);
-  clock = Math.max(clock + 1, performance.now()); m.detectForVideo(c, clock);
 }
 
 /** Body and hand points in the picture now showing. */
