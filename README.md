@@ -7,20 +7,23 @@ Team: Arin Dhakar, Vishwaroop Singh · Guide: Mrs. R. L. Jasmine
 
 ## Pipeline
 
+Two streams look at the same 16 signer-cropped frames and are fused:
+
 ```
-ISL video ─► 16 frames sampled uniformly ─► MediaPipe signer crop, 224×224 ─► DeiT-Small (per frame, 384-d CLS)
-          ─► temporal transformer over the 16 embeddings ─► softmax over 50 signs ─► text
+                                    ┌─► DeiT-Small per frame ─► temporal transformer ──► log p_vit ─┐
+ISL video ─► 16 frames (uniform) ─► │                                                               ├─► w·log p_vit + (1−w)·log p_pose ─► word
+             signer crop 224×224    └─► MediaPipe body + 2 hands ─► skeleton transformer ─► log p_pose ┘
 ```
 
-Two-stage training:
-
-1. **Frame stage**: fine-tune DeiT-Small on single frames, each labelled with its video's sign.
-2. **Temporal stage**: freeze the backbone, cache the per-frame embeddings, and train the temporal head on them. This takes minutes.
+* **Appearance stream (ViT).** Sees the hands' texture, finger detail and face. Training happens in two stages: fine-tune DeiT-Small on frames, then train a temporal head on the cached frame embeddings.
+* **Pose stream (skeleton).** 33 body and 2×21 hand landmarks per frame. Each frame becomes body-relative hand positions (where the hands are) plus wrist-relative hand shapes (what the handshape is), and a 4-layer transformer reads the sequence. It ignores background and lighting, and it runs in real time on a laptop CPU. This is the input type behind the strongest published INCLUDE results (AI4Bharat's OpenHands, and HWGAT).
+* **Fusion.** The two streams make different mistakes. Their log-probabilities are mixed with a weight `w` chosen on the validation videos only.
 
 ## Research questions and the experiment that answers each
 
 | Question | Runs (in `notebooks/ISL_ViT_Colab.ipynb`) |
 |---|---|
+| How much does fusing appearance and skeleton streams gain? | `fusion` vs `deit_s/temporal_tf` vs `pose_tf` |
 | Does a ViT beat CNNs on ISL frames? | `deit_s` vs `resnet18` vs `signspeak_cnn` |
 | Does temporal modelling help over averaging frames? | `temporal_tf` vs `temporal_mean` (and `temporal_gru`) |
 | How many frames are needed? | `temporal_tf` (16) vs `temporal_tf_8f` (8) |
@@ -53,7 +56,11 @@ src/islvit/
   train_temporal.py       stage 2
   explain.py              attention rollout + temporal attention figures
   collect_results.py      all runs → results.md / .csv / LaTeX table
-  realtime.py             time-based buffer, motion gate, stable word emission
+  keypoints.py            MediaPipe body + two-hand landmarks from the cropped frames
+  models/pose.py          skeleton features (body-relative positions, hand shapes) + transformer
+  train_pose.py           pose stream training
+  fuse.py                 validation-tuned late fusion of the two streams
+  realtime.py             time-based buffer, live signer crop, pose/ViT/fusion, stable word emission
   sync.py                 Google Drive backup/restore via rclone (resumable Kaggle runs)
 app/                      FastAPI WebSocket server + browser client
 notebooks/                Colab notebook that runs every experiment
@@ -65,25 +72,37 @@ tests/                    CPU smoke tests on synthetic videos
 
 **Kaggle (training, recommended):**
 1. `notebooks/kaggle_1_data_prep.ipynb`: CPU, Internet On, *Save & Run All*. It builds the manifest, downloads the INCLUDE-50 videos and extracts the frames.
-2. `notebooks/kaggle_2_train.ipynb`: GPU T4 x2, Internet On, with notebook 1's output added as input. *Save & Run All* trains every model, two at a time.
+2. `notebooks/kaggle_2_train.ipynb`: GPU T4, Internet On, and the `RCLONE_CONF` secret attached. *Save & Run All*. **Part A** builds the real-time system (pose stream, ViT stream, fusion). **Part B** runs the paper's baselines and ablations.
 
 **Google Drive backup (Kaggle):** checkpoints and results are copied to `My Drive/islvit/` every 5 minutes with rclone. If a session stops, re-running the notebook restores them, skips finished runs and resumes unfinished ones from their last epoch. Setup: run `rclone config create gdrive drive scope=drive` on your laptop, then paste the output of `rclone config show gdrive` into a Kaggle secret named `RCLONE_CONF` (details in `src/islvit/sync.py`).
 
 **Colab (alternative):** `notebooks/ISL_ViT_Colab.ipynb` (saves to Drive directly).
 
-**Local (tests and demo):**
+**Live demo on a laptop:** download from `My Drive/islvit/runs/` the checkpoints you need and start the server. Using only the pose checkpoint is the fastest option on a CPU:
+
+```bash
+pip install -e ".[app,crop]"
+ISLVIT_POSE_CKPT=runs/pose_tf/best.pt uvicorn app.server:app --port 8000            # skeleton only (CPU-friendly)
+ISLVIT_FRAME_CKPT=runs/deit_s/best.pt ISLVIT_TEMPORAL_CKPT=runs/deit_s/temporal_tf/best.pt \
+ISLVIT_POSE_CKPT=runs/pose_tf/best.pt ISLVIT_FUSION=runs/fusion/results.json \
+  uvicorn app.server:app --port 8000                                                  # fused (best accuracy, GPU helps)
+```
+
+Open http://localhost:8000. Stand so your upper body is in view: the server crops you the same way the training videos were cropped.
+
+**Local (tests):**
 
 ```bash
 pip install -e ".[app,dev]"
-pytest -q                                      # ~1 min on CPU, no downloads
-ISLVIT_FRAME_CKPT=runs/deit_s/best.pt ISLVIT_TEMPORAL_CKPT=runs/deit_s/temporal_tf/best.pt \
-  uvicorn app.server:app --port 8000            # open http://localhost:8000
+pytest -q                                      # ~1 min on CPU
 ```
 
 ## Status
 
 - [x] Data pipeline, models, two-stage training, evaluation, explainability, live server (tested on synthetic data)
-- [ ] Run on INCLUDE-50 in Colab
+- [x] INCLUDE-50 frames extracted on Kaggle (958 videos, all pose-cropped)
+- [x] Pose stream + fusion, live signer crop matching training
+- [ ] Train Part A on Kaggle (pose, ViT, fusion) and Part B (experiments)
 - [ ] Signer labelling and unseen-signer test
 - [ ] Fill in the results in `paper/`
 
