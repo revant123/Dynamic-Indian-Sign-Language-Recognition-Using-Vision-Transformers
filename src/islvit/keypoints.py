@@ -21,7 +21,7 @@ and flips easily between frames, while wrist proximity is stable.
 from __future__ import annotations
 
 import argparse
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -119,8 +119,9 @@ def extract(manifest: str, frames_dir: str, out: str, t: int = 16, workers: int 
             return x
     res = {}
     if workers > 1:
-        with Pool(workers, initializer=_init) as pool:
-            for vid, arr in tqdm(pool.imap_unordered(_video_kps, jobs, chunksize=4), total=len(jobs)):
+        # not multiprocessing.Pool: it restarts workers forever if _init fails, so the run would hang
+        with ProcessPoolExecutor(workers, initializer=_init) as pool:
+            for vid, arr in tqdm(pool.map(_video_kps, jobs, chunksize=4), total=len(jobs)):
                 res[vid] = arr
     else:
         _init()
