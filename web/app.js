@@ -53,14 +53,20 @@ function show(top, detail, final) {
   const sure = top[0][1] >= OK;
   $('word').textContent = sure ? top[0][0] : (final ? 'Not sure' : '…');
   $('detail').textContent = sure ? `${Math.round(top[0][1] * 100)}% confident. ${detail}` : (final ? 'Try again with your hands and shoulders clearly in view.' : 'Watching the sign…');
+  $('topTitle').textContent = final ? (sure ? 'Best 3 matches' : 'It may be one of these') : 'Best 3 matches so far';
+  $('topHelp').hidden = !final;
   $('top').replaceChildren(...top.map(([w, p]) => {
-    const li = document.createElement('li'), d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'), i = document.createElement('i');
+    const li = document.createElement('li'), d = document.createElement(final ? 'button' : 'div'), a = document.createElement('span'), b = document.createElement('span'), i = document.createElement('i');
     a.textContent = w; b.textContent = `${Math.round(p * 100)}%`; i.style.width = `${p * 100}%`;
-    d.append(a, b); li.append(d, i); return li;
+    d.append(a, b, i); li.append(d);
+    if (final) d.onclick = () => { if (added) words.pop(); addWord(w); $('word').textContent = w; $('detail').textContent = 'You chose this word.'; };
+    return li;
   }));
 }
 
-function addWord(w) { words.push(w); $('transcript').textContent = words.join(' · '); }
+let added = false;                       // is the last word in the list the answer now on screen?
+function addWord(w) { words.push(w); added = true; $('transcript').textContent = words.join(' · '); }
+function clearTop() { $('top').replaceChildren(); $('topTitle').textContent = 'Best 3 matches'; $('topHelp').hidden = true; }
 const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
 
 /** Live camera: a sign starts when a hand goes up and ends when the hands go down. */
@@ -72,7 +78,7 @@ async function live(id) {
     const t = performance.now(), k = look();
     recent.push({ t, k }); recent = recent.filter((f) => t - f.t < 400);
     if (isSigning(k)) {
-      if (!sign) { sign = [...recent]; votes = []; early = null; lastGuess = t; $('status').textContent = 'Watching your sign…'; } else sign.push({ t, k });
+      if (!sign) { sign = [...recent]; votes = []; early = null; added = false; lastGuess = t; $('status').textContent = 'Watching your sign…'; } else sign.push({ t, k });
       lastSeen = t;
     } else if (sign) sign.push({ t, k });
     if (!sign) { $('status').textContent = 'Ready. Raise your hands and sign one word.'; continue; }
@@ -82,7 +88,8 @@ async function live(id) {
         const top = await classify(sign), good = top[0][1] >= OK;
         if (run !== id) return;
         if (early && good && top[0][0] !== early) { words.pop(); addWord(top[0][0]); show(top, `Corrected from “${early}” after the full sign.`, true); }
-        else if (!early) { show(top, `Answered after the full sign (${(took / 1000).toFixed(1)} s).`, true); if (good) addWord(top[0][0]); }
+        else if (early) { if (good) show(top, 'Answered early, and the full sign agrees.', true); }
+        else { show(top, `Answered after the full sign (${(took / 1000).toFixed(1)} s).`, true); if (good) addWord(top[0][0]); }
       }
       sign = null;
     } else if (took > 700 && t - lastGuess > 150 && !early) {
@@ -116,7 +123,7 @@ async function analyse(id) {
     $('status').textContent = `Reading the video… ${Math.round(((i + 1) / n) * 100)}%`;
   }
   const up = frames.map((f, i) => (isSigning(f.k) ? i : -1)).filter((i) => i >= 0);
-  if (up.length < 3) { $('status').textContent = ''; $('word').textContent = 'No sign found'; $('detail').textContent = 'No raised hands were found. Check that the hands and shoulders are visible.'; $('top').replaceChildren(); return; }
+  if (up.length < 3) { $('status').textContent = ''; $('word').textContent = 'No sign found'; $('detail').textContent = 'No raised hands were found. Check that the hands and shoulders are visible.'; clearTop(); return; }
   const a = frames[up[0]].t - 300, b = frames[up[up.length - 1]].t + 300, sign = frames.filter((f) => f.t >= a && f.t <= b);
   const top = await classify(sign);
   let from = null;                       // earliest point from which the answer stays the same and sure
@@ -138,7 +145,7 @@ function stop() {
   if (video.src) { URL.revokeObjectURL(video.src); video.removeAttribute('src'); }
   video.srcObject = null; ctx.clearRect(0, 0, overlay.width, overlay.height);
   $('camera').textContent = 'Start camera'; $('view').classList.remove('mirror'); $('status').textContent = '';
-  $('word').textContent = '–'; $('detail').textContent = 'The answer and its confidence appear here.'; $('top').replaceChildren();
+  $('word').textContent = '–'; $('detail').textContent = 'The answer and its confidence appear here.'; clearTop(); added = false;
 }
 const fail = (e) => { stop(); $('hint').hidden = false; $('hint').textContent = e.message; };
 
@@ -162,7 +169,7 @@ $('file').onchange = async () => {
     video.onerror = null; $('hint').hidden = true; await analyse(id);
   } catch (e) { if (run === id) fail(e); }
 };
-$('clear').onclick = () => { words.length = 0; $('transcript').textContent = '–'; };
+$('clear').onclick = () => { words.length = 0; added = false; $('transcript').textContent = '–'; };
 
 load().then(() => {
   $('hint').textContent = 'Start your camera or upload a video.';
