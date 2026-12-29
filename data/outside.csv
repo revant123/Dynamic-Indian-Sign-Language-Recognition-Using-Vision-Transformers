@@ -1,0 +1,195 @@
+video_id,rel_path,label,label_idx,split,source
+gov_Bank_Bank_1,ext/gov/Bank__Bank (1).mp4,Bank,39,train,islrtc
+gov_Bank_Bank,ext/gov/Bank__Bank.mp4,Bank,39,train,islrtc
+gov_Bank_Bank_Sign_2,ext/gov/Bank__Bank_(Sign_2).mp4,Bank,39,train,islrtc
+gov_Black_Black,ext/gov/Black__Black.mp4,Black,17,train,islrtc
+gov_Boy_Boy,ext/gov/Boy__Boy.mp4,Boy,35,train,islrtc
+gov_Car_Car,ext/gov/Car__Car.mp4,Car,33,train,islrtc
+gov_Court_Court,ext/gov/Court__Court.mp4,Court,40,train,islrtc
+gov_Cow_Cow,ext/gov/Cow__Cow.mp4,Cow,12,train,islrtc
+gov_Cow_Cow_Sign_2,ext/gov/Cow__Cow_(Sign_2).mp4,Cow,12,train,islrtc
+gov_Dog_Dog,ext/gov/Dog__Dog.mp4,Dog,13,train,islrtc
+gov_Dog_Dog_Sign_2,ext/gov/Dog__Dog_(Sign_2).mp4,Dog,13,train,islrtc
+gov_Election_Election,ext/gov/Election__Election.mp4,Election,49,train,islrtc
+gov_Fall_Autumn,ext/gov/Fall__Autumn.mp4,Fall,46,train,islrtc
+gov_Fan_Fan,ext/gov/Fan__Fan.mp4,Fan,24,train,islrtc
+gov_Father_Father,ext/gov/Father__Father.mp4,Father,37,train,islrtc
+gov_Girl_Girl,ext/gov/Girl__Girl.mp4,Girl,38,train,islrtc
+gov_Good_Morning_Good_Morning,ext/gov/Good_Morning__Good_Morning.mp4,Good Morning,25,train,islrtc
+gov_Hat_Hat,ext/gov/Hat__Hat.mp4,Hat,14,train,islrtc
+gov_Hello_Hello,ext/gov/Hello__Hello.mp4,Hello,26,train,islrtc
+gov_Monday_Monday,ext/gov/Monday__Monday.mp4,Monday,20,train,islrtc
+gov_Paint_Paint,ext/gov/Paint__Paint.mp4,Paint,28,train,islrtc
+gov_Paint_Paint_Sign_2,ext/gov/Paint__Paint_(Sign_2).mp4,Paint,28,train,islrtc
+gov_Paint_Paint_Sign_3,ext/gov/Paint__Paint_(Sign_3).mp4,Paint,28,train,islrtc
+gov_Pen_Pen,ext/gov/Pen__Pen.mp4,Pen,29,train,islrtc
+gov_Pen_Pen_Sign_2,ext/gov/Pen__Pen_(Sign_2).mp4,Pen,29,train,islrtc
+gov_Pen_Pen_Sign_3,ext/gov/Pen__Pen_(Sign_3).mp4,Pen,29,train,islrtc
+gov_Red_Red,ext/gov/Red__Red.mp4,Red,18,train,islrtc
+gov_Shoes_Shoes,ext/gov/Shoes__Shoes.mp4,Shoes,15,train,islrtc
+gov_Store_or_Shop_Shop,ext/gov/Store_or_Shop__Shop.mp4,Store or Shop,42,train,islrtc
+gov_Summer_Summer,ext/gov/Summer__Summer.mp4,Summer,47,train,islrtc
+gov_Teacher_Teacher,ext/gov/Teacher__Teacher.mp4,Teacher,32,train,islrtc
+gov_Thank_you_Thank_You,ext/gov/Thank_you__Thank_You.mp4,Thank you,27,train,islrtc
+gov_Thank_you_Thank_You_Sign_2,ext/gov/Thank_you__Thank_You_(Sign_2).mp4,Thank you,27,train,islrtc
+gov_Time_Time,ext/gov/Time__Time.mp4,Time,21,train,islrtc
+gov_White_White,ext/gov/White__White.mp4,White,19,train,islrtc
+gov_Window_Window,ext/gov/Window__Window.mp4,Window,30,train,islrtc
+gov_Year_Year,ext/gov/Year__Year.mp4,Year,22,train,islrtc
+gov_big_large_Big,ext/gov/big_large__Big.mp4,big large,0,train,islrtc
+gov_big_large_Large,ext/gov/big_large__Large.mp4,big large,0,train,islrtc
+gov_dry_Dry,ext/gov/dry__Dry.mp4,dry,1,train,islrtc
+gov_good_Good,ext/gov/good__Good.mp4,good,2,train,islrtc
+gov_good_Good_Sign_2,ext/gov/good__Good_(Sign_2).mp4,good,2,train,islrtc
+gov_happy_Happy,ext/gov/happy__Happy.mp4,happy,3,train,islrtc
+gov_hot_Hot,ext/gov/hot__Hot.mp4,hot,4,train,islrtc
+gov_hot_Hot_Very_Hot,ext/gov/hot__Hot_(Very_Hot).mp4,hot,4,train,islrtc
+gov_it_It,ext/gov/it__It.mp4,it,44,train,islrtc
+gov_long_Long,ext/gov/long__Long.mp4,long,5,train,islrtc
+gov_loud_Loud,ext/gov/loud__Loud.mp4,loud,6,train,islrtc
+gov_new_New,ext/gov/new__New.mp4,new,7,train,islrtc
+gov_quiet_Quiet,ext/gov/quiet__Quiet.mp4,quiet,8,train,islrtc
+gov_short_Short,ext/gov/short__Short.mp4,short,9,train,islrtc
+gov_small_little_Small,ext/gov/small_little__Small.mp4,small little,10,train,islrtc
+bc_Bank_620,ext/bc/Bank__620.mp4,Bank,39,test,bridgeconn
+bc_Bird_1399,ext/bc/Bird__1399.mp4,Bird,11,test,bridgeconn
+bc_Black_2042,ext/bc/Black__2042.mp4,Black,17,test,bridgeconn
+bc_Boy_2834,ext/bc/Boy__2834.mp4,Boy,35,test,bridgeconn
+bc_Brother_2650,ext/bc/Brother__2650.mp4,Brother,36,test,bridgeconn
+bc_Car_924,ext/bc/Car__924.mp4,Car,33,test,bridgeconn
+bc_Court_1860,ext/bc/Court__1860.mp4,Court,40,test,bridgeconn
+bc_Cow_2,ext/bc/Cow__2.mp4,Cow,12,test,bridgeconn
+bc_Death_1340,ext/bc/Death__1340.mp4,Death,48,test,bridgeconn
+bc_Dog_2118,ext/bc/Dog__2118.mp4,Dog,13,test,bridgeconn
+bc_Dog_2170,ext/bc/Dog__2170.mp4,Dog,13,test,bridgeconn
+bc_Dog_2992,ext/bc/Dog__2992.mp4,Dog,13,test,bridgeconn
+bc_Dog_3044,ext/bc/Dog__3044.mp4,Dog,13,test,bridgeconn
+bc_Dog_467,ext/bc/Dog__467.mp4,Dog,13,test,bridgeconn
+bc_Father_3169,ext/bc/Father__3169.mp4,Father,37,test,bridgeconn
+bc_Girl_2480,ext/bc/Girl__2480.mp4,Girl,38,test,bridgeconn
+bc_Hello_2603,ext/bc/Hello__2603.mp4,Hello,26,test,bridgeconn
+bc_I_2653,ext/bc/I__2653.mp4,I,43,test,bridgeconn
+bc_Monday_1947,ext/bc/Monday__1947.mp4,Monday,20,test,bridgeconn
+bc_Pen_377,ext/bc/Pen__377.mp4,Pen,29,test,bridgeconn
+bc_Priest_2501,ext/bc/Priest__2501.mp4,Priest,31,test,bridgeconn
+bc_Red_1348,ext/bc/Red__1348.mp4,Red,18,test,bridgeconn
+bc_Red_2301,ext/bc/Red__2301.mp4,Red,18,test,bridgeconn
+bc_Summer_2970,ext/bc/Summer__2970.mp4,Summer,47,test,bridgeconn
+bc_Teacher_1195,ext/bc/Teacher__1195.mp4,Teacher,32,test,bridgeconn
+bc_Teacher_1879,ext/bc/Teacher__1879.mp4,Teacher,32,test,bridgeconn
+bc_Teacher_872,ext/bc/Teacher__872.mp4,Teacher,32,test,bridgeconn
+bc_White_481,ext/bc/White__481.mp4,White,19,test,bridgeconn
+bc_Year_2212,ext/bc/Year__2212.mp4,Year,22,test,bridgeconn
+bc_big_large_1914,ext/bc/big_large__1914.mp4,big large,0,test,bridgeconn
+bc_big_large_814,ext/bc/big_large__814.mp4,big large,0,test,bridgeconn
+bc_dry_929,ext/bc/dry__929.mp4,dry,1,test,bridgeconn
+bc_good_1052,ext/bc/good__1052.mp4,good,2,test,bridgeconn
+bc_good_1074,ext/bc/good__1074.mp4,good,2,test,bridgeconn
+bc_good_1530,ext/bc/good__1530.mp4,good,2,test,bridgeconn
+bc_good_3007,ext/bc/good__3007.mp4,good,2,test,bridgeconn
+bc_happy_919,ext/bc/happy__919.mp4,happy,3,test,bridgeconn
+bc_hot_1341,ext/bc/hot__1341.mp4,hot,4,test,bridgeconn
+bc_long_1127,ext/bc/long__1127.mp4,long,5,test,bridgeconn
+bc_loud_519,ext/bc/loud__519.mp4,loud,6,test,bridgeconn
+bc_loud_613,ext/bc/loud__613.mp4,loud,6,test,bridgeconn
+bc_new_1834,ext/bc/new__1834.mp4,new,7,test,bridgeconn
+bc_short_1574,ext/bc/short__1574.mp4,short,9,test,bridgeconn
+bc_short_472,ext/bc/short__472.mp4,short,9,test,bridgeconn
+bc_small_little_1617,ext/bc/small_little__1617.mp4,small little,10,test,bridgeconn
+bc_small_little_1922,ext/bc/small_little__1922.mp4,small little,10,test,bridgeconn
+kg_Good_Morning_sg_s1_base_01,ext/kg/Good_Morning__sg_s1_base_01.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s1_base_02,ext/kg/Good_Morning__sg_s1_base_02.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s1_base_03,ext/kg/Good_Morning__sg_s1_base_03.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s1_base_04,ext/kg/Good_Morning__sg_s1_base_04.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s2_base_01,ext/kg/Good_Morning__sg_s2_base_01.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s2_base_02,ext/kg/Good_Morning__sg_s2_base_02.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s2_base_03,ext/kg/Good_Morning__sg_s2_base_03.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s2_base_04,ext/kg/Good_Morning__sg_s2_base_04.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s3_base_01,ext/kg/Good_Morning__sg_s3_base_01.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s3_base_02,ext/kg/Good_Morning__sg_s3_base_02.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s3_base_03,ext/kg/Good_Morning__sg_s3_base_03.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s3_base_04,ext/kg/Good_Morning__sg_s3_base_04.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s4_base_01,ext/kg/Good_Morning__sg_s4_base_01.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s4_base_02,ext/kg/Good_Morning__sg_s4_base_02.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s4_base_03,ext/kg/Good_Morning__sg_s4_base_03.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s4_base_04,ext/kg/Good_Morning__sg_s4_base_04.mp4,Good Morning,25,train,webcam_a
+kg_Good_Morning_sg_s5_base_01,ext/kg/Good_Morning__sg_s5_base_01.mp4,Good Morning,25,val,webcam_a
+kg_Good_Morning_sg_s5_base_02,ext/kg/Good_Morning__sg_s5_base_02.mp4,Good Morning,25,val,webcam_a
+kg_Good_Morning_sg_s5_base_03,ext/kg/Good_Morning__sg_s5_base_03.mp4,Good Morning,25,val,webcam_a
+kg_Good_Morning_sg_s5_base_04,ext/kg/Good_Morning__sg_s5_base_04.mp4,Good Morning,25,val,webcam_a
+kg_Good_Morning_sg_s6_base_01,ext/kg/Good_Morning__sg_s6_base_01.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s6_base_02,ext/kg/Good_Morning__sg_s6_base_02.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s6_base_03,ext/kg/Good_Morning__sg_s6_base_03.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s6_base_04,ext/kg/Good_Morning__sg_s6_base_04.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s7_base_01,ext/kg/Good_Morning__sg_s7_base_01.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s7_base_02,ext/kg/Good_Morning__sg_s7_base_02.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s7_base_03,ext/kg/Good_Morning__sg_s7_base_03.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s7_base_04,ext/kg/Good_Morning__sg_s7_base_04.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s8_base_01,ext/kg/Good_Morning__sg_s8_base_01.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s8_base_02,ext/kg/Good_Morning__sg_s8_base_02.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s8_base_03,ext/kg/Good_Morning__sg_s8_base_03.mp4,Good Morning,25,test,webcam_a
+kg_Good_Morning_sg_s8_base_04,ext/kg/Good_Morning__sg_s8_base_04.mp4,Good Morning,25,test,webcam_a
+kg_Hello_sg_s1_base_01,ext/kg/Hello__sg_s1_base_01.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s1_base_02,ext/kg/Hello__sg_s1_base_02.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s1_base_03,ext/kg/Hello__sg_s1_base_03.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s1_base_04,ext/kg/Hello__sg_s1_base_04.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s2_base_01,ext/kg/Hello__sg_s2_base_01.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s2_base_02,ext/kg/Hello__sg_s2_base_02.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s2_base_03,ext/kg/Hello__sg_s2_base_03.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s2_base_04,ext/kg/Hello__sg_s2_base_04.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s3_base_01,ext/kg/Hello__sg_s3_base_01.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s3_base_02,ext/kg/Hello__sg_s3_base_02.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s3_base_03,ext/kg/Hello__sg_s3_base_03.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s3_base_04,ext/kg/Hello__sg_s3_base_04.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s4_base_01,ext/kg/Hello__sg_s4_base_01.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s4_base_02,ext/kg/Hello__sg_s4_base_02.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s4_base_03,ext/kg/Hello__sg_s4_base_03.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s4_base_04,ext/kg/Hello__sg_s4_base_04.mp4,Hello,26,train,webcam_a
+kg_Hello_sg_s5_base_01,ext/kg/Hello__sg_s5_base_01.mp4,Hello,26,val,webcam_a
+kg_Hello_sg_s5_base_02,ext/kg/Hello__sg_s5_base_02.mp4,Hello,26,val,webcam_a
+kg_Hello_sg_s5_base_03,ext/kg/Hello__sg_s5_base_03.mp4,Hello,26,val,webcam_a
+kg_Hello_sg_s5_base_04,ext/kg/Hello__sg_s5_base_04.mp4,Hello,26,val,webcam_a
+kg_Hello_sg_s6_base_01,ext/kg/Hello__sg_s6_base_01.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s6_base_02,ext/kg/Hello__sg_s6_base_02.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s6_base_03,ext/kg/Hello__sg_s6_base_03.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s6_base_04,ext/kg/Hello__sg_s6_base_04.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s7_base_01,ext/kg/Hello__sg_s7_base_01.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s7_base_02,ext/kg/Hello__sg_s7_base_02.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s7_base_03,ext/kg/Hello__sg_s7_base_03.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s7_base_04,ext/kg/Hello__sg_s7_base_04.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s8_base_01,ext/kg/Hello__sg_s8_base_01.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s8_base_02,ext/kg/Hello__sg_s8_base_02.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s8_base_03,ext/kg/Hello__sg_s8_base_03.mp4,Hello,26,test,webcam_a
+kg_Hello_sg_s8_base_04,ext/kg/Hello__sg_s8_base_04.mp4,Hello,26,test,webcam_a
+kg_Thank_you_sg_s1_base_01,ext/kg/Thank_you__sg_s1_base_01.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s1_base_02,ext/kg/Thank_you__sg_s1_base_02.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s1_base_03,ext/kg/Thank_you__sg_s1_base_03.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s1_base_04,ext/kg/Thank_you__sg_s1_base_04.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s2_base_01,ext/kg/Thank_you__sg_s2_base_01.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s2_base_02,ext/kg/Thank_you__sg_s2_base_02.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s2_base_03,ext/kg/Thank_you__sg_s2_base_03.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s2_base_04,ext/kg/Thank_you__sg_s2_base_04.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s3_base_01,ext/kg/Thank_you__sg_s3_base_01.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s3_base_02,ext/kg/Thank_you__sg_s3_base_02.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s3_base_03,ext/kg/Thank_you__sg_s3_base_03.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s3_base_04,ext/kg/Thank_you__sg_s3_base_04.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s4_base_01,ext/kg/Thank_you__sg_s4_base_01.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s4_base_02,ext/kg/Thank_you__sg_s4_base_02.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s4_base_03,ext/kg/Thank_you__sg_s4_base_03.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s4_base_04,ext/kg/Thank_you__sg_s4_base_04.mp4,Thank you,27,train,webcam_a
+kg_Thank_you_sg_s5_base_01,ext/kg/Thank_you__sg_s5_base_01.mp4,Thank you,27,val,webcam_a
+kg_Thank_you_sg_s5_base_02,ext/kg/Thank_you__sg_s5_base_02.mp4,Thank you,27,val,webcam_a
+kg_Thank_you_sg_s5_base_03,ext/kg/Thank_you__sg_s5_base_03.mp4,Thank you,27,val,webcam_a
+kg_Thank_you_sg_s5_base_04,ext/kg/Thank_you__sg_s5_base_04.mp4,Thank you,27,val,webcam_a
+kg_Thank_you_sg_s6_base_01,ext/kg/Thank_you__sg_s6_base_01.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s6_base_02,ext/kg/Thank_you__sg_s6_base_02.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s6_base_03,ext/kg/Thank_you__sg_s6_base_03.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s6_base_04,ext/kg/Thank_you__sg_s6_base_04.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s7_base_01,ext/kg/Thank_you__sg_s7_base_01.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s7_base_02,ext/kg/Thank_you__sg_s7_base_02.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s7_base_03,ext/kg/Thank_you__sg_s7_base_03.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s7_base_04,ext/kg/Thank_you__sg_s7_base_04.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s8_base_01,ext/kg/Thank_you__sg_s8_base_01.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s8_base_02,ext/kg/Thank_you__sg_s8_base_02.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s8_base_03,ext/kg/Thank_you__sg_s8_base_03.mp4,Thank you,27,test,webcam_a
+kg_Thank_you_sg_s8_base_04,ext/kg/Thank_you__sg_s8_base_04.mp4,Thank you,27,test,webcam_a

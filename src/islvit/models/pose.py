@@ -104,6 +104,58 @@ def augment(kps: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return kps
 
 
+# BlazePose left/right landmark pairs, for mirroring
+_LR = [(1, 4), (2, 5), (3, 6), (7, 8), (9, 10)] + [(i, i + 1) for i in range(11, 33, 2)]
+
+
+def mirror(kps: np.ndarray) -> np.ndarray:
+    """The same sign made by a left-handed signer: flip x and swap the left/right landmarks and hands."""
+    out = kps.copy()
+    for a, b in _LR:
+        out[:, [a, b]] = kps[:, [b, a]]
+    out[:, HAND0], out[:, HAND1] = kps[:, HAND1], kps[:, HAND0]
+    out[..., 0] = np.where(out[..., 2] > 0, 1 - out[..., 0], 0.0)
+    return out
+
+
+def is_signing(k: np.ndarray) -> bool:
+    """Is a hand raised in this frame? Resting hands hang about two shoulder widths below the shoulders."""
+    seen = [h for h in (HAND0, HAND1) if k[h.start, 2] > 0]
+    if not seen:
+        return False
+    if k[11, 2] <= 0.3 or k[12, 2] <= 0.3:
+        return True
+    y, w = (k[11, 1] + k[12, 1]) / 2, max(float(np.linalg.norm(k[11, :2] - k[12, :2])), 0.05)
+    return any(k[h.start, 1] < y + 1.5 * w for h in seen)
+
+
+def trim(kps: np.ndarray) -> np.ndarray:
+    """Cut the pauses before and after the sign (the website does the same), stretched back to T frames."""
+    t = len(kps)
+    up = [i for i in range(t) if is_signing(kps[i])]
+    if len(up) < 3:
+        return kps
+    return kps[np.linspace(max(up[0] - 1, 0), min(up[-1] + 1, t - 1), t).round().astype(int)]
+
+
+def prefix(kps: np.ndarray, frac: float) -> np.ndarray:
+    """The first `frac` of the sign, stretched back to T frames (what a live camera has seen so far)."""
+    t = len(kps)
+    return kps[np.linspace(0, frac * (t - 1), t).round().astype(int)]
+
+
+def augment_robust(kps: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """augment() plus unfinished signs, left-handed signers and a turned camera."""
+    if rng.random() < 0.5:
+        kps = prefix(kps, rng.uniform(0.35, 1.0))
+    if rng.random() < 0.3:
+        kps = mirror(kps)
+    kps = kps.astype(np.float32).copy()
+    vis = kps[..., 2] > 0
+    kps[..., 0] = np.where(vis, (kps[..., 0] - 0.5) * rng.uniform(0.75, 1.15) + 0.5, 0.0)
+    return augment(kps, rng)
+
+
 def load_pose(ckpt_path, map_location: str = "cpu") -> tuple["PoseClassifier", dict]:
     ck = torch.load(ckpt_path, map_location=map_location, weights_only=False)
     a = ck["args"]
