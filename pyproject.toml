@@ -18,6 +18,8 @@ dependencies = [
   "matplotlib",
   "tqdm",
   "pyyaml",
+  "tabulate",
+  "certifi",
 ]
 
 [project.optional-dependencies]

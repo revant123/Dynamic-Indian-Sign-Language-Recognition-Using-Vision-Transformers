@@ -1,6 +1,7 @@
 """Pose stream: features, training, fusion and the live recogniser in pose/fusion mode."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -117,6 +118,19 @@ def test_keypoint_cli_on_frames(tmp_path):
     z = np.load(tmp_path / "k.npz")
     assert z["kps"].shape == (len(df), 16, 75, 3)
     assert list(z["video_ids"]) == df.video_id.tolist()
+
+
+def test_keypoint_worker_startup_failure_stops(tmp_path):
+    """A worker that cannot load its model must end the run with an error, not hang."""
+    pytest.importorskip("mediapipe")
+    man = tmp_path / "m.csv"
+    man.write_text("video_id\nv0\n")
+    blocked = tmp_path / "file"          # a file where the model folder should be: loading always fails
+    blocked.write_text("")
+    r = subprocess.run([sys.executable, "-m", "islvit.keypoints", "--manifest", str(man), "--frames-dir", str(tmp_path),
+                        "--out", str(tmp_path / "k.npz"), "--workers", "2"], capture_output=True, text=True, timeout=60,
+                       env={**os.environ, "ISLVIT_MODEL_DIR": str(blocked)})
+    assert r.returncode != 0 and "BrokenProcessPool" in r.stderr
 
 
 def test_realtime_pose_and_fusion_modes(tmp_path):
