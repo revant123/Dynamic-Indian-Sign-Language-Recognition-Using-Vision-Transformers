@@ -21,6 +21,7 @@ files are never uploaded, so a copy taken mid-save is never corrupt.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import shutil
 import stat
@@ -34,7 +35,9 @@ from pathlib import Path
 REMOTE = os.environ.get("ISLVIT_REMOTE", "gdrive:islvit")
 CONF_PATH = Path.home() / ".config" / "rclone" / "rclone.conf"
 EXCLUDES = ["*.tmp", "*.part", "**/__pycache__/**"]
-RCLONE_URL = "https://downloads.rclone.org/rclone-current-linux-amd64.zip"
+# GitHub release, not downloads.rclone.org: that site answers 403 to Python's urllib
+RCLONE_URL = "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-amd64.zip"
+RCLONE_SHA256 = "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31"
 
 
 def _rclone() -> str:
@@ -46,6 +49,8 @@ def install_rclone(dest: str = "/usr/local/bin") -> str:
         return shutil.which(_rclone())
     zpath = "/tmp/rclone.zip"
     urllib.request.urlretrieve(RCLONE_URL, zpath)
+    if hashlib.sha256(Path(zpath).read_bytes()).hexdigest() != RCLONE_SHA256:
+        raise RuntimeError("rclone download does not match its checksum")
     with zipfile.ZipFile(zpath) as z:
         member = next(m for m in z.namelist() if m.endswith("/rclone"))
         target = Path(dest) / "rclone"
