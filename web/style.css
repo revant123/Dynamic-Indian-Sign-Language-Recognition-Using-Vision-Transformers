@@ -90,6 +90,9 @@ svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke
 .nav a[aria-current] svg { color:var(--violet-ink); }
 @media (hover:hover) and (pointer:fine) { .nav a:hover { color:var(--text); } }
 .rail-foot { margin-top:auto; display:grid; gap:14px; }
+.made { padding:0 8px; font:500 .85rem var(--display); color:var(--muted); }
+.credit { max-width:1240px; margin:64px auto 0; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font:500 .9rem var(--display); }
+@media (min-width:1181px) { .credit { display:none; } }
 .private { display:flex; gap:10px; padding:12px; border-radius:var(--r-md); background:var(--cyan-wash); color:var(--muted); font-size:.86rem; line-height:1.4; }
 .private svg { color:var(--cyan-ink); width:18px; height:18px; margin-top:1px; }
 .theme { display:flex; align-items:center; gap:10px; min-height:42px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--muted); font:500 .95rem var(--display); cursor:pointer; }
@@ -462,7 +465,7 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
 @media (max-width:1180px) {
   .shell { grid-template-columns:84px minmax(0,1fr); }
   .rail { padding:22px 12px; align-items:center; }
-  .brand-name, .nav a span, .private, .theme span { display:none; }
+  .brand-name, .nav a span, .private, .theme span, .made { display:none; }
   .nav a { justify-content:center; padding:0; width:52px; }
   .nav a[aria-current]::before { left:-12px; }
   .theme { padding:0; width:48px; justify-content:center; }
