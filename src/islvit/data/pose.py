@@ -11,10 +11,13 @@ Both return landmarks/boxes in *normalised* image coordinates (0-1).
 from __future__ import annotations
 
 import os
+import shutil
+import ssl
 import urllib.request
 from pathlib import Path
 from typing import Callable
 
+import certifi
 import cv2
 import numpy as np
 
@@ -34,9 +37,12 @@ def _model(url: str) -> str:
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     path = MODEL_DIR / url.rsplit("/", 1)[-1]
     if not path.exists():
-        tmp = path.with_suffix(path.suffix + ".part")
-        urllib.request.urlretrieve(url, tmp)
-        tmp.rename(path)
+        tmp = path.with_suffix(f"{path.suffix}.{os.getpid()}.part")   # workers may download at the same time
+        # certifi: python.org builds on macOS have no CA certificates by default
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(url, context=ctx, timeout=60) as r, open(tmp, "wb") as f:
+            shutil.copyfileobj(r, f)
+        tmp.replace(path)
     return str(path)
 
 

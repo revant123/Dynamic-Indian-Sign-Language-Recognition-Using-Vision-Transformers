@@ -84,6 +84,7 @@ If the session stops, run it again: it resumes from Drive and skips finished ste
 ```bash
 git clone https://github.com/revant123/Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers.git
 cd Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers
+python3 -m venv .venv && source .venv/bin/activate      # Windows: py -m venv .venv, then .venv\Scripts\activate
 pip install -e ".[app,crop]"
 python -m islvit.demo --models path/to/islvit_model.zip
 ```
