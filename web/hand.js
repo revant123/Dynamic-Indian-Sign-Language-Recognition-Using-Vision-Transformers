@@ -18,7 +18,7 @@ export function hand(host, { live = false, label = '' } = {}) {
   const g = document.createElementNS(NS, 'g');
   const lines = BONES.map(([a, b], i) => {
     const l = document.createElementNS(NS, 'line');
-    l.setAttribute('stroke', `url(#${id})`); l.classList.add('bone'); l.style.setProperty('--i', i);
+    l.setAttribute('stroke', `url(#${id})`); l.setAttribute('pathLength', 1); l.classList.add('bone'); l.style.setProperty('--i', i);
     g.append(l); return [l, a, b];
   });
   const dots = P.map((_, i) => {
