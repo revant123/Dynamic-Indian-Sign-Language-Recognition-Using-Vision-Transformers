@@ -20,7 +20,8 @@ def _row(path: Path) -> dict | None:
     run = str(path.parent)
     if "head" in r:  # temporal stage
         t = r["test"]
-        return {"run": run, "stage": "temporal", "model": r["head"], "frames": r["frames"],
+        stage = "fusion" if r["head"] == "fusion" else "pose" if r["head"].startswith("pose") else "temporal"
+        return {"run": run, "stage": stage, "model": r["head"], "frames": r["frames"],
                 "split": "video", "test_top1": t["top1"], "test_top5": t["top5"],
                 "test_macro_f1": t["macro_f1"], "val_top1": r["val"]["top1"]}
     if "split" in r:  # frame stage

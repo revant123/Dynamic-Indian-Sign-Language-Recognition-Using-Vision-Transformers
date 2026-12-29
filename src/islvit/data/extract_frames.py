@@ -87,29 +87,40 @@ def read_frames(path: str, idx: np.ndarray, max_side: int = 640) -> tuple[list[n
     return frames, n, fps
 
 
-def signer_box(frames: list[np.ndarray], margin: float = 0.15) -> tuple[int, int, int, int] | None:
-    """Square box around the union of visible upper-body landmarks over all frames."""
-    if _POSE is None:
+def signing_points(lms, h: int, w: int) -> list[tuple[float, float]]:
+    """Pixel coordinates of the visible signing-space landmarks of one frame."""
+    if not lms:
+        return []
+    return [(lms[k][0] * w, lms[k][1] * h) for k in SIGNING_LANDMARKS if lms[k][2] > 0.5]
+
+
+def box_from_points(pts: list[tuple[float, float]], h: int, w: int,
+                    margin: float = 0.15) -> tuple[int, int, int, int] | None:
+    """Square box around the union of landmark points, with margin and head room.
+
+    Shared by training (extract_frames) and the live recogniser so both crop
+    the signer identically.
+    """
+    if len(pts) < 4:
         return None
-    h, w = frames[0].shape[:2]
-    xs, ys = [], []
-    for f in frames[:: max(1, len(frames) // 8)]:  # ~8 frames is enough for a stable box
-        lms = _POSE(f)
-        if not lms:
-            continue
-        for k in SIGNING_LANDMARKS:
-            x, y, vis = lms[k]
-            if vis > 0.5:
-                xs.append(x * w)
-                ys.append(y * h)
-    if len(xs) < 4:
-        return None
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
     side = max(x1 - x0, y1 - y0) * (1 + 2 * margin)
     # Head room: the nose landmark sits below the top of the head.
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.05 * side
     side = min(side, max(h, w))
     return (int(cx - side / 2), int(cy - side / 2), int(cx + side / 2), int(cy + side / 2))
+
+
+def signer_box(frames: list[np.ndarray], margin: float = 0.15) -> tuple[int, int, int, int] | None:
+    """Square box around the union of visible upper-body landmarks over all frames."""
+    if _POSE is None:
+        return None
+    h, w = frames[0].shape[:2]
+    pts: list[tuple[float, float]] = []
+    for f in frames[:: max(1, len(frames) // 8)]:  # ~8 frames is enough for a stable box
+        pts += signing_points(_POSE(f), h, w)
+    return box_from_points(pts, h, w, margin)
 
 
 def centre_box(h: int, w: int) -> tuple[int, int, int, int]:

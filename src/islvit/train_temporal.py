@@ -136,6 +136,8 @@ def main(argv: list[str] | None = None) -> dict:
     save_json(result, out / "results.json")
     save_json(metrics.per_class(logits, yte, classes), out / "per_class.json")
     np.savez_compressed(out / "test_logits.npz", logits=logits, y=yte, video_ids=np.array(data["test"]["video_ids"]))
+    np.savez_compressed(out / "val_logits.npz", logits=predict(head, Xva, device), y=yva,
+                        video_ids=np.array(data[val_key]["video_ids"]))
     metrics.plot_confusion(logits, yte, classes, str(out / "confusion.png"))
     print(f"[temporal] {a.head} ({a.frames} frames) TEST top1 {test['top1']:.4f} top5 {test['top5']:.4f} "
           f"macro-F1 {test['macro_f1']:.4f} (best val ep {ck['epoch']})")

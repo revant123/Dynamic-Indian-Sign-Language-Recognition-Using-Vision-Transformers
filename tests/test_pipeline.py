@@ -81,7 +81,7 @@ def test_temporal_head_shapes_and_attention():
     from islvit.models.temporal import build_head
     x = torch.randn(3, 16, 384)
     for kind in ("mean", "gru", "transformer"):
-        h = build_head(kind, 384, 5)
+        h = build_head(kind, 384, 5).eval()   # attention maps are read in eval mode (no dropout)
         out, att = h(x, return_attn=True)
         assert out.shape == (3, 5)
         if kind == "transformer":
