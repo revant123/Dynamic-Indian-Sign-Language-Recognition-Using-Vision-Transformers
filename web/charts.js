@@ -37,7 +37,7 @@ export function line(rows, { title }) {
 export function ring(share, inner, label) {
   const r = 52, c = 2 * Math.PI * r;
   return `<svg class="chart ring" viewBox="0 0 128 128" role="img" aria-label="${esc(label)}"><circle class="track" cx="64" cy="64" r="${r}"/>
-    <circle class="fill" cx="64" cy="64" r="${r}" stroke-dasharray="${c}" style="--off:${c * (1 - Math.min(1, share))}px" transform="rotate(-90 64 64)"/>
+    <circle class="fill${share > 0 ? '' : ' zero'}" cx="64" cy="64" r="${r}" stroke-dasharray="${c}" style="--off:${c * (1 - Math.min(1, share))}px" transform="rotate(-90 64 64)"/>
     <foreignObject x="14" y="34" width="100" height="60"><div class="ring-in" xmlns="http://www.w3.org/1999/xhtml">${inner}</div></foreignObject></svg>`;
 }
 
