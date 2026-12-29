@@ -61,6 +61,7 @@ src/islvit/
   train_pose.py           pose stream training
   fuse.py                 validation-tuned late fusion of the two streams
   realtime.py             time-based buffer, live signer crop, pose/ViT/fusion, stable word emission
+  bundle.py / demo.py     pack trained models into islvit_model.zip; one-command live demo
   sync.py                 Google Drive backup/restore via rclone (resumable Kaggle runs)
 app/                      FastAPI WebSocket server + browser client
 notebooks/                Colab notebook that runs every experiment
@@ -68,41 +69,41 @@ paper/                    IEEE-format research paper (LaTeX)
 tests/                    CPU smoke tests on synthetic videos
 ```
 
-## Quick start
+## Run the project (3 steps)
 
-**Kaggle (training, recommended):**
-1. `notebooks/kaggle_1_data_prep.ipynb`: CPU, Internet On, *Save & Run All*. It builds the manifest, downloads the INCLUDE-50 videos and extracts the frames.
-2. `notebooks/kaggle_2_train.ipynb`: GPU T4, Internet On, and the `RCLONE_CONF` secret attached. *Save & Run All*. **Part A** builds the real-time system (pose stream, ViT stream, fusion). **Part B** runs the paper's baselines and ablations.
+**1. Prepare data** (once, CPU, already done if `My Drive/islvit/data/` has `frames16.tar`).
+On Kaggle, import `notebooks/kaggle_1_data_prep.ipynb`, set Internet On and attach the `RCLONE_CONF` secret, then click *Save & Run All*.
 
-**Google Drive backup (Kaggle):** checkpoints and results are copied to `My Drive/islvit/` every 5 minutes with rclone. If a session stops, re-running the notebook restores them, skips finished runs and resumes unfinished ones from their last epoch. Setup: run `rclone config create gdrive drive scope=drive` on your laptop, then paste the output of `rclone config show gdrive` into a Kaggle secret named `RCLONE_CONF` (details in `src/islvit/sync.py`).
+**2. Train the model** (GPU, about 1–2 hours).
+Import `notebooks/kaggle_2_train.ipynb` and choose a **GPU T4** accelerator. Set Internet On, attach the `RCLONE_CONF` secret, and click *Save & Run All*.
+It trains the skeleton stream, then the ViT stream, then fuses them, and saves **one file**: `islvit_model.zip` (in the Output tab and in `My Drive/islvit/models/`).
+If the session stops, run it again: it resumes from Drive and skips finished steps.
 
-**Colab (alternative):** `notebooks/ISL_ViT_Colab.ipynb` (saves to Drive directly).
-
-**Live demo on a laptop:** download from `My Drive/islvit/runs/` the checkpoints you need and start the server. Using only the pose checkpoint is the fastest option on a CPU:
+**3. Run the live demo** on your laptop:
 
 ```bash
+git clone https://github.com/revant123/Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers.git
+cd Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers
 pip install -e ".[app,crop]"
-ISLVIT_POSE_CKPT=runs/pose_tf/best.pt uvicorn app.server:app --port 8000            # skeleton only (CPU-friendly)
-ISLVIT_FRAME_CKPT=runs/deit_s/best.pt ISLVIT_TEMPORAL_CKPT=runs/deit_s/temporal_tf/best.pt \
-ISLVIT_POSE_CKPT=runs/pose_tf/best.pt ISLVIT_FUSION=runs/fusion/results.json \
-  uvicorn app.server:app --port 8000                                                  # fused (best accuracy, GPU helps)
+python -m islvit.demo --models path/to/islvit_model.zip
 ```
 
-Open http://localhost:8000. Stand so your upper body is in view: the server crops you the same way the training videos were cropped.
+The browser opens at http://127.0.0.1:8000. Allow the camera and click **Start**, then sign with your upper body and hands in view.
+`--mode auto` (the default) uses the fast skeleton stream on a CPU and fuses both streams when a GPU is present. You can force `--mode pose`, `--mode vit` or `--mode fusion`.
 
-**Local (tests):**
+*Optional:* `notebooks/kaggle_3_experiments.ipynb` runs the baselines and ablations (for a write-up later).
 
-```bash
-pip install -e ".[app,dev]"
-pytest -q                                      # ~1 min on CPU
-```
+**Google Drive backup.** On your laptop, run `rclone config create gdrive drive scope=drive`. Then put the output of `rclone config show gdrive` into a Kaggle secret named `RCLONE_CONF`.
+
+**Tests:** `pip install -e ".[app,dev]" && pytest -q` (about 1 min on CPU).
 
 ## Status
 
 - [x] Data pipeline, models, two-stage training, evaluation, explainability, live server (tested on synthetic data)
 - [x] INCLUDE-50 frames extracted on Kaggle (958 videos, all pose-cropped)
 - [x] Pose stream + fusion, live signer crop matching training
-- [ ] Train Part A on Kaggle (pose, ViT, fusion) and Part B (experiments)
+- [x] One-file model bundle + one-command demo (`python -m islvit.demo`)
+- [ ] Train on Kaggle (notebook 2) and try the live demo
 - [ ] Signer labelling and unseen-signer test
 - [ ] Fill in the results in `paper/`
 

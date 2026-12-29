@@ -41,7 +41,8 @@ class RecogniserConfig:
     predict_every_s: float = 0.5
     min_prob: float = 0.5
     stable_k: int = 2
-    motion_thresh: float = 4.0  # mean abs pixel difference (0-255) between sampled frames
+    motion_thresh: float = 1.5  # mean abs pixel difference (0-255) between sampled frames (used without keypoints)
+    min_hand_frac: float = 0.25 # with keypoints: predict only if a hand is visible in >= this share of frames
     size: int = 224
     crop: str = "pose"          # "pose" (same as training) or "centre"
 
@@ -164,7 +165,13 @@ class Recogniser:
         self._last_pred_t = t
         items = self.buf.sample(c.n_frames)
         energy = motion_energy([cr for cr, _ in items])
-        if energy < c.motion_thresh:
+        kps = [k for _, k in items if k is not None]
+        if kps:   # skeleton available: "is someone signing?" = is a hand visible
+            hand_frac = float(np.mean([(k[33, 2] > 0) or (k[54, 2] > 0) for k in kps]))
+            idle = hand_frac < c.min_hand_frac
+        else:
+            idle = energy < c.motion_thresh
+        if idle:
             self._recent.clear()
             return {"t": t, "status": "idle", "motion": energy, "top": [], "word": None, "mode": self.mode}
         probs = self.predict_items(items)
