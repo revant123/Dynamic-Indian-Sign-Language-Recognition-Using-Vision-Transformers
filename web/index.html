@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Sign Language to text</title>
+<meta name="description" content="Recognises 50 Indian Sign Language words from your camera or a video, inside your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Indian Sign Language to text</h1>
+  <p>Sign one word at a time, or upload a video of one word. Your video never leaves this device.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Video">
+    <div class="view" id="view">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <p id="hint" class="hint">Loading the model…</p>
+    </div>
+    <div class="controls">
+      <button id="camera" disabled>Start camera</button>
+      <label class="button" id="uploadLabel" for="file">Upload a video</label>
+      <input id="file" type="file" accept="video/*" disabled>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section class="result" aria-label="Result">
+    <h2>Sign</h2>
+    <p id="word" class="word" aria-live="polite">–</p>
+    <p id="detail" class="detail">The answer and its confidence appear here.</p>
+    <ol id="top" class="top"></ol>
+    <h2>Words so far</h2>
+    <p id="transcript" class="transcript">–</p>
+    <button id="clear" class="quiet">Clear words</button>
+  </section>
+</main>
+<section class="about">
+  <details open>
+    <summary>How to get a good result</summary>
+    <ul>
+      <li>Keep your head, both shoulders and both hands in view, about 1–2 metres from the camera.</li>
+      <li>Start with your hands down, make the sign once, then lower your hands.</li>
+      <li>Any background works. Very dark rooms make hands hard to find.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>The 50 words it knows</summary>
+    <p id="words"></p>
+  </details>
+  <details>
+    <summary>How accurate is it?</summary>
+    <table id="scores"></table>
+    <p>“Confidence” is how sure the model is about this one sign. It is not the same as overall accuracy. Some words have different signs in different parts of India, and the model may only know one of them.</p>
+  </details>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
