@@ -1,116 +1,305 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indian Sign Language to text</title>
-<meta name="description" content="Reads Indian Sign Language words, letters and numbers from your camera or a video and builds a sentence, inside your browser.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanket · Learn Indian Sign Language</title>
+<meta name="description" content="Learn Indian Sign Language with a live recognition studio that reads your signs from the camera, inside your browser. Your video never leaves your device.">
+<meta name="theme-color" content="#090B14">
+<script>try { const t = JSON.parse(localStorage.getItem('isl-academy-v1') ?? '{}').theme; if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23121626'/><g stroke='%238B5CF6' stroke-width='2' stroke-linecap='round'><path d='M16 27V13M11 26l-2-9M21 26l2-9'/></g><g fill='%2322D3EE'><circle cx='16' cy='10' r='2.4'/><circle cx='8.5' cy='14.5' r='2.2'/><circle cx='23.5' cy='14.5' r='2.2'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Geist:wght@300..700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-speak" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.7 7-6.6 0-3.4-2.4-5.6-4-8.4-.6 2-1.6 3.1-3 3.6.2-2.6-.8-5-3-6.6.2 3.4-4 6-4 10.4C5 18.3 8 21 12 21z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7zM19 16c.3 1.8 1 2.6 2.7 2.8-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.2 2.4-1 2.7-2.8z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.4-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5z"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 9h9M7.5 13h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></symbol>
 </svg>
-<header>
-  <h1>Indian Sign Language to text</h1>
-  <p>Sign to your camera and read it as a sentence. Your video never leaves this device.</p>
-</header>
-<main>
-  <section class="stage" aria-label="Video">
-    <fieldset class="modes">
-      <legend>What are you signing?</legend>
-      <div class="seg">
-        <label><input type="radio" name="mode" value="words" checked><span>Words</span></label>
-        <label><input type="radio" name="mode" value="letters"><span>Letters</span></label>
-        <label><input type="radio" name="mode" value="numbers"><span>Numbers</span></label>
+
+<a class="skip" href="#app">Skip to content</a>
+<div class="shell">
+  <aside class="rail" aria-label="Main">
+    <a class="brand" href="#/" aria-label="Sanket home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 27V13M11 26l-2-9M21 26l2-9"/></g><g class="dots"><circle cx="16" cy="10" r="2.6"/><circle cx="8.5" cy="14.5" r="2.3"/><circle cx="23.5" cy="14.5" r="2.3"/></g></svg></span>
+      <span class="brand-name">Sanket<small>Indian Sign Language</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-route="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+      <a href="#/studio" data-route="studio"><svg aria-hidden="true"><use href="#i-studio"/></svg><span>Studio</span></a>
+      <a href="#/learn" data-route="learn"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Learn</span></a>
+      <a href="#/practice" data-route="practice"><svg aria-hidden="true"><use href="#i-target"/></svg><span>Practice</span></a>
+      <a href="#/progress" data-route="progress"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Progress</span></a>
+    </nav>
+    <div class="rail-foot">
+      <p class="private"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Your video and progress stay on this device.</span></p>
+      <button class="theme" id="theme" type="button" aria-label="Switch to light theme"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light theme</span></button>
+      <p class="made">Made by Revant Shukla and Sujal Pareek under Navneet Nayan (Final Year Project)</p>
+    </div>
+  </aside>
+
+  <main id="app" tabindex="-1">
+    <!-- ============ HOME ============ -->
+    <section class="page home" data-view="home" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="homeTitle" class="display">Good evening.</h1>
+          <p id="homeLede" class="lede">Learn Indian Sign Language with a studio that reads your signs as you make them.</p>
+          <div class="row">
+            <a class="btn primary" href="#/studio"><svg aria-hidden="true"><use href="#i-studio"/></svg>Open the studio</a>
+            <a class="btn" id="heroContinue" href="#/learn/alphabet">Start the alphabet</a>
+          </div>
+          <form class="name" id="nameForm" hidden>
+            <label for="nameInput">What should I call you?</label>
+            <div class="row"><input id="nameInput" maxlength="30" autocomplete="given-name"><button class="btn small" type="submit">Save</button></div>
+          </form>
+          <button class="link" id="nameEdit" type="button">Add your name</button>
+        </div>
+        <figure class="hero-hand">
+          <div id="heroHand"></div>
+          <figcaption>21 points on each hand. This is what the model reads, never your face or room.</figcaption>
+        </figure>
       </div>
-    </fieldset>
-    <div class="view" id="view" data-state="off">
-      <video id="video" playsinline muted></video>
-      <canvas id="overlay" aria-hidden="true"></canvas>
-      <div id="hintBox" class="hint"><p id="hint">Loading the model…</p><progress id="loading" max="6" value="0" aria-label="Loading"></progress></div>
-      <p id="status" class="status" role="status"></p>
-      <p id="caption" class="caption" aria-hidden="true"></p>
-    </div>
-    <progress id="reading" max="1" value="0" aria-label="Reading the video" hidden></progress>
-    <div class="controls">
-      <button id="camera" disabled><svg aria-hidden="true"><use href="#i-camera"/></svg><span>Start camera</span></button>
-      <label class="button" id="uploadLabel" for="file"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload a video</label>
-      <input id="file" type="file" accept="video/*" disabled>
-      <ul id="checks" class="checks" aria-label="What the camera can see" hidden>
-        <li data-check="body"><svg aria-hidden="true"><use href="#i-check"/></svg>Shoulders</li>
-        <li data-check="hand"><svg aria-hidden="true"><use href="#i-check"/></svg>Hands</li>
-        <li data-check="light"><svg aria-hidden="true"><use href="#i-check"/></svg>Light</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="talk" aria-labelledby="talkTitle">
-    <h2 id="talkTitle">Your sentence</h2>
-    <p id="sentence" class="sentence empty" aria-live="polite">Your sentence appears here.</p>
-    <ul id="transcript" class="chips" aria-label="Signs so far. Choose one to remove it."></ul>
-    <div class="row">
-      <button id="speak" disabled><svg aria-hidden="true"><use href="#i-speak"/></svg>Speak</button>
-      <button id="copy" class="quiet" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-      <button id="undo" class="quiet" disabled>Remove last</button>
-      <button id="clear" class="quiet" disabled>Clear</button>
-    </div>
-  </section>
-
-  <section class="result" aria-label="Result">
-    <h2>Last sign</h2>
-    <p id="word" class="word" aria-live="polite">–</p>
-    <p id="detail" class="detail">The answer and its confidence appear here.</p>
-    <h3 id="topTitle" hidden>Best 3 matches</h3>
-    <ol id="top" class="top" aria-labelledby="topTitle"></ol>
-    <p id="topHelp" class="help" hidden>Wrong answer? Choose the right word.</p>
-    <div class="practice" id="practice">
-      <h2>Practise</h2>
-      <p id="target" class="target">Get a sign to make, and see if it is read correctly.</p>
-      <p id="practiceNote" class="note" role="status"></p>
-      <div class="row">
-        <button id="next" class="quiet" disabled>Start practising</button>
-        <button id="endPractice" class="quiet" hidden>Stop</button>
-        <a id="how" target="_blank" rel="noopener noreferrer" hidden>Find a video of it</a>
+      <div class="today" aria-label="Today">
+        <div class="goal" id="goal"></div>
+        <dl class="stats" id="stats"></dl>
       </div>
-    </div>
-  </section>
-</main>
 
-<section class="about">
-  <section aria-labelledby="wordsTitle">
-    <h2 id="wordsTitle" class="big">Words it knows</h2>
-    <p class="lead">Choose a word to practise it.</p>
-    <label for="search">Search the words</label>
-    <input id="search" type="search" autocomplete="off" placeholder="For example: water">
-    <p id="count" class="help" role="status"></p>
-    <ul id="words" class="chips"></ul>
-    <button id="all" class="quiet" hidden></button>
-  </section>
-  <details open>
-    <summary>How to get a good result</summary>
-    <ul>
-      <li>Keep your head, both shoulders and both hands in view, about 1–2 metres from the camera.</li>
-      <li><b>Words:</b> make the sign once, then lower your hands before the next word.</li>
-      <li><b>Letters and numbers:</b> hold each one still until it is typed. Lower your hands to start a new word.</li>
-      <li>Sign in Indian Sign Language order, such as “Yesterday, I, market, go”. The sentence is put into English order.</li>
-      <li>The background does not need to be plain. Very dark rooms and harsh, washed-out light make hands hard to find.</li>
-    </ul>
-  </details>
-  <details>
-    <summary>How accurate is it?</summary>
-    <table id="scores"></table>
-    <p>“Confidence” is how sure the model is about this one sign. It is not the same as overall accuracy. Some words have different signs in different parts of India, and the model may only know one of them.</p>
-  </details>
-</section>
-<script type="module" src="app.js"></script>
+      <div class="home-grid">
+        <article class="panel continue" id="continueCard" aria-labelledby="continueTitle"></article>
+        <article class="panel daily" id="dailyCard" aria-labelledby="dailyTitle"></article>
+        <section class="panel week" aria-labelledby="weekTitle">
+          <h2 id="weekTitle">This week</h2>
+          <div id="weekChart"></div>
+        </section>
+        <section class="recommend" aria-labelledby="recTitle">
+          <h2 id="recTitle">Lessons to try next</h2>
+          <ol class="lesson-rows" id="recommend"></ol>
+        </section>
+        <section class="awards-strip" aria-labelledby="awardsTitle">
+          <h2 id="awardsTitle">Achievements</h2>
+          <ul class="awards" id="recentAwards"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="page studio" data-view="studio" aria-labelledby="studioTitle" hidden>
+      <header class="studio-head">
+        <div>
+          <h1 id="studioTitle" class="title">Recognition studio</h1>
+          <p class="sub">Sign to your camera, or drop in a short video. Everything runs in this browser.</p>
+        </div>
+        <fieldset class="modes">
+          <legend class="sr">What are you signing?</legend>
+          <div class="seg">
+            <label><input type="radio" name="mode" value="words" checked><span>Words</span></label>
+            <label><input type="radio" name="mode" value="letters"><span>Letters</span></label>
+            <label><input type="radio" name="mode" value="numbers"><span>Numbers</span></label>
+          </div>
+        </fieldset>
+      </header>
+
+      <div class="lab">
+        <div class="stage">
+          <div class="hud" id="hud" hidden>
+            <div class="hud-main"><span id="hudTitle">Daily challenge</span><b id="hudMeta">1 of 5</b></div>
+            <div class="hud-bar" aria-hidden="true"><i id="hudBar"></i></div>
+            <div class="row"><span id="hudScore" class="hud-score">0 right</span><button id="hudSkip" class="btn small ghost" type="button">Skip</button><button id="hudEnd" class="btn small ghost" type="button">End</button></div>
+          </div>
+          <div class="view" id="view" data-state="off">
+            <video id="video" playsinline muted></video>
+            <canvas id="overlay" aria-hidden="true"></canvas>
+            <div class="scan" aria-hidden="true"></div>
+            <div id="hintBox" class="hint"><p id="hint">Open the studio to load the model.</p><progress id="loading" max="6" value="0" aria-label="Loading" hidden></progress></div>
+            <p id="camState" class="cam-state" data-state="off" role="status"><i aria-hidden="true"></i><span>Camera off</span></p>
+            <p id="status" class="status" role="status"></p>
+            <p id="caption" class="caption" aria-hidden="true"></p>
+            <div class="done" id="done" hidden>
+              <svg aria-hidden="true" class="done-icon"><use href="#i-trophy"/></svg>
+              <h2 id="doneTitle">Challenge complete</h2>
+              <p id="doneText"></p>
+              <div class="row"><button class="btn primary" id="doneAgain" type="button">Go again</button><a class="btn" href="#/practice">Back to practice</a><button class="btn ghost" id="doneClose" type="button">Close</button></div>
+            </div>
+          </div>
+          <progress id="reading" max="1" value="0" aria-label="Reading the video" hidden></progress>
+          <div class="controls">
+            <button id="camera" class="btn primary" disabled><svg aria-hidden="true"><use href="#i-camera"/></svg><span>Start camera</span></button>
+            <label class="btn" id="uploadLabel" for="file"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload a video</label>
+            <input id="file" type="file" accept="video/*" disabled>
+            <ul id="checks" class="checks" aria-label="What the camera can see" hidden>
+              <li data-check="body"><svg aria-hidden="true"><use href="#i-check"/></svg>Shoulders</li>
+              <li data-check="hand"><svg aria-hidden="true"><use href="#i-check"/></svg>Hands</li>
+              <li data-check="light"><svg aria-hidden="true"><use href="#i-check"/></svg>Light</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="readout" aria-label="Result">
+          <div class="last">
+            <h2 class="label">Last sign</h2>
+            <div class="last-row">
+              <p id="word" class="word" aria-live="polite">–</p>
+              <div class="gauge" id="gauge" data-level="none" style="--p:0">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="track" cx="32" cy="32" r="27"/><circle class="arc" cx="32" cy="32" r="27" pathLength="100"/></svg>
+                <span id="gaugeValue">–</span><small>confidence</small>
+              </div>
+            </div>
+            <p id="detail" class="detail">The answer and its confidence appear here.</p>
+            <h3 id="topTitle" class="label" hidden>Best 3 matches</h3>
+            <ol id="top" class="top" aria-labelledby="topTitle"></ol>
+            <p id="topHelp" class="help" hidden>Wrong answer? Choose the right word.</p>
+          </div>
+          <div class="practice" id="practice">
+            <h2 class="label">Practise</h2>
+            <p id="target" class="target">Get a sign to make, and see if it is read correctly.</p>
+            <p id="practiceNote" class="note" role="status"></p>
+            <div class="row">
+              <button id="next" class="btn small" disabled>Start practising</button>
+              <button id="endPractice" class="btn small ghost" hidden>Stop</button>
+              <a id="how" class="link" target="_blank" rel="noopener noreferrer" hidden>Find a video of it</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lab-bottom">
+        <section class="talk" aria-labelledby="talkTitle">
+          <h2 id="talkTitle" class="label">Your sentence</h2>
+          <p id="sentence" class="sentence empty" aria-live="polite">Your sentence appears here.</p>
+          <ul id="transcript" class="chips" aria-label="Signs so far. Choose one to remove it."></ul>
+          <div class="row">
+            <button id="speak" class="btn small" disabled><svg aria-hidden="true"><use href="#i-speak"/></svg>Speak</button>
+            <button id="copy" class="btn small ghost" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+            <button id="undo" class="btn small ghost" disabled>Remove last</button>
+            <button id="clear" class="btn small ghost" disabled>Clear</button>
+          </div>
+        </section>
+        <section class="history-box" aria-labelledby="historyTitle">
+          <h2 id="historyTitle" class="label">Recognition history</h2>
+          <p id="historyEmpty" class="help">Signs read during this visit are listed here. They are not saved.</p>
+          <ol id="history" class="history"></ol>
+        </section>
+      </div>
+
+      <div class="studio-notes">
+        <details>
+          <summary>How to get a good result</summary>
+          <ul>
+            <li>Keep your head, both shoulders and both hands in view, about 1–2 metres from the camera.</li>
+            <li><b>Words:</b> make the sign once, then lower your hands before the next word.</li>
+            <li><b>Letters and numbers:</b> hold each one still until it is typed. Lower your hands to start a new word.</li>
+            <li>Sign in Indian Sign Language order, such as “Yesterday, I, market, go”. The sentence is put into English order.</li>
+            <li>The background does not need to be plain. Very dark rooms and harsh, washed-out light make hands hard to find.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>How accurate is it?</summary>
+          <table id="scores"></table>
+          <p>“Confidence” is how sure the model is about this one sign. It is not the same as overall accuracy. Some words have different signs in different parts of India, and the model may only know one of them.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ LEARN ============ -->
+    <section class="page learn" data-view="learn" aria-labelledby="learnTitle" hidden>
+      <header class="page-head">
+        <h1 id="learnTitle" class="title">Learn</h1>
+        <p class="sub" id="learnSub">Lessons built from the signs the studio can read.</p>
+        <div class="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr" for="search">Search every sign</label>
+          <input id="search" type="search" autocomplete="off" placeholder="Search every sign, for example water">
+        </div>
+      </header>
+      <div class="learn-layout">
+        <nav class="lesson-nav" aria-label="Lessons"><ol id="lessonNav"></ol></nav>
+        <div class="lesson" id="lesson" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRACTICE ============ -->
+    <section class="page practice-page" data-view="practice" aria-labelledby="practiceTitle" hidden>
+      <header class="page-head">
+        <h1 id="practiceTitle" class="title">Practice arena</h1>
+        <p class="sub">Sign to the camera and get scored, or test your ISL word order.</p>
+      </header>
+      <div class="arena" id="arena">
+        <article class="mode-card feature" id="dailyArena"></article>
+        <article class="mode-card">
+          <svg aria-hidden="true" class="mode-icon"><use href="#i-target"/></svg>
+          <h2>Sign it</h2>
+          <p>A random sign to make. When the studio reads it correctly, the next one appears.</p>
+          <div class="seg small" role="radiogroup" aria-label="Kind of sign for Sign it">
+            <label><input type="radio" name="randomKind" value="words" checked><span>Words</span></label>
+            <label><input type="radio" name="randomKind" value="letters"><span>Letters</span></label>
+            <label><input type="radio" name="randomKind" value="numbers"><span>Numbers</span></label>
+          </div>
+          <button class="btn" id="startRandom" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Start</button>
+        </article>
+        <article class="mode-card">
+          <svg aria-hidden="true" class="mode-icon"><use href="#i-clock"/></svg>
+          <h2>60-second sprint</h2>
+          <p>As many correct signs as you can in one minute. The clock starts with your camera.</p>
+          <div class="seg small" role="radiogroup" aria-label="Kind of sign for the sprint">
+            <label><input type="radio" name="sprintKind" value="letters" checked><span>Letters</span></label>
+            <label><input type="radio" name="sprintKind" value="numbers"><span>Numbers</span></label>
+            <label><input type="radio" name="sprintKind" value="words"><span>Words</span></label>
+          </div>
+          <button class="btn" id="startSprint" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Start sprint</button>
+        </article>
+        <article class="mode-card">
+          <svg aria-hidden="true" class="mode-icon"><use href="#i-quiz"/></svg>
+          <h2>Sentence quiz</h2>
+          <p>Eight questions on ISL word order: what a signed sentence means, and how to sign one. No camera needed.</p>
+          <button class="btn" id="startQuiz" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Start quiz</button>
+        </article>
+      </div>
+      <section class="quiz panel" id="quiz" hidden aria-live="polite"></section>
+      <section class="results" aria-labelledby="resultsTitle">
+        <h2 id="resultsTitle">Recent results</h2>
+        <div id="results"></div>
+      </section>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="page progress" data-view="progress" aria-labelledby="progressTitle" hidden>
+      <header class="page-head">
+        <h1 id="progressTitle" class="title">Progress</h1>
+        <p class="sub">Worked out from your practice in this browser. A sign counts as mastered after 3 correct readings.</p>
+      </header>
+      <div id="progressBody"></div>
+    </section>
+    <footer class="credit">Made by Revant Shukla and Sujal Pareek under Navneet Nayan (Final Year Project)</footer>
+  </main>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-inner" id="sheetBody"></div>
+</dialog>
+<script type="module" src="shell.js"></script>
 </body>
 </html>
