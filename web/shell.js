@@ -47,7 +47,7 @@ function show() {
     for (const s of document.querySelectorAll('[data-view]')) s.hidden = s.dataset.view !== view;
     for (const a of document.querySelectorAll('[data-route]')) a.removeAttribute('aria-current');
     document.querySelector(`[data-route=${view}]`)?.setAttribute('aria-current', 'page');
-    document.title = `${TITLES[view]} · Sanket`;
+    document.title = `${TITLES[view]} · Indian Sign Language to text`;
     render(view, arg);
     if (from !== view) scrollTo({ top: 0 });
   };
