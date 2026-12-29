@@ -51,27 +51,31 @@
   "Death",
   "Election"
  ],
- "temperature": 0.8500000000000001,
+ "temperature": 0.8,
  "scores": [
   [
    "INCLUDE lab test videos (50 words)",
-   "93.8% (180 of 192)"
+   "91.1% (175 of 192)"
   ],
   [
    "Same videos, first 75% of the sign only",
-   "93.8% (180 of 192)"
+   "89.1% (171 of 192)"
   ],
   [
    "Same videos, first 50% of the sign only",
-   "88.5% (170 of 192)"
+   "86.5% (166 of 192)"
   ],
   [
    "Outside dictionary videos (a signer it never saw, 32 words)",
-   "41.3% (19 of 46)"
+   "54.3% (25 of 46)"
+  ],
+  [
+   "Real-world videos (3 Deaf signers it never saw, 40 words)",
+   "92.5% (332 of 359)"
   ],
   [
    "Outside home videos (3 people it never saw, 3 words)",
-   "97.2% (35 of 36)"
+   "100.0% (36 of 36)"
   ]
  ]
 }
