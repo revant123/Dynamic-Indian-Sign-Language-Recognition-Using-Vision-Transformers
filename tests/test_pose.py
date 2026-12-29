@@ -128,7 +128,7 @@ def test_realtime_pose_and_fusion_modes(tmp_path):
         def forward(self, clip):
             return clip.mean(dim=(1, 2, 3, 4)).unsqueeze(-1).repeat(1, 4)
 
-    cfg = RecogniserConfig(motion_thresh=0.0, stable_k=1, min_prob=0.0, crop="centre")
+    cfg = RecogniserConfig(motion_thresh=0.0, min_hand_frac=0.0, stable_k=1, min_prob=0.0, crop="centre")
     for vit, mode in ((None, "pose"), (TinyVit(), "fusion")):
         rec = Recogniser(vit, classes, cfg, device="cpu", pose_model=pose, weight_vit=0.3)
         assert rec.mode == mode
@@ -141,3 +141,24 @@ def test_realtime_pose_and_fusion_modes(tmp_path):
                 outs.append(r)
         assert outs and all(len(o["top"]) == 3 and o["mode"] == mode for o in outs)
         assert abs(sum(p for _, p in outs[-1]["top"]) - 1) < 1.0   # top-3 of a probability vector
+
+
+def test_bundle_and_demo_configure(tmp_path):
+    """train -> islvit_model.zip -> demo picks pose mode on CPU -> server answers."""
+    from islvit import bundle, demo
+    man, kp = _dataset(tmp_path, n_per=16)
+    runs = tmp_path / "runs"
+    train_pose.main(["--manifest", str(man), "--keypoints", str(kp), "--out", str(runs / "pose_tf"),
+                     "--epochs", "2", "--dim", "32", "--depth", "1", "--workers", "0"])
+    info = bundle.make(str(runs), str(tmp_path / "islvit_model.zip"))
+    assert info["contains"] == ["pose.pt"] and info["streams"] == ["pose"]
+    chosen = demo.configure(str(tmp_path / "islvit_model.zip"), "auto")
+    assert chosen["mode"] == "pose"
+    with pytest.raises(SystemExit):
+        demo.configure(str(tmp_path / "islvit_model.zip"), "fusion")   # no ViT inside
+    demo.configure(str(tmp_path / "islvit_model.zip"), "pose")
+    sys.path.insert(0, str(demo.REPO_ROOT))
+    import app.server as server
+    server._state.clear()
+    from fastapi.testclient import TestClient
+    assert TestClient(server.app).get("/health").json()["mode"] == "pose"
