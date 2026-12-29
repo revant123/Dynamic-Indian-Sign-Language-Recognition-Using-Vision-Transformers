@@ -19,6 +19,30 @@ ISL video ─► 16 frames (uniform) ─► │                                 
 * **Pose stream (skeleton).** 33 body and 2×21 hand landmarks per frame. Each frame becomes body-relative hand positions (where the hands are) plus wrist-relative hand shapes (what the handshape is), and a 4-layer transformer reads the sequence. It ignores background and lighting, and it runs in real time on a laptop CPU. This is the input type behind the strongest published INCLUDE results (AI4Bharat's OpenHands, and HWGAT).
 * **Fusion.** The two streams make different mistakes. Their log-probabilities are mixed with a weight `w` chosen on the validation videos only.
 
+## Website: live camera and video upload
+
+`web/` is a static site that recognises the 50 words from a camera or an uploaded clip. The skeleton model runs inside the browser (MediaPipe + ONNX Runtime Web), so video never leaves the visitor's device. It shows a confidence score, answers before the sign ends when it is sure, and says "Not sure" when it is not. It uses the skeleton stream only, not the DeiT image stream.
+
+Run it locally: `python3 -m http.server -d web 8000`, then open http://localhost:8000.
+
+### Lab-to-outside results
+
+INCLUDE is recorded in one setting. To make the model work elsewhere, about 15% of every training batch comes from other sources: the ISLRTC dictionary (52 clips, 40 words) and home videos of 4 people (48 clips, 3 words). Testing uses only people the model never saw.
+
+| Skeleton model | INCLUDE test (192) | BridgeConn dictionary (46 clips, 32 words) | Home videos, 3 new people (36 clips, 3 words) |
+|---|---|---|---|
+| E1 INCLUDE only | 90.1% | 23.9% | 30.6% |
+| E2 + unfinished, mirrored and turned signs | 90.6% | 34.8% | 47.2% |
+| E3 + 15% outside clips | 90.6% | 39.1% | 100% |
+| E4 + pauses cut (two seeds) | 92.7% / 87.5% | 39.1% / 37.0% | 97.2% / 97.2% |
+| **Website: average of both E4 models** | **93.8%** | **41.3%** | **97.2%** |
+
+After only the first half of the sign, the website model is right on 88.5% of the INCLUDE test videos.
+
+**Limits.** The outside tests are small, and the home videos cover only Hello, Good Morning and Thank you. The dictionaries sometimes use a different regional sign for the same word. Two seeds of the same model differ by about 5 points on the INCLUDE test, so small gaps in this table mean little. INCLUDE has no signer IDs, so its test set may contain people seen in training. A second home-video set was left out because it showed the same people as the training clips.
+
+**Outside data:** [ISLRTC dictionary](https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded), [BridgeConn sign dictionary](https://huggingface.co/datasets/bridgeconn/sign-dictionary-isl) (CC BY-SA 4.0), [Indian Dynamic Sign Language dataset](https://www.kaggle.com/datasets/pratikshadewarde/indian-dynamic-sign-language-dataset). The exact clips and splits are in `data/outside.csv`.
+
 ## Research questions and the experiment that answers each
 
 | Question | Runs (in `notebooks/ISL_ViT_Colab.ipynb`) |
@@ -63,6 +87,7 @@ src/islvit/
   realtime.py             time-based buffer, live signer crop, pose/ViT/fusion, stable word emission
   bundle.py / demo.py     pack trained models into islvit_model.zip; one-command live demo
   sync.py                 Google Drive backup/restore via rclone (resumable Kaggle runs)
+web/                      the website (runs in the browser)
 app/                      FastAPI WebSocket server + browser client
 notebooks/                Colab notebook that runs every experiment
 paper/                    IEEE-format research paper (LaTeX)
