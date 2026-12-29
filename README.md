@@ -2,8 +2,8 @@
 
 Recognises dynamic, word-level Indian Sign Language (ISL) signs from video and converts them to text. A pretrained **DeiT-Small** Vision Transformer encodes each frame. A lightweight **temporal attention head** then reads the 16 frame embeddings in order to recognise the motion that makes up a word sign. Trained and evaluated on **INCLUDE-50** (IIT Madras / AI4Bharat) on a free Colab T4.
 
-Final-year major project, Department of Computing Technologies, SRM Institute of Science and Technology.
-Team: Arin Dhakar, Vishwaroop Singh · Guide: Mrs. R. L. Jasmine
+Final-year major project, Department of Computing Technologie, SRM Institute of Science and Technology.
+Team: Revant Shukla , Sujal Pareek · Guide: Navneet Nayan Sir 
 
 ## Pipeline
 
