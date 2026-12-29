@@ -27,6 +27,8 @@ ISL video ─► 16 frames (uniform) ─► │                                 
 * **Letters A–Z and numbers 0–9:** separate modes, because 1/I, 2/V and 0/O have the same hand shape in ISL.
 * **Sentences:** fixed grammar rules put the signs into English order ("Yesterday, I, market, go" → "I went to the market yesterday."). Long sentences can come out wrong.
 
+* **Practice:** it gives you a sign to make and checks it, hands-free. Practice signs stay out of the sentence.
+
 Run it locally: `python3 -m http.server -d web 8000`, then open http://localhost:8000.
 
 ### Results
