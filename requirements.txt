@@ -9,6 +9,8 @@ scikit-learn
 matplotlib
 tqdm
 pyyaml
+tabulate
+certifi
 mediapipe>=0.10.30
 fastapi>=0.110
 uvicorn[standard]>=0.29
