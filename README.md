@@ -27,21 +27,26 @@ Run it locally: `python3 -m http.server -d web 8000`, then open http://localhost
 
 ### Lab-to-outside results
 
-INCLUDE is recorded in one setting. To make the model work elsewhere, about 15% of every training batch comes from other sources: the ISLRTC dictionary (52 clips, 40 words) and home videos of 4 people (48 clips, 3 words). Testing uses only people the model never saw.
+INCLUDE is recorded in one setting. To make the model work elsewhere, training also uses clips from other sources: ISL-Connect (1,599 clips, 40 words, 10 Deaf signers in everyday places), the ISLRTC dictionary (52 clips) and home videos of 4 people (48 clips). Signers in the ISL-Connect and home-video tests are never in training.
 
-| Skeleton model | INCLUDE test (192) | BridgeConn dictionary (46 clips, 32 words) | Home videos, 3 new people (36 clips, 3 words) |
-|---|---|---|---|
-| E1 INCLUDE only | 90.1% | 23.9% | 30.6% |
-| E2 + unfinished, mirrored and turned signs | 90.6% | 34.8% | 47.2% |
-| E3 + 15% outside clips | 90.6% | 39.1% | 100% |
-| E4 + pauses cut (two seeds) | 92.7% / 87.5% | 39.1% / 37.0% | 97.2% / 97.2% |
-| **Website: average of both E4 models** | **93.8%** | **41.3%** | **97.2%** |
+| Skeleton model | INCLUDE test (192) | ISL-Connect, 3 new signers (359 clips, 40 words) | BridgeConn dictionary (46 clips, 32 words) | Home videos, 3 new people (36 clips, 3 words) |
+|---|---|---|---|---|
+| E1 INCLUDE only | 90.1% | – | 23.9% | 30.6% |
+| E2 + unfinished, mirrored and turned signs | 90.6% | – | 34.8% | 47.2% |
+| E3 + 15% outside clips | 90.6% | – | 39.1% | 100% |
+| E4 + pauses cut (average of two seeds; first website) | 93.8% | 59.1% | 41.3% | 97.2% |
+| E5 + ISL-Connect, 50% outside clips (average of two seeds) | 92.2% | 92.2% | 54.3% | 100% |
+| **E5 + ISL-Connect, 70% outside clips (website)** | **91.1%** | **92.5%** | **54.3%** | **100%** |
 
-After only the first half of the sign, the website model is right on 88.5% of the INCLUDE test videos.
+The website model was chosen on validation clips (2 other ISL-Connect signers, INCLUDE validation videos and one home-video signer). On the 3 new signers its top 3 guesses contain the right word 98.1% of the time, and it is right on 88.6% after the first half of the sign. Per signer: 90.8%, 93.3%, 93.3%.
 
-**Limits.** The outside tests are small, and the home videos cover only Hello, Good Morning and Thank you. The dictionaries sometimes use a different regional sign for the same word. Two seeds of the same model differ by about 5 points on the INCLUDE test, so small gaps in this table mean little. INCLUDE has no signer IDs, so its test set may contain people seen in training. A second home-video set was left out because it showed the same people as the training clips.
+**Lighting** (120 clips of the 3 new signers, changed by software, E4 → website): unchanged 59% → 95%, dim 55% → 93%, yellow light 58% → 93%, very dark and noisy 48% → 79%, overexposed 44% → 72%.
 
-**Outside data:** [ISLRTC dictionary](https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded), [BridgeConn sign dictionary](https://huggingface.co/datasets/bridgeconn/sign-dictionary-isl) (CC BY-SA 4.0), [Indian Dynamic Sign Language dataset](https://www.kaggle.com/datasets/pratikshadewarde/indian-dynamic-sign-language-dataset). The exact clips and splits are in `data/outside.csv`.
+**Limits.** ISL-Connect has no clips for 10 words (long, Shoes, T-Shirt, Cell phone, Priest, train ticket, Brother, you (plural), Fall, Death), so those still rest mostly on lab videos. The two dictionaries sometimes use a different regional sign for the same word, and the dictionary test is small. One ISL-Connect test clip is not counted because no raised hands were found in it. Fairness across skin tones has not been measured. INCLUDE has no signer IDs, so its test set may contain people seen in training; two seeds of the same model differ by several points on it. A second home-video set was left out because it showed the same people as the training clips.
+
+Rebuild the ISL-Connect clips with `python -m islvit.data.isl_connect` (about 50 minutes; see the top of that file).
+
+**Outside data:** [ISL-Connect](https://arxiv.org/abs/2612.32802) (CC BY 4.0), [ISLRTC dictionary](https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded), [BridgeConn sign dictionary](https://huggingface.co/datasets/bridgeconn/sign-dictionary-isl) (CC BY-SA 4.0), [Indian Dynamic Sign Language dataset](https://www.kaggle.com/datasets/pratikshadewarde/indian-dynamic-sign-language-dataset). The exact clips and splits are in `data/outside.csv`.
 
 ## Research questions and the experiment that answers each
 
@@ -73,6 +78,7 @@ src/islvit/
   data/download.py        fetch only the needed INCLUDE videos from Zenodo, one zip at a time
   data/extract_frames.py  uniform sampling, MediaPipe signer crop
   data/datasets.py        frame / clip datasets, augmentation, leaky split for the leakage study
+  data/isl_connect.py     real-world clips from ISL-Connect, read the way the website reads video
   data/signers.py         semi-automatic signer labelling
   models/                 DeiT / CNN backbones, temporal heads, end-to-end VideoClassifier
   train_frame.py          stage 1 (AMP, checkpoint + resume, early stopping on val)
