@@ -19,34 +19,42 @@ ISL video ─► 16 frames (uniform) ─► │                                 
 * **Pose stream (skeleton).** 33 body and 2×21 hand landmarks per frame. Each frame becomes body-relative hand positions (where the hands are) plus wrist-relative hand shapes (what the handshape is), and a 4-layer transformer reads the sequence. It ignores background and lighting, and it runs in real time on a laptop CPU. This is the input type behind the strongest published INCLUDE results (AI4Bharat's OpenHands, and HWGAT).
 * **Fusion.** The two streams make different mistakes. Their log-probabilities are mixed with a weight `w` chosen on the validation videos only.
 
-## Website: live camera and video upload
+## Website: words, letters, numbers and sentences
 
-`web/` is a static site that recognises the 50 words from a camera or an uploaded clip. The skeleton model runs inside the browser (MediaPipe + ONNX Runtime Web), so video never leaves the visitor's device. It shows a confidence score, answers before the sign ends when it is sure, and says "Not sure" when it is not. It uses the skeleton stream only, not the DeiT image stream.
+`web/` is a static site that reads Indian Sign Language from a camera or an uploaded clip (up to 1 minute). Everything runs inside the browser (MediaPipe + ONNX Runtime Web), so video never leaves the visitor's device. It uses skeleton models only, not the DeiT image stream.
+
+* **Words:** 499 words. It finds where each sign starts and ends, answers early when it is sure, shows "Not sure" with choices when it is not, and adds nothing when the movement is not a sign it knows.
+* **Letters A–Z and numbers 0–9:** separate modes, because 1/I, 2/V and 0/O have the same hand shape in ISL.
+* **Sentences:** fixed grammar rules put the signs into English order ("Yesterday, I, market, go" → "I went to the market yesterday."). Long sentences can come out wrong.
 
 Run it locally: `python3 -m http.server -d web 8000`, then open http://localhost:8000.
 
-### Lab-to-outside results
+### Results
 
-INCLUDE is recorded in one setting. To make the model work elsewhere, training also uses clips from other sources: ISL-Connect (1,599 clips, 40 words, 10 Deaf signers in everyday places), the ISLRTC dictionary (52 clips) and home videos of 4 people (48 clips). Signers in the ISL-Connect and home-video tests are never in training.
+The word model was chosen and its settings tuned on 2 validation signers, then tested on 3 other signers. After a first test of an earlier version, one cutting rule was added and the model was retrained (both decided on validation signers); these are the results of the final version.
 
-| Skeleton model | INCLUDE test (192) | ISL-Connect, 3 new signers (359 clips, 40 words) | BridgeConn dictionary (46 clips, 32 words) | Home videos, 3 new people (36 clips, 3 words) |
-|---|---|---|---|---|
-| E1 INCLUDE only | 90.1% | – | 23.9% | 30.6% |
-| E2 + unfinished, mirrored and turned signs | 90.6% | – | 34.8% | 47.2% |
-| E3 + 15% outside clips | 90.6% | – | 39.1% | 100% |
-| E4 + pauses cut (average of two seeds; first website) | 93.8% | 59.1% | 41.3% | 97.2% |
-| E5 + ISL-Connect, 50% outside clips (average of two seeds) | 92.2% | 92.2% | 54.3% | 100% |
-| **E5 + ISL-Connect, 70% outside clips (website)** | **91.1%** | **92.5%** | **54.3%** | **100%** |
+| Test (people never seen in training unless noted) | Result |
+|---|---|
+| 499 words, 3 signers, one sign per clip | 87.4% right, 96.1% in the top 3 |
+| INCLUDE lab videos (signers may overlap with training) | 96.9% |
+| BridgeConn dictionary (46 clips; often other regional signs) | 54.3% |
+| Three signs in a row, hands lowered between them (450 signs) | 80% found; 90% of the words shown are right |
+| Three signs in a row, hands kept up (444 signs) | 56% found; 89% of the words shown are right |
+| Everyday videos, nobody signing (12 minutes) | 2 made-up words |
+| Hand held still, or seen for ¼ second (400 made-up cases) | 0 words shown |
+| A real sign started, hand held, then lowered (300) | wrong word 26%, the signer's word 42%, nothing 33% |
+| Letters, 1 signer (4,827 letters) | 91.7% |
+| Numbers, photos of 4 people | 200 of 200 |
 
-The website model was chosen on validation clips (2 other ISL-Connect signers, INCLUDE validation videos and one home-video signer). On the 3 new signers its top 3 guesses contain the right word 98.1% of the time, and it is right on 88.6% after the first half of the sign. Per signer: 90.8%, 93.3%, 93.3%.
+**Lighting** (120 clips, changed by software): unchanged 80%, dim 76%, yellow light 81%, very dark and noisy 65%, overexposed 49%.
 
-**Lighting** (120 clips of the 3 new signers, changed by software, E4 → website): unchanged 59% → 95%, dim 55% → 93%, yellow light 58% → 93%, very dark and noisy 48% → 79%, overexposed 44% → 72%.
+**Limits.** With 499 words to choose from, the original 50 words are recognised less often than by the earlier 50-word model (80% against 95% on the same 120 clips). Fast signing without pauses is not supported. Weak letters are X, O, U, M and K; Q and R fail when the tracker sees only one hand. Numbers were tested on photos, not live signing. Regional signs differ, and the model may know only one of them. Fairness across skin tones, Safari and phones has not been measured.
 
-**Limits.** ISL-Connect has no clips for 10 words (long, Shoes, T-Shirt, Cell phone, Priest, train ticket, Brother, you (plural), Fall, Death), so those still rest mostly on lab videos. The two dictionaries sometimes use a different regional sign for the same word, and the dictionary test is small. One ISL-Connect test clip is not counted because no raised hands were found in it. Fairness across skin tones has not been measured. INCLUDE has no signer IDs, so its test set may contain people seen in training; two seeds of the same model differ by several points on it. A second home-video set was left out because it showed the same people as the training clips.
+### Rebuild
 
-Rebuild the ISL-Connect clips with `python -m islvit.data.isl_connect` (about 50 minutes; see the top of that file).
+`python -m islvit.train_words` and `python -m islvit.train_hands` train the models (see the top of each file), and `python -m islvit.export_web` writes `web/model/`. The exact clips of the earlier 50-word model are in `data/outside.csv`.
 
-**Outside data:** [ISL-Connect](https://arxiv.org/abs/2612.32802) (CC BY 4.0), [ISLRTC dictionary](https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded), [BridgeConn sign dictionary](https://huggingface.co/datasets/bridgeconn/sign-dictionary-isl) (CC BY-SA 4.0), [Indian Dynamic Sign Language dataset](https://www.kaggle.com/datasets/pratikshadewarde/indian-dynamic-sign-language-dataset). The exact clips and splits are in `data/outside.csv`.
+**Data:** [ISL-Connect](https://arxiv.org/abs/2612.32802) (CC BY 4.0), INCLUDE (CC BY 4.0), [ISLRTC dictionary](https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded), [BridgeConn sign dictionary](https://huggingface.co/datasets/bridgeconn/sign-dictionary-isl) (CC BY-SA 4.0), [Indian Dynamic Sign Language dataset](https://www.kaggle.com/datasets/pratikshadewarde/indian-dynamic-sign-language-dataset), ISL-Fingerspelling by kirandevraj (**CC BY-NC 4.0: non-commercial use only**), Kaggle letter and number photos by prathumarikeri and sarthakhambir (CC BY-SA 4.0) and biswajit002 (MIT), and HMDB51 for everyday movements.
 
 ## Research questions and the experiment that answers each
 
@@ -89,6 +97,9 @@ src/islvit/
   keypoints.py            MediaPipe body + two-hand landmarks from the cropped frames
   models/pose.py          skeleton features (body-relative positions, hand shapes) + transformer
   train_pose.py           pose stream training
+  train_words.py          499-word model for the website, with a "not a sign" answer
+  train_hands.py          letter and number models for the website (models/hands.py)
+  export_web.py           writes web/model/
   fuse.py                 validation-tuned late fusion of the two streams
   realtime.py             time-based buffer, live signer crop, pose/ViT/fusion, stable word emission
   bundle.py / demo.py     pack trained models into islvit_model.zip; one-command live demo
