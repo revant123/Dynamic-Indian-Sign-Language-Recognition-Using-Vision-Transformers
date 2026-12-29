@@ -8,7 +8,13 @@ ort.env.wasm.numThreads = 1;
 const MODELS = 'https://storage.googleapis.com/mediapipe-models/';
 const $ = (id) => document.getElementById(id);
 const video = $('video'), overlay = $('overlay'), ctx = overlay.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let meta, nets, mode = 'words', pose, hands, clock = 0, run = 0, stream = null;
+
+/** A short pop that shows what just changed. */
+function pop(el) { if (!calm.matches) el.animate([{ scale: 0.85, opacity: 0.3 }, { scale: 1, opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+function hint(text) { $('hintBox').hidden = !text; $('hint').textContent = text ?? ''; }
+function status(text) { if ($('status').textContent !== text) $('status').textContent = text; }
 
 async function load() {
   const files = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm');
@@ -18,12 +24,13 @@ async function load() {
   };
   const net = (name) => ort.InferenceSession.create(`model/${name}.onnx`);
   let words, letters, numbers;
+  const step = (p) => p.then((v) => { $('loading').value++; return v; });
   [meta, words, letters, numbers, pose, hands] = await Promise.all([
     fetch('model/meta.json').then((r) => r.json()), net('words'), net('letters'), net('numbers'),
     make(PoseLandmarker, 'pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task', { numPoses: 1 }),
     make(HandLandmarker, 'hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task',
       { numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5 }),
-  ]);
+  ].map(step));
   nets = { words, letters, numbers };
 }
 
@@ -45,9 +52,12 @@ function forget() {
 function draw(found) {
   if (overlay.width !== video.videoWidth) { overlay.width = video.videoWidth; overlay.height = video.videoHeight; }
   ctx.clearRect(0, 0, overlay.width, overlay.height);
-  ctx.fillStyle = '#4cc79b';
-  const r = overlay.width / 160;
-  for (const h of found) for (const p of h) { ctx.beginPath(); ctx.arc(p.x * overlay.width, p.y * overlay.height, r, 0, 7); ctx.fill(); }
+  const w = overlay.width, at = (p) => [p.x * w, p.y * overlay.height];
+  ctx.lineWidth = w / 130; ctx.lineCap = 'round'; ctx.strokeStyle = '#35d0c8'; ctx.fillStyle = '#ffc933';
+  for (const h of found) {
+    ctx.beginPath(); for (const { start, end } of HandLandmarker.HAND_CONNECTIONS) { ctx.moveTo(...at(h[start])); ctx.lineTo(...at(h[end])); } ctx.stroke();
+    for (const i of [4, 8, 12, 16, 20]) { ctx.beginPath(); ctx.arc(...at(h[i]), w / 95, 0, 7); ctx.fill(); }
+  }
 }
 
 /** Chances for every word, best first. "none" means the hands are not making a sign it knows. */
@@ -72,20 +82,51 @@ const tokens = [];                       // {w} for a sign, {w, spelled: true} f
 let added = false;                       // did the answer on screen add the last word?
 let open = false;                        // may the next letter join the last spelled word?
 function render() {
-  $('transcript').textContent = tokens.map((t) => t.w).join(' · ') || '–';
+  $('transcript').replaceChildren(...tokens.map((t, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.textContent = t.w; b.setAttribute('aria-label', `Remove ${t.w}`); b.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#i-x"/></svg>');
+    b.onclick = () => { tokens.splice(i, 1); added = open = false; render(); ($('transcript').querySelectorAll('button')[Math.min(i, tokens.length - 1)] ?? $('camera')).focus(); };
+    li.append(b); return li;
+  }));
   $('sentence').textContent = tokens.length ? sentence(tokens) : 'Your sentence appears here.';
-  $('undo').disabled = $('clear').disabled = $('speak').disabled = !tokens.length;
+  $('sentence').classList.toggle('empty', !tokens.length);
+  for (const id of ['undo', 'clear', 'speak', 'copy']) $(id).disabled = !tokens.length;
 }
-function addWord(w) { tokens.push({ w }); added = true; open = false; render(); }
+function addWord(w) { if (target) return; tokens.push({ w }); added = true; open = false; render(); pop($('transcript').lastElementChild); }
 function replaceWord(w) { if (added) tokens.pop(); addWord(w); }
 function addLetter(c) {
+  if (target) return;
   const last = tokens[tokens.length - 1];
   if (open && last?.spelled) last.w += c; else tokens.push({ w: c, spelled: true });
   open = true; added = false; render();
 }
 
+/* ---------- practice: signs made here are checked against `target` and stay out of the sentence ---------- */
+let target = null, won = false, score = 0;
+function practise(w) {
+  const names = meta[mode].names.filter((n) => n !== 'none' && n !== target);
+  target = w ?? names[Math.floor(Math.random() * names.length)]; won = false;
+  const b = document.createElement('b'); b.textContent = target;
+  $('target').replaceChildren(mode === 'words' ? 'Sign this word:' : mode === 'letters' ? 'Sign this letter:' : 'Sign this number:', b); pop(b);
+  $('practiceNote').textContent = stream ? '' : 'Start your camera to try it.'; $('practiceNote').className = 'note';
+  $('next').textContent = 'Another one'; $('endPractice').hidden = $('how').hidden = false;
+  $('how').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`Indian Sign Language ISLRTC ${mode === 'words' ? '' : mode.slice(0, -1) + ' '}${target}`)}`;
+}
+function endPractice() {
+  target = null; score = 0; $('target').textContent = 'Get a sign to make, and see if it is read correctly.'; $('practiceNote').textContent = ''; $('practiceNote').className = 'note';
+  $('next').textContent = 'Start practising'; $('endPractice').hidden = $('how').hidden = true;
+}
+function judge(w, top = []) {
+  if (!target || won) return;
+  won = w === target;
+  $('practiceNote').className = won ? 'note right' : 'note';
+  $('practiceNote').textContent = won ? `Correct! ${++score} right so far.` : top.some(([t]) => t === target) ? `Close. “${target}” was one of my best 3 guesses. Try again.` : w ? `I read that as “${w}”. Try again.` : 'I could not tell. Try again.';
+  if (won) { const was = target; pop($('practiceNote')); setTimeout(() => { if (won && target === was) practise(); }, 2200); }     // hands-free: the user sits away from the screen
+}
+
 function setMatches(top, title, choose) {
-  $('topTitle').textContent = title; $('topHelp').hidden = !choose;
+  choose &&= !target;
+  $('topTitle').textContent = title; $('topTitle').hidden = !top.length; $('topHelp').hidden = !choose;
   $('top').replaceChildren(...top.map(([w, p]) => {
     const li = document.createElement('li'), d = document.createElement(choose ? 'button' : 'div'), a = document.createElement('span'), b = document.createElement('span'), i = document.createElement('i');
     a.textContent = w; b.textContent = `${Math.round(p * 100)}%`; i.style.width = `${p * 100}%`;
@@ -94,20 +135,24 @@ function setMatches(top, title, choose) {
     return li;
   }));
 }
-function say(word, detail) { $('word').textContent = word; $('detail').textContent = detail; }
+function say(word, detail) {
+  $('word').textContent = word; $('detail').textContent = detail; $('caption').textContent = word === '–' ? '' : word;
+  if (word === '–') return;
+  pop($('caption')); clearTimeout(say.timer); $('view').dataset.state = 'found'; say.timer = setTimeout(() => { if ($('view').dataset.state === 'found') $('view').dataset.state = 'ready'; }, 900);
+}
 function blank(detail = 'The answer and its confidence appear here.') { say('–', detail); setMatches([], 'Best 3 matches', false); added = false; }
 
 /** Show the answer for a finished sign. Nothing is added when the hands were not making a known sign. */
 function answer({ none, top }, detail, early) {
   const [w, p] = top[0];
   if (none || p < meta.words.ok) {
-    if (early) return;
+    if (early) { judge(early); return; }
     if (none || p < 0.2) { blank('That did not look like a sign I know, so nothing was added.'); return; }
-    added = false; say('Not sure', 'Choose the right word below, or sign it again.'); setMatches(top, 'It may be one of these', true); return;
+    added = false; say('Not sure', target ? 'Sign it again.' : 'Choose the right word below, or sign it again.'); setMatches(top, 'It may be one of these', true); judge(null, top); return;
   }
   if (early && w !== early) replaceWord(w); else if (!early) { added = false; addWord(w); }
   say(w, `${Math.round(p * 100)}% confident. ${early ? (w === early ? 'Answered early, and the full sign agrees.' : `Corrected from “${early}” after the full sign.`) : detail}`);
-  setMatches(top, 'Best 3 matches', true);
+  setMatches(top, 'Best 3 matches', true); judge(w, top);
 }
 
 const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
@@ -128,27 +173,36 @@ const STATUS = {
 
 function typed(r) {
   if (r.space) open = false;
-  if (r.add) { addLetter(r.add); say(r.add, `${Math.round(r.chance * 100)}% confident.`); } else if (r.top) $('detail').textContent = `Reading ${r.top}… hold still.`;
+  if (r.add) { addLetter(r.add); say(r.add, `${Math.round(r.chance * 100)}% confident.`); judge(r.add); } else if (r.top) $('detail').textContent = `Reading ${r.top}… hold still.`;
 }
+
+/** Live ticks for what the camera can see. */
+function check(k) {
+  const seen = k ? { body: bodySeen(k), hand: k[33][2] > 0 || k[54][2] > 0, light: !dark } : {};
+  for (const li of $('checks').children) li.classList.toggle('on', !!seen[li.dataset.check]);
+}
+let dark = false;
 
 async function live(id) {
   const cut = new Cutter(), spell = new Speller(meta[mode].names, ...TYPING[mode]);
   forget();
-  let votes = [], early = null, lastGuess = 0, lastTime = -1, dark = false, darkAt = 0;
+  let votes = [], early = null, lastGuess = 0, lastTime = -1, darkAt = 0;
   while (run === id) {
     await nextFrame();
     if (run !== id || video.readyState < 2 || video.currentTime === lastTime) continue;   // only new camera pictures
     lastTime = video.currentTime;
     const t = performance.now(), k = look();
     if (t - darkAt > 1000) { darkAt = t; dark = tooDark(); }
+    check(k);
     if (mode !== 'words') {
       typed(spell.push(t, await readHand(k)));
       if (run !== id) return;
-      $('status').textContent = dark ? 'It is very dark. Turn on a light so I can see your hands.' : STATUS[mode];
+      status(dark ? 'It is very dark. Turn on a light so I can see your hands.' : target ? `Sign and hold: ${target}` : STATUS[mode]);
       continue;
     }
     const { state, done } = cut.push({ t, k });
-    $('status').textContent = dark && state !== 'sign' ? 'It is very dark. Turn on a light so I can see your hands.' : STATUS.words[state];
+    status(dark && state !== 'sign' ? 'It is very dark. Turn on a light so I can see your hands.' : target && state !== 'body' ? `Sign: ${target}` : STATUS.words[state]);
+    if (state === 'sign') { if (!early) $('view').dataset.state = 'sign'; } else if ($('view').dataset.state === 'sign') $('view').dataset.state = 'ready';
     if (done) {
       const r = await classify(done);
       if (run !== id) return;
@@ -195,6 +249,7 @@ async function analyse(id) {
     }
     answer(r, note, null); found++;
   };
+  $('reading').value = 0; $('reading').hidden = false; status('Reading the video…');
   for (let i = 0; i < n; i++) {
     await seek(Math.min(D - 0.01, (D * (i + 0.5)) / n));
     if (run !== id) return;
@@ -203,13 +258,13 @@ async function analyse(id) {
     if (mode === 'words') { const { done } = cut.push({ t, k }); if (done) await finish(done); }
     else { const r = spell.push(t, await readHand(k)); typed(r); if (r.add) found++; }
     if (run !== id) return;
-    $('status').textContent = `Reading the video… ${Math.round(((i + 1) / n) * 100)}%`;
+    $('reading').value = (i + 1) / n;
   }
   if (mode === 'words') { const last = cut.finish(); if (last) await finish(last); }
   if (run !== id) return;
   open = false;
   if (!found) blank(!hand ? 'No hands were found in this video.' : mode === 'words' && !body ? 'I could not see the head and both shoulders in this video.' : 'No sign I know was found in this video.');
-  $('status').textContent = 'Done.';
+  $('reading').hidden = true; status('Done.');
 }
 
 function stop() {
@@ -217,48 +272,79 @@ function stop() {
   stream?.getTracks().forEach((t) => t.stop()); stream = null;
   if (video.src) { URL.revokeObjectURL(video.src); video.removeAttribute('src'); }
   video.srcObject = null; ctx.clearRect(0, 0, overlay.width, overlay.height);
-  $('camera').textContent = 'Start camera'; $('view').classList.remove('mirror'); $('status').textContent = '';
+  $('camera').lastElementChild.textContent = 'Start camera'; $('view').classList.remove('mirror'); $('view').dataset.state = 'off'; status('');
+  $('reading').hidden = $('checks').hidden = true; dark = false; check();
   blank(); open = false;
 }
-const fail = (e) => { stop(); $('hint').hidden = false; $('hint').textContent = e.message; };
+const fail = (e) => { stop(); hint(e.message); };
 
 $('camera').onclick = async () => {
-  if (stream) { stop(); $('hint').hidden = false; $('hint').textContent = 'Camera stopped.'; return; }
+  if (stream) { stop(); hint('Camera stopped.'); return; }
   stop(); const id = run;
   try {
     const s = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' } });
     if (run !== id) { s.getTracks().forEach((t) => t.stop()); return; }
     stream = s; video.srcObject = s; await video.play();
-    $('camera').textContent = 'Stop camera'; $('view').classList.add('mirror'); $('hint').hidden = true;
+    $('camera').lastElementChild.textContent = 'Stop camera'; $('view').classList.add('mirror'); $('view').dataset.state = 'ready'; $('checks').hidden = false; hint(null);
+    if (target) $('practiceNote').textContent = '';
     await live(id);
   } catch (e) { if (run === id) fail(e.name === 'NotAllowedError' ? new Error('Camera access was blocked. Allow it in your browser, or upload a video.') : e); }
 };
-$('file').onchange = async () => {
-  const f = $('file').files[0]; if (!f) return;
-  $('file').value = ''; stop(); const id = run;
+async function openVideo(f) {
+  if (!f || $('file').disabled) return;
+  stop(); const id = run;
   try {
     video.src = URL.createObjectURL(f);
     await new Promise((ok, bad) => { video.onloadeddata = ok; video.onerror = () => bad(new Error('Your browser cannot open this video. Try an MP4 (H.264) file, such as one recorded on a phone.')); });
-    video.onerror = null; $('hint').hidden = true; await analyse(id);
+    video.onerror = null; hint(null); await analyse(id);
   } catch (e) { if (run === id) fail(e); }
-};
+}
+$('file').onchange = () => { const f = $('file').files[0]; $('file').value = ''; openVideo(f); };
+$('view').ondragover = (e) => { e.preventDefault(); $('view').classList.add('drop'); };
+$('view').ondragleave = () => $('view').classList.remove('drop');
+$('view').ondrop = (e) => { e.preventDefault(); $('view').classList.remove('drop'); openVideo(e.dataTransfer.files[0]); };
 $('clear').onclick = () => { tokens.length = 0; added = open = false; render(); };
 $('undo').onclick = () => { tokens.pop(); added = open = false; render(); };
 $('speak').onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('sentence').textContent); u.lang = 'en-IN'; speechSynthesis.speak(u); };
+$('copy').onclick = async () => {
+  const label = $('copy').lastElementChild;
+  try { await navigator.clipboard.writeText($('sentence').textContent); label.textContent = 'Copied'; } catch { label.textContent = 'Could not copy'; }
+  setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+};
+$('next').onclick = () => practise();
+$('endPractice').onclick = () => { endPractice(); $('next').focus(); };
 if (!('speechSynthesis' in window)) $('speak').hidden = true;
 for (const b of document.querySelectorAll('input[name=mode]')) b.onchange = () => {
-  const on = !!stream; stop(); mode = b.value; $('hint').hidden = false; $('hint').textContent = 'Start your camera or upload a video.';
+  const on = !!stream; stop(); mode = b.value; endPractice(); hint(START);
   if (on) $('camera').click();
 };
 
+const START = 'Start your camera, or drop a video here.';
+let every = false;                       // show all words, or only the first few?
+function listWords() {
+  const names = meta.words.names.filter((w) => w !== 'none'), q = $('search').value.trim().toLowerCase();
+  const hits = names.filter((w) => w.toLowerCase().includes(q)).sort((a, b) => b.toLowerCase().startsWith(q) - a.toLowerCase().startsWith(q)), show = every ? hits : hits.slice(0, 40);
+  $('count').textContent = hits.length ? (q ? `${hits.length} of ${names.length} words match.` : `${names.length} words.`) : `“${$('search').value.trim()}” is not in the list. You can spell it in Letters mode.`;
+  $('all').hidden = show.length === hits.length; $('all').textContent = `Show all ${hits.length}`;
+  $('words').replaceChildren(...show.map((w) => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.textContent = w;
+    b.onclick = () => {
+      const words = document.querySelector('input[value=words]');
+      if (!words.checked) { words.checked = true; words.onchange(); }
+      practise(w); $('view').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' }); $(stream ? 'next' : 'camera').focus({ preventScroll: true });
+    };
+    li.append(b); return li;
+  }));
+}
+$('search').oninput = () => { every = false; listWords(); };
+$('all').onclick = () => { every = true; listWords(); $('words').children[40]?.firstElementChild.focus(); };
+
 mode = document.querySelector('input[name=mode]:checked').value;      // browsers may restore the last choice
 load().then(() => {
-  $('hint').textContent = 'Start your camera or upload a video.';
-  $('camera').disabled = $('file').disabled = false; render();
-  $('words').textContent = meta.words.names.filter((w) => w !== 'none').join(', ');
-  $('count').textContent = meta.words.names.length - 1;
+  hint(START); $('loading').hidden = true;
+  $('camera').disabled = $('file').disabled = $('next').disabled = false; render(); listWords();
   $('scores').replaceChildren(...meta.scores.map(([name, v]) => {
     const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
     th.scope = 'row'; th.textContent = name; td.textContent = v; tr.append(th, td); return tr;
   }));
-}).catch((e) => { console.error(e); $('hint').textContent = 'The model could not load. Check your internet connection and reload the page.'; });
+}).catch((e) => { console.error(e); $('loading').hidden = true; hint('The model could not load. Check your internet connection and reload the page.'); });
