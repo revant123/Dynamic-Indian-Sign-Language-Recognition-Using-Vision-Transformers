@@ -60,6 +60,7 @@ function show() {
 }
 addEventListener('hashchange', show);
 const go = (hash) => { if (location.hash !== hash) location.hash = hash; show(); };
+document.addEventListener('isl:leave', () => go('#/'));       // signing out: end the run and stop the camera
 
 // Pages follow the records: anything that changes progress redraws the page on screen.
 document.addEventListener('isl:store', () => { const { view, arg } = parse(); if (view !== 'studio') render(view, arg); });

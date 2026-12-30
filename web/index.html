@@ -6,7 +6,7 @@
 <title>Indian Sign Language to text</title>
 <meta name="description" content="Learn Indian Sign Language with a live recognition studio that reads your signs from the camera, inside your browser. Your video never leaves your device.">
 <meta name="theme-color" content="#090B14">
-<script>try { const t = JSON.parse(localStorage.getItem('isl-academy-v1') ?? '{}').theme; if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<script>try { const s = JSON.parse(localStorage.getItem('isl-academy-v1') ?? '{}'), d = document.documentElement; if (s.theme) d.dataset.theme = s.theme; d.toggleAttribute('data-inside', !!s.user); } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23121626'/><g stroke='%238B5CF6' stroke-width='2' stroke-linecap='round'><path d='M16 27V13M11 26l-2-9M21 26l2-9'/></g><g fill='%2322D3EE'><circle cx='16' cy='10' r='2.4'/><circle cx='8.5' cy='14.5' r='2.2'/><circle cx='23.5' cy='14.5' r='2.2'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,45 @@
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></symbol>
 </svg>
 
+<!-- ============ WELCOME: the first page, shown until someone signs in ============ -->
+<main class="welcome" id="welcome">
+  <p class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 27V13M11 26l-2-9M21 26l2-9"/></g><g class="dots"><circle cx="16" cy="10" r="2.6"/><circle cx="8.5" cy="14.5" r="2.3"/><circle cx="23.5" cy="14.5" r="2.3"/></g></svg></span><span class="brand-name">ISL to text<small>Indian Sign Language</small></span></p>
+  <div class="welcome-top">
+    <div>
+      <h1 class="display">Indian Sign Language to text</h1>
+      <p class="lede">Sign to your camera and read it as text. Learn new signs, practise them, and see your progress grow.</p>
+      <figure class="hero-hand">
+        <div id="welcomeHand"></div>
+        <figcaption>21 points on each hand. This is what the model reads, never your face or room.</figcaption>
+      </figure>
+    </div>
+      <form class="panel account" id="accountForm">
+        <h2 id="accountTitle" class="lesson-title">Sign in</h2>
+        <p class="muted" id="accountText"></p>
+        <label for="accountName">Username</label>
+        <input id="accountName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required aria-describedby="accountError">
+        <label for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" minlength="8" maxlength="200" required aria-describedby="passwordHelp accountError">
+        <p class="small muted" id="passwordHelp"></p>
+        <label class="show"><input type="checkbox" id="accountShow">Show password</label>
+        <p class="account-error" id="accountError" role="alert"></p>
+        <button class="btn primary" id="accountGo">Sign in</button>
+        <button class="btn" id="accountSwitch" type="button"></button>
+      </form>
+  </div>
+  <section aria-labelledby="insideTitle">
+    <h2 id="insideTitle" class="title">What is inside</h2>
+    <ul class="features">
+      <li><svg aria-hidden="true"><use href="#i-studio"/></svg><h3>Studio</h3><p>Sign to your camera or upload a video. It reads 499 words, the letters A to Z and the numbers 0 to 9, and turns them into sentences.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-book"/></svg><h3>Learn</h3><p>Lessons that start with the alphabet and numbers, then move on to everyday words.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-target"/></svg><h3>Practice</h3><p>A daily challenge, a 60-second sprint and a quiz on word order.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-chart"/></svg><h3>Progress</h3><p>Your mastered signs, accuracy and daily streak, saved to your account.</p></li>
+    </ul>
+  </section>
+  <p class="private"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Your video never leaves your device. Only your username, password and practice results are saved, and the password is stored scrambled.</span></p>
+  <footer class="welcome-foot">Made by Revant Shukla and Sujal Pareek under Dr Navneet Nayan (Final Year Project)</footer>
+</main>
+
 <a class="skip" href="#app">Skip to content</a>
 <div class="shell">
   <aside class="rail" aria-label="Main">
@@ -56,7 +95,7 @@
     </nav>
     <div class="rail-foot">
       <p class="private"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="privacy">Your video and progress stay on this device.</span></p>
-      <button class="theme" id="accountOpen" type="button" hidden><svg aria-hidden="true"><use href="#i-user"/></svg><span>Sign in</span></button>
+      <button class="theme" id="accountOpen" type="button" hidden><svg aria-hidden="true"><use href="#i-user"/></svg><span>Account</span></button>
       <button class="theme" id="theme" type="button" aria-label="Switch to light theme"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light theme</span></button>
       <p class="made">Made by Revant Shukla and Sujal Pareek under Dr Navneet Nayan (Final Year Project)</p>
     </div>
@@ -302,29 +341,17 @@
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-inner" id="sheetBody"></div>
 </dialog>
-<dialog class="sheet" id="account" aria-labelledby="accountTitle">
+<dialog class="sheet" id="account" aria-labelledby="accountWho">
   <div class="sheet-inner">
     <button class="btn icon ghost close" id="accountClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    <form class="sheet-copy account" id="accountForm">
-      <h2 id="accountTitle" class="lesson-title">Sign in</h2>
-      <p class="muted" id="accountText"></p>
-      <label for="accountName">Username</label>
-      <input id="accountName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required aria-describedby="accountError">
-      <label for="accountPassword">Password</label>
-      <input id="accountPassword" type="password" minlength="8" maxlength="200" required aria-describedby="passwordHelp accountError">
-      <p class="small muted" id="passwordHelp"></p>
-      <label class="show"><input type="checkbox" id="accountShow">Show password</label>
-      <p class="account-error" id="accountError" role="alert"></p>
-      <button class="btn primary" id="accountGo">Sign in</button>
-      <button class="link" id="accountSwitch" type="button"></button>
-    </form>
-    <div class="sheet-copy" id="accountMine" hidden>
+    <div class="sheet-copy" id="accountMine">
       <h2 class="lesson-title" id="accountWho"></h2>
       <p class="muted" id="accountSaved" role="status"></p>
       <div class="row"><a class="btn primary" id="accountProgress" href="#/progress">See my progress</a><button class="btn" id="accountOut" type="button">Sign out</button></div>
     </div>
   </div>
 </dialog>
+<script type="module" src="account.js"></script>
 <script type="module" src="shell.js"></script>
 </body>
 </html>
