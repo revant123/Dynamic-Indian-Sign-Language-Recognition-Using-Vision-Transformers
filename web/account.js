@@ -43,7 +43,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) send(
 /* ---------- the first page, and the account panel inside ---------- */
 // The first page is a way in, not a lock: the pages behind it are public files. Each person's progress is protected by the server.
 function gate() {
-  const inside = noAccounts || signedIn(), html = document.documentElement;
+  const inside = noAccounts || signedIn() || store.get('guest'), html = document.documentElement;
   if (inside === html.hasAttribute('data-inside')) return;
   html.toggleAttribute('data-inside', inside);
   if (!inside) { document.dispatchEvent(new CustomEvent('isl:leave')); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
@@ -54,9 +54,9 @@ let isNew = false;
 function draw() {
   const user = store.get('user'), on = signedIn();
   gate();
-  $('accountOpen').hidden = !on;
-  $('accountOpen').lastElementChild.textContent = user ?? '';
-  $('accountOpen').setAttribute('aria-label', `Your account, ${user}`);
+  $('accountOpen').hidden = !on && (noAccounts || !store.get('guest'));
+  $('accountOpen').lastElementChild.textContent = on ? user : 'Sign in';
+  $('accountOpen').setAttribute('aria-label', on ? `Your account, ${user}` : 'Sign in or create an account');
   $('privacy').textContent = on ? 'Your video stays on this device. Your progress is saved to your account.' : 'Your video and progress stay on this device.';
   $('accountWho').textContent = user ?? '';
   $('accountSaved').textContent = saved ? 'Your progress is saved to your account. Sign in on any device to carry on.' : 'Your latest practice is not saved yet. It will be sent when you are back online.';
@@ -67,7 +67,9 @@ function draw() {
   $('passwordHelp').textContent = isNew ? 'At least 8 characters. Keep it safe: a forgotten password cannot be reset.' : '';
   $('accountSwitch').textContent = isNew ? 'I already have an account' : 'Create a new account';
 }
-$('accountOpen').onclick = () => $('account').showModal();
+// A guest goes back to the first page to sign in. Their practice so far joins the account.
+$('accountOpen').onclick = () => { if (signedIn()) $('account').showModal(); else store.set('guest', false); };
+$('accountGuest').onclick = () => store.set('guest', true);
 $('accountClose').onclick = $('accountProgress').onclick = () => $('account').close();
 $('account').addEventListener('click', (e) => { if (e.target === $('account')) $('account').close(); });
 $('accountSwitch').onclick = () => { isNew = !isNew; $('accountError').textContent = ''; draw(); $('accountName').focus(); };
@@ -90,6 +92,10 @@ $('accountOut').onclick = async () => {
   $('accountOut').disabled = false;
 };
 
+if (new URLSearchParams(location.search).has('guest')) {        // a shared link such as /?guest#/studio opens the site as a guest
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (!store.get('user')) store.set('guest', true);
+}
 hand($('welcomeHand'), { live: true });
 draw();
 call().then((mine) => {

@@ -6,7 +6,7 @@
 <title>Indian Sign Language to text</title>
 <meta name="description" content="Learn Indian Sign Language with a live recognition studio that reads your signs from the camera, inside your browser. Your video never leaves your device.">
 <meta name="theme-color" content="#090B14">
-<script>try { const s = JSON.parse(localStorage.getItem('isl-academy-v1') ?? '{}'), d = document.documentElement; if (s.theme) d.dataset.theme = s.theme; d.toggleAttribute('data-inside', !!s.user); } catch {}</script>
+<script>try { const s = JSON.parse(localStorage.getItem('isl-academy-v1') ?? '{}'), d = document.documentElement; if (s.theme) d.dataset.theme = s.theme; d.toggleAttribute('data-inside', !!(s.user || s.guest)); } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23121626'/><g stroke='%238B5CF6' stroke-width='2' stroke-linecap='round'><path d='M16 27V13M11 26l-2-9M21 26l2-9'/></g><g fill='%2322D3EE'><circle cx='16' cy='10' r='2.4'/><circle cx='8.5' cy='14.5' r='2.2'/><circle cx='23.5' cy='14.5' r='2.2'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></symbol>
 </svg>
 
-<!-- ============ WELCOME: the first page, shown until someone signs in ============ -->
+<!-- ============ WELCOME: the first page, shown until someone signs in or enters as a guest ============ -->
 <main class="welcome" id="welcome">
   <p class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 27V13M11 26l-2-9M21 26l2-9"/></g><g class="dots"><circle cx="16" cy="10" r="2.6"/><circle cx="8.5" cy="14.5" r="2.3"/><circle cx="23.5" cy="14.5" r="2.3"/></g></svg></span><span class="brand-name">ISL to text<small>Indian Sign Language</small></span></p>
   <div class="welcome-top">
@@ -64,6 +64,8 @@
         <p class="account-error" id="accountError" role="alert"></p>
         <button class="btn primary" id="accountGo">Sign in</button>
         <button class="btn" id="accountSwitch" type="button"></button>
+        <button class="btn" id="accountGuest" type="button" aria-describedby="guestHelp">Try as guest</button>
+        <p class="small muted" id="guestHelp">No account needed. Your practice stays in this browser.</p>
       </form>
   </div>
   <section aria-labelledby="insideTitle">

@@ -6,8 +6,8 @@ const MASTER = 3;                          // correct readings that make a sign 
 const DAY = 864e5;
 
 // at: when each setting changed. user: whose progress this is, null without an account. cleared: when progress was last cleared.
-// sent: everything up to this time is in the account.
-const blank = () => ({ v: 1, name: '', goal: 10, theme: null, attempts: [], quizzes: [], challenges: [], lastLesson: null, at: {}, user: null, cleared: 0, sent: 0 });
+// sent: everything up to this time is in the account. guest: using the site without an account.
+const blank = () => ({ v: 1, name: '', goal: 10, theme: null, attempts: [], quizzes: [], challenges: [], lastLesson: null, at: {}, user: null, guest: false, cleared: 0, sent: 0 });
 const SETTINGS = ['name', 'goal', 'lastLesson'], RECORDS = ['attempts', 'quizzes', 'challenges'];
 let state = blank();
 function read() { try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* private mode or bad data: start fresh */ } }
@@ -24,8 +24,8 @@ export const get = (k) => state[k];
 export function set(k, v) { state[k] = v; state.at[k] = Date.now(); save(); }
 /** Clear all progress. With keepAccount, the account is cleared too the next time it is saved. */
 export function reset(keepAccount = false) {
-  const now = Date.now(), { theme, user } = state;
-  state = { ...blank(), theme, ...(keepAccount && { user, cleared: now, at: { name: now, goal: now, lastLesson: now } }) };
+  const now = Date.now(), { theme, user, guest } = state;
+  state = { ...blank(), theme, guest, ...(keepAccount && { user, cleared: now, at: { name: now, goal: now, lastLesson: now } }) };
   save();
 }
 
@@ -43,7 +43,7 @@ export function markSent(t) { state.sent = t; try { localStorage.setItem(KEY, JS
 export function join(account) {
   if (state.user && state.user !== account.user) state = { ...blank(), theme: state.theme };
   if (!state.user) state.sent = 0;
-  state.user = account.user;
+  state.user = account.user; state.guest = false;
   state.cleared = Math.max(state.cleared, account.cleared);
   for (const k of RECORDS) {
     const all = new Map([...account[k], ...state[k]].map((r) => [r.t, r]));
