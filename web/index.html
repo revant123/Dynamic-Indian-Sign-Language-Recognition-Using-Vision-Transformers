@@ -20,6 +20,7 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
@@ -54,7 +55,8 @@
       <a href="#/progress" data-route="progress"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Progress</span></a>
     </nav>
     <div class="rail-foot">
-      <p class="private"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Your video and progress stay on this device.</span></p>
+      <p class="private"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="privacy">Your video and progress stay on this device.</span></p>
+      <button class="theme" id="accountOpen" type="button" hidden><svg aria-hidden="true"><use href="#i-user"/></svg><span>Sign in</span></button>
       <button class="theme" id="theme" type="button" aria-label="Switch to light theme"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light theme</span></button>
       <p class="made">Made by Revant Shukla and Sujal Pareek under Dr Navneet Nayan (Final Year Project)</p>
     </div>
@@ -289,7 +291,7 @@
     <section class="page progress" data-view="progress" aria-labelledby="progressTitle" hidden>
       <header class="page-head">
         <h1 id="progressTitle" class="title">Progress</h1>
-        <p class="sub">Worked out from your practice in this browser. A sign counts as mastered after 3 correct readings.</p>
+        <p class="sub">Worked out from your own practice. A sign counts as mastered after 3 correct readings.</p>
       </header>
       <div id="progressBody"></div>
     </section>
@@ -299,6 +301,29 @@
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-inner" id="sheetBody"></div>
+</dialog>
+<dialog class="sheet" id="account" aria-labelledby="accountTitle">
+  <div class="sheet-inner">
+    <button class="btn icon ghost close" id="accountClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <form class="sheet-copy account" id="accountForm">
+      <h2 id="accountTitle" class="lesson-title">Sign in</h2>
+      <p class="muted" id="accountText"></p>
+      <label for="accountName">Username</label>
+      <input id="accountName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required aria-describedby="accountError">
+      <label for="accountPassword">Password</label>
+      <input id="accountPassword" type="password" minlength="8" maxlength="200" required aria-describedby="passwordHelp accountError">
+      <p class="small muted" id="passwordHelp"></p>
+      <label class="show"><input type="checkbox" id="accountShow">Show password</label>
+      <p class="account-error" id="accountError" role="alert"></p>
+      <button class="btn primary" id="accountGo">Sign in</button>
+      <button class="link" id="accountSwitch" type="button"></button>
+    </form>
+    <div class="sheet-copy" id="accountMine" hidden>
+      <h2 class="lesson-title" id="accountWho"></h2>
+      <p class="muted" id="accountSaved" role="status"></p>
+      <div class="row"><a class="btn primary" id="accountProgress" href="#/progress">See my progress</a><button class="btn" id="accountOut" type="button">Sign out</button></div>
+    </div>
+  </div>
 </dialog>
 <script type="module" src="shell.js"></script>
 </body>

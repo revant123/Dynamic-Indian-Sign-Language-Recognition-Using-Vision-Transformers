@@ -5,6 +5,7 @@ import { bars, heat, line, ring } from './charts.js';
 import { hand } from './hand.js';
 import { sentence } from './sentence.js';
 import * as store from './store.js';
+import { signedIn } from './account.js';
 
 const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -227,7 +228,7 @@ export function renderProgress(app) {
   const sum = store.summary(app.lessons), body = $('progressBody');
   if (!sum.tries && !sum.quizzes.length) {
     body.innerHTML = `<div class="empty big"><div class="empty-hand"></div><h2>Nothing to show yet</h2>
-      <p>Your progress is worked out from practice in this browser. Make your first sign in the practice arena and this page fills in.</p>
+      <p>Your progress is worked out from your practice. Make your first sign in the practice arena and this page fills in.</p>
       <div class="row"><a class="btn primary" href="#/practice">Go to practice</a><a class="btn" href="#/learn">Browse lessons</a></div></div>`;
     hand(body.querySelector('.empty-hand')); return;
   }
@@ -258,5 +259,5 @@ export function renderProgress(app) {
     <table class="results-table"><thead><tr><th scope="col">When</th><th scope="col">Sign</th><th scope="col">Result</th></tr></thead>
     <tbody>${sum.attempts.slice(-12).reverse().map((a) => `<tr><td>${ago(a.t)}</td><td><b>${esc(a.sign)}</b> <span class="muted">· ${KIND[a.kind]}</span></td><td>${a.ok ? '<span class="ok">Read correctly</span>' : a.got ? `Read as ${esc(a.got)}` : 'Not read'}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">No camera practice yet.</td></tr>'}</tbody></table></section>
   <section class="pg-awards"><h2>Achievements</h2><ul class="awards all">${earned.map((a) => `<li class="award${a.on ? ' on' : ''}">${icon('trophy')}<b>${esc(a.name)}</b><span>${esc(a.about)}</span></li>`).join('')}</ul></section>
-  <p class="small muted">Progress is kept in this browser only. <button class="link" type="button" data-reset>Clear my progress</button></p>`;
+  <p class="small muted">${signedIn() ? 'Progress is saved to your account.' : 'Progress is kept in this browser only.'} <button class="link" type="button" data-reset>Clear my progress</button></p>`;
 }

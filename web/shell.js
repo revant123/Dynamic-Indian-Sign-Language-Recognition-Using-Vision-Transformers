@@ -5,6 +5,7 @@ import * as rec from './app.js';
 import { buildLessons, dailySigns, LESSONS } from './content.js';
 import { NAMES, openSign, quizClick, quizKey, renderHome, renderLearn, renderPractice, renderProgress, startQuiz } from './pages.js';
 import * as store from './store.js';
+import { signedIn } from './account.js';
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -160,7 +161,7 @@ document.addEventListener('click', (e) => {
   if ('daily' in t.dataset) start('daily', 'words', dailySigns(app.lessons));
   if ('close' in t.dataset) $('sheet').close();
   if (t.dataset.goal) { store.set('goal', Math.max(5, Math.min(100, store.get('goal') + Number(t.dataset.goal)))); }
-  if ('reset' in t.dataset && confirm('Clear all your progress in this browser? This cannot be undone.')) store.reset();
+  if ('reset' in t.dataset && confirm(`Clear all your progress ${signedIn() ? 'in your account, on every device' : 'in this browser'}? This cannot be undone.`)) store.reset(signedIn());
 });
 $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').close(); });
 $('startRandom').onclick = () => start('random', document.querySelector('input[name=randomKind]:checked').value);

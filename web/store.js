@@ -1,13 +1,19 @@
-// The learner's own progress, kept in this browser only (localStorage). Nothing is sent anywhere.
+// The learner's own progress, kept in this browser (localStorage). account.js copies it to their account when they sign in.
 // Every number on the dashboard and progress pages is worked out from these records, so a new learner sees empty states.
 
 const KEY = 'isl-academy-v1';
 const MASTER = 3;                          // correct readings that make a sign "mastered"
 const DAY = 864e5;
 
-const blank = () => ({ v: 1, name: '', goal: 10, theme: null, attempts: [], quizzes: [], challenges: [], lastLesson: null });
+// at: when each setting changed. user: whose progress this is, null without an account. cleared: when progress was last cleared.
+// sent: everything up to this time is in the account.
+const blank = () => ({ v: 1, name: '', goal: 10, theme: null, attempts: [], quizzes: [], challenges: [], lastLesson: null, at: {}, user: null, cleared: 0, sent: 0 });
+const SETTINGS = ['name', 'goal', 'lastLesson'], RECORDS = ['attempts', 'quizzes', 'challenges'];
 let state = blank();
-try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* private mode or bad data: start fresh */ }
+function read() { try { state = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* private mode or bad data: start fresh */ } }
+read();
+// Another tab changed something, perhaps signed out: follow it, so this tab does not write old records back.
+addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { state = blank(); read(); document.dispatchEvent(new CustomEvent('isl:store')); } });
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked: keep working in memory */ }
@@ -15,8 +21,37 @@ function save() {
 }
 
 export const get = (k) => state[k];
-export function set(k, v) { state[k] = v; save(); }
-export function reset() { state = { ...blank(), theme: state.theme }; save(); }
+export function set(k, v) { state[k] = v; state.at[k] = Date.now(); save(); }
+/** Clear all progress. With keepAccount, the account is cleared too the next time it is saved. */
+export function reset(keepAccount = false) {
+  const now = Date.now(), { theme, user } = state;
+  state = { ...blank(), theme, ...(keepAccount && { user, cleared: now, at: { name: now, goal: now, lastLesson: now } }) };
+  save();
+}
+
+/* ---------- account ---------- */
+/** What the account does not have yet, or null. */
+export function unsent() {
+  const { sent } = state, out = { user: state.user, cleared: state.cleared, settings: {} };
+  for (const k of RECORDS) out[k] = state[k].filter((r) => r.t > sent);
+  for (const k of SETTINGS) if (state.at[k] > sent) out.settings[k] = { v: state[k], at: state.at[k] };
+  return state.cleared > sent || Object.keys(out.settings).length || RECORDS.some((k) => out[k].length) ? out : null;
+}
+/** Everything up to time t is now in the account. */
+export function markSent(t) { state.sent = t; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sent again next time, which is harmless */ } }
+/** Join the account's progress with what is in this browser. Another person's leftover progress is dropped, not joined. */
+export function join(account) {
+  if (state.user && state.user !== account.user) state = { ...blank(), theme: state.theme };
+  if (!state.user) state.sent = 0;
+  state.user = account.user;
+  state.cleared = Math.max(state.cleared, account.cleared);
+  for (const k of RECORDS) {
+    const all = new Map([...account[k], ...state[k]].map((r) => [r.t, r]));
+    state[k] = [...all.values()].filter((r) => r.t > state.cleared).sort((a, b) => a.t - b.t);
+  }
+  for (const k of SETTINGS) { const s = account.settings[k]; if (s && s.at >= (state.at[k] ?? 0)) { state[k] = s.v; state.at[k] = s.at; } }
+  save();
+}
 
 /** One camera attempt at a practice sign. */
 export function addAttempt({ sign, kind, ok, got = null, src = 'practice' }) {
