@@ -1,5 +1,5 @@
 // Accounts and saved progress. GET: who is signed in, with their progress. POST {action}: signup, signin, signout, save.
-// Needs DATABASE_URL (any Postgres). Without it the site works as before and hides the sign-in button.
+// Needs DATABASE_URL (any Postgres). Without it the first page is skipped and the site is open to everyone.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import pg from 'pg';

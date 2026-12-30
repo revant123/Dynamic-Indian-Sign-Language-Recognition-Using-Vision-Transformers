@@ -1,17 +1,20 @@
-// Signing in, and keeping this browser's progress and the account's the same. The server side is api/account.js.
+// The first page: signing in opens the rest of the site. Also keeps this browser's progress and the account's the same.
+// The server side is api/account.js.
+import { hand } from './hand.js';
 import * as store from './store.js';
 
 const $ = (id) => document.getElementById(id);
-let active = false;                      // is there a working session? a stored user alone may mean it ran out
+let active = !!store.get('user');        // is there a working session? believed until the server says it ran out
+let noAccounts = false;                  // this copy of the site has no accounts, so it is open to everyone
 export const signedIn = () => active && !!store.get('user');
 
 async function call(body, extra) {
   let r, data;
   try {
     r = await fetch('/api/account', body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...extra });
-    data = await r.json();
+    data = await r.json().catch((e) => { if (r.ok) throw e; });
   } catch { throw new Error('Could not reach the server. Check your internet connection and try again.'); }
-  if (!r.ok) throw Object.assign(new Error(data.error), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(data?.error ?? 'Something went wrong on our side. Please try again.'), { status: r.status });
   return data;
 }
 
@@ -37,24 +40,34 @@ document.addEventListener('isl:store', () => {
 addEventListener('online', later);
 document.addEventListener('visibilitychange', () => { if (document.hidden) send({ keepalive: true }).catch(() => {}); else later(); });
 
-/* ---------- the panel ---------- */
+/* ---------- the first page, and the account panel inside ---------- */
+// The first page is a way in, not a lock: the pages behind it are public files. Each person's progress is protected by the server.
+function gate() {
+  const inside = noAccounts || signedIn(), html = document.documentElement;
+  if (inside === html.hasAttribute('data-inside')) return;
+  html.toggleAttribute('data-inside', inside);
+  if (!inside) { document.dispatchEvent(new CustomEvent('isl:leave')); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+  scrollTo({ top: 0 });
+  $(inside ? 'app' : 'accountName').focus({ preventScroll: true });
+}
 let isNew = false;
 function draw() {
   const user = store.get('user'), on = signedIn();
-  $('accountOpen').lastElementChild.textContent = on ? user : 'Sign in';
-  $('accountOpen').setAttribute('aria-label', on ? `Your account, ${user}` : 'Sign in');
+  gate();
+  $('accountOpen').hidden = !on;
+  $('accountOpen').lastElementChild.textContent = user ?? '';
+  $('accountOpen').setAttribute('aria-label', `Your account, ${user}`);
   $('privacy').textContent = on ? 'Your video stays on this device. Your progress is saved to your account.' : 'Your video and progress stay on this device.';
-  $('accountForm').hidden = on; $('accountMine').hidden = !on;
-  $('account').setAttribute('aria-labelledby', on ? 'accountWho' : 'accountTitle');
   $('accountWho').textContent = user ?? '';
   $('accountSaved').textContent = saved ? 'Your progress is saved to your account. Sign in on any device to carry on.' : 'Your latest practice is not saved yet. It will be sent when you are back online.';
   $('accountTitle').textContent = $('accountGo').textContent = isNew ? 'Create account' : 'Sign in';
-  $('accountText').textContent = user && !on ? `You were signed out. Sign in as ${user} to keep saving your progress.` : 'Keep your progress on every device. Practice already in this browser is added to your account.';
+  $('accountText').textContent = user && !on ? `You were signed out. Sign in as ${user} to keep saving your progress.` : isNew ? 'It is free. Any practice already in this browser is added to your account.' : 'Sign in to open the studio and your progress.';
+  if (user && !on && !$('accountName').value) $('accountName').value = user;
   $('accountPassword').autocomplete = isNew ? 'new-password' : 'current-password';
   $('passwordHelp').textContent = isNew ? 'At least 8 characters. Keep it safe: a forgotten password cannot be reset.' : '';
   $('accountSwitch').textContent = isNew ? 'I already have an account' : 'Create a new account';
 }
-$('accountOpen').onclick = () => { $('accountError').textContent = ''; draw(); if (!signedIn() && store.get('user')) $('accountName').value = store.get('user'); $('account').showModal(); };
+$('accountOpen').onclick = () => $('account').showModal();
 $('accountClose').onclick = $('accountProgress').onclick = () => $('account').close();
 $('account').addEventListener('click', (e) => { if (e.target === $('account')) $('account').close(); });
 $('accountSwitch').onclick = () => { isNew = !isNew; $('accountError').textContent = ''; draw(); $('accountName').focus(); };
@@ -64,24 +77,25 @@ $('accountForm').onsubmit = async (e) => {
   try {
     const mine = await call({ action: isNew ? 'signup' : 'signin', name: $('accountName').value, password: $('accountPassword').value });
     active = true; store.join(mine);
-    $('accountForm').reset(); $('accountPassword').type = 'password'; isNew = false; draw(); $('accountProgress').focus();
+    $('accountForm').reset(); $('accountPassword').type = 'password'; isNew = false; draw();
   } catch (err) { draw(); $('accountError').textContent = err.message; $('accountName').focus(); } finally { $('accountGo').disabled = false; }
 };
 $('accountOut').onclick = async () => {
   $('accountOut').disabled = true;
   try {
+    document.dispatchEvent(new CustomEvent('isl:leave'));          // ends a running practice, so its result is saved too
     clearTimeout(timer); await send(); await call({ action: 'signout' });
-    active = false; store.reset(); $('accountName').focus();      // the next person at this computer starts clean
+    active = false; store.reset();                                 // the next person at this computer starts clean
   } catch { $('accountSaved').textContent = 'Could not save your latest practice and sign out. Check your internet connection and try again.'; }
   $('accountOut').disabled = false;
 };
 
+hand($('welcomeHand'), { live: true });
+draw();
 call().then((mine) => {
-  $('accountOpen').hidden = false;
-  if (mine.user) { active = true; store.join(mine); } else draw();
+  if (mine.user) { active = true; store.join(mine); } else { active = false; draw(); }
 }).catch((e) => {
-  if (e.status === 503) return;                                // this copy of the site has no accounts
-  $('accountOpen').hidden = false;
-  if (store.get('user')) { active = true; saved = false; }     // offline for now: keep trying to save
+  if (e.status === 503 || e.status === 404) { noAccounts = true; active = false; }      // no database, or a plain file server
+  else if (store.get('user')) saved = false;                                            // offline for now: keep trying to save
   draw();
 });

@@ -121,6 +121,19 @@ main { min-width:0; padding:44px clamp(20px, 4vw, 56px) 80px; outline:none; view
 .track .l { background:var(--violet-wash); box-shadow:inset 0 0 0 1px rgb(139 92 246 / .35); }
 @starting-style { .track i { width:0; } }
 
+/* ---------- welcome: the first page. account.js sets data-inside when someone is signed in ---------- */
+html:not([data-inside]) :is(.shell, .skip), html[data-inside] .welcome { display:none; }
+.welcome { max-width:1160px; margin:0 auto; display:grid; gap:64px; padding-top:28px; view-transition-name:none; }
+.welcome .brand { padding:0; }
+.welcome-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,400px); gap:56px; align-items:center; }
+.welcome .hero-hand { width:240px; margin:28px auto 0; }
+.features { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px 48px; list-style:none; margin:28px 0 0; padding:0; }
+.features li { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-content:start; }
+.features svg { grid-row:span 2; width:28px; height:28px; color:var(--violet-ink); }
+.features h3 { font-size:1.2rem; } .features p { color:var(--muted); }
+.welcome .private { justify-self:start; max-width:70ch; }
+.welcome-foot { padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font:500 .9rem var(--display); }
+
 /* ---------- the hand emblem ---------- */
 .hand { width:100%; height:auto; overflow:visible; display:block; }
 .hand .bone { stroke-width:2.2; stroke-linecap:round; }
@@ -402,11 +415,10 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
 .sheet-art .glyph.w { font-size:2.4rem; font-weight:500; }
 .sheet-copy { padding:26px 28px 32px; display:grid; gap:14px; }
 .sheet-copy .lesson-title { margin:0; }
-.account { padding-top:72px; gap:10px; } #accountMine { padding-top:72px; }
+.account { display:grid; gap:10px; padding:28px; } .account h2 { font-size:1.6rem; } .account p:empty { display:none; } .account .btn { min-height:48px; } #accountMine { padding-top:72px; }
 .account > label { font-weight:600; margin-top:8px; }
 .account > input { min-height:48px; padding:0 14px; border-radius:12px; border:1px solid var(--line-2); background:var(--bg); color:var(--text); font:inherit; }
 .account .show { display:flex; align-items:center; gap:10px; min-height:44px; margin:0; font-weight:400; } .show input { width:20px; height:20px; accent-color:var(--violet); }
-.account .link { justify-self:start; min-height:44px; }
 .account-error { color:var(--rose); font-weight:600; }
 #accountOpen span { overflow:hidden; text-overflow:ellipsis; }
 .mini { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0; }
@@ -472,7 +484,7 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
 @media (max-width:1180px) {
   .shell { grid-template-columns:84px minmax(0,1fr); }
   .rail { padding:22px 12px; align-items:center; }
-  .brand-name, .nav a span, .private, .theme span, .made { display:none; }
+  .rail :is(.brand-name, .private), .nav a span, .theme span, .made { display:none; }
   .nav a { justify-content:center; padding:0; width:52px; }
   .nav a[aria-current]::before { left:-12px; }
   .theme { padding:0; width:48px; justify-content:center; }
@@ -482,7 +494,8 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
   .lab, .lab-bottom { grid-template-columns:1fr; }
   .readout { position:static; }
   .continue, .daily, .week, .recommend { grid-column:1/-1; }
-  .today { grid-template-columns:1fr; }
+  .today, .welcome-top { grid-template-columns:1fr; }
+  .welcome-top { gap:36px; } .welcome .hero-hand { display:none; }
   .stat:first-child { border-left:0; padding-left:0; }
   .learn-layout { grid-template-columns:1fr; gap:20px; }
   .lesson-nav { position:static; }
@@ -497,7 +510,7 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
   body { font-size:1rem; }
   .shell { display:block; }
   .rail { position:fixed; top:auto; bottom:0; left:0; right:0; height:auto; flex-direction:row; justify-content:space-around; gap:0; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); border-right:0; border-top:1px solid var(--line-2); background:var(--glass); backdrop-filter:blur(18px); }
-  .brand, .private { display:none; }
+  .rail :is(.brand, .private) { display:none; }
   .nav { display:flex; flex:1; justify-content:space-around; }
   .nav a { flex-direction:column; gap:2px; width:auto; min-width:44px; min-height:52px; justify-content:center; font-size:.72rem; }
   .nav a span { display:block; }
@@ -505,7 +518,8 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
   .nav a[aria-current]::before { left:20%; right:20%; top:-6px; bottom:auto; width:auto; height:3px; border-radius:0 0 3px 3px; }
   .rail-foot { margin:0; display:flex; gap:0; } .theme { width:44px; min-height:52px; border:0; }
   main { padding:24px 16px 110px; }
-  .hero { grid-template-columns:1fr; gap:12px; }
+  .hero, .features { grid-template-columns:1fr; } .hero { gap:12px; }
+  .welcome { gap:48px; padding-bottom:40px; } .account { padding:20px; }
   .hero-hand { width:200px; order:-1; justify-self:start; }
   .hero-hand figcaption { display:none; }
   .stats { grid-template-columns:1fr 1fr; gap:18px 0; } .stat { padding:0 16px; } .stat:nth-child(odd) { border-left:0; padding-left:0; } .stat.wide { grid-column:1/-1; border-left:0; padding-left:0; }
