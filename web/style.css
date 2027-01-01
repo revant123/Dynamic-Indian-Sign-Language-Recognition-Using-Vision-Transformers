@@ -399,6 +399,29 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
 @media (hover:hover) and (pointer:fine) { .sign-card:hover { transform:translateY(-2px); border-color:var(--violet); } }
 .footnote { margin-top:24px; }
 
+/* text to sign */
+.nav i { font-style:normal; }
+.sign-form { display:flex; flex-wrap:wrap; gap:10px; max-width:680px; }
+.sign-form input { flex:1 1 260px; min-height:48px; padding:0 16px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface); color:var(--text); font:inherit; }
+.sign-form .btn { min-height:48px; }
+.sign-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); gap:28px; align-items:start; }
+.sign-player { margin:0; display:grid; gap:14px; }
+.sign-player video, .how-video { position:static; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#000; border-radius:var(--r-lg); border:1px solid var(--line-2); }
+.how-video { margin-top:12px; border-radius:var(--r-md); }
+.sign-player figcaption { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; color:var(--muted); }
+.sign-player figcaption b { font:500 2.2rem/1.1 var(--display); letter-spacing:-.03em; color:var(--text); }
+.sign-player label { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--muted); }
+.sign-player select { min-height:40px; padding:0 10px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--text); font:inherit; }
+.sign-plan { display:grid; gap:10px; list-style:none; margin:0 0 16px; padding:0; }
+.sign-plan li { display:grid; gap:10px; padding:14px 16px; border-radius:var(--r-md); border:1px solid var(--line); background:var(--surface); }
+.sign-plan li.drop { background:none; border-style:dashed; color:var(--muted); }
+.sign-plan .said { font:500 1.05rem var(--display); overflow-wrap:anywhere; } .sign-plan small { color:var(--muted); font-weight:400; }
+.sign-plan a { color:var(--muted); font-size:.88rem; }
+.steps { display:flex; flex-wrap:wrap; gap:6px; }
+.steps button { min-width:44px; min-height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--text); font:500 1rem var(--display); cursor:pointer; }
+.steps button[aria-current] { border-color:transparent; color:#fff; background:linear-gradient(180deg, #8B5CF6, #6D28D9); }
+@media (max-width:980px) { .sign-layout { grid-template-columns:minmax(0, 1fr); } }
+
 /* sign sheet: a drawer from the right, a bottom sheet on phones */
 .sheet { inset:0; max-width:none; margin:0 0 0 auto; height:100dvh; max-height:none; width:min(460px, 100vw); padding:0; border:0; border-left:1px solid var(--line-2); background:var(--surface); color:var(--text);
   transition:transform 380ms var(--ease-drawer), overlay 380ms allow-discrete, display 380ms allow-discrete; transform:translateX(0); }
@@ -410,6 +433,8 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
 .sheet-inner { position:relative; display:grid; }
 .close { position:absolute; top:14px; right:14px; z-index:2; }
 .sheet-art { position:relative; display:grid; place-items:center; height:300px; background:radial-gradient(70% 70% at 50% 40%, var(--violet-wash), transparent), var(--bg); border-bottom:1px solid var(--line); overflow:hidden; }
+.sheet-art video { width:100%; height:100%; object-fit:contain; background:#000; }
+.sheet-inner:has(video) .close { background:var(--surface); color:var(--text); border-color:var(--line-2); }
 .sheet-hand { width:170px; opacity:.55; }
 .sheet-art .glyph { position:absolute; left:28px; bottom:20px; font:300 4.4rem/1 var(--display); letter-spacing:-.05em; }
 .sheet-art .glyph.w { font-size:2.4rem; font-weight:500; }
@@ -539,7 +564,8 @@ td, th { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-b
   @starting-style { .sheet[open] { transform:translateY(100%); } }
   .sheet-art { height:220px; }
 }
-@media (max-width:345px) { .theme { width:34px; } }
+@media (max-width:720px) { .nav a i { display:none; } }
+@media (max-width:345px) { .theme { width:34px; } .nav a { min-width:40px; } }
 @media (prefers-reduced-motion:reduce) {
   body::before { animation:none; }
   *, *::before, *::after { transition-duration:1ms !important; animation-duration:1ms !important; animation-delay:0ms !important; animation-iteration-count:1 !important; }

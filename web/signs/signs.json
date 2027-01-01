@@ -1,0 +1,3753 @@
+{
+"letters": {
+"A": {
+"checked": true,
+"file": "letters/a.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/o44YnPMhwPU_seg001.mp4"
+},
+"B": {
+"checked": true,
+"file": "letters/b.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/IgSlq2t9dMg_seg001.mp4"
+},
+"C": {
+"checked": true,
+"file": "letters/c.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/hVk5kRmbmiE_seg000.mp4"
+},
+"D": {
+"checked": true,
+"file": "letters/d.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/ARE80MIRHhQ_seg000.mp4"
+},
+"E": {
+"checked": true,
+"file": "letters/e.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/PX8-5iT2fgU_seg005.mp4"
+},
+"F": {
+"checked": true,
+"file": "letters/f.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/L9EgB1CCfl4_seg000.mp4"
+},
+"G": {
+"checked": true,
+"file": "letters/g.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/hy9yPle7WAk_seg003.mp4"
+},
+"H": {
+"checked": true,
+"file": "letters/h.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/UOP-m62eses_seg003.mp4"
+},
+"I": {
+"checked": true,
+"file": "letters/i.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/4PoI7IMEJuM_seg002.mp4"
+},
+"J": {
+"checked": true,
+"file": "letters/j.mp4",
+"from": "isl_fingerspelling",
+"p": 0.97,
+"path": "videos/4PoI7IMEJuM_seg002.mp4"
+},
+"K": {
+"checked": true,
+"file": "letters/k.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/-PhrTpyInGs_seg000.mp4"
+},
+"L": {
+"checked": true,
+"file": "letters/l.mp4",
+"from": "isl_fingerspelling",
+"p": 1.0,
+"path": "videos/gf75BherMuQ_seg002.mp4"
+},
+"M": {
+"checked": true,
+"file": "letters/m.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/4PoI7IMEJuM_seg000.mp4"
+},
+"N": {
+"checked": true,
+"file": "letters/n.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/CFgVXaHM6eY_seg000.mp4"
+},
+"O": {
+"checked": true,
+"file": "letters/o.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/9jqnDixT7YA_seg001.mp4"
+},
+"P": {
+"checked": true,
+"file": "letters/p.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/walDjhbjypo_seg000.mp4"
+},
+"Q": {
+"checked": true,
+"file": "letters/q.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/fHsqOifuBGk_seg000.mp4"
+},
+"R": {
+"checked": true,
+"file": "letters/r.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/2qJPrdGK3No_seg001.mp4"
+},
+"S": {
+"checked": true,
+"file": "letters/s.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/walDjhbjypo_seg001.mp4"
+},
+"T": {
+"checked": true,
+"file": "letters/t.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/8uExg-t97fM_seg001.mp4"
+},
+"U": {
+"checked": true,
+"file": "letters/u.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/J35oeM-w2xQ_seg000.mp4"
+},
+"V": {
+"checked": true,
+"file": "letters/v.mp4",
+"from": "isl_fingerspelling",
+"p": 1.0,
+"path": "videos/aATjvJ5NAgc_seg003.mp4"
+},
+"W": {
+"checked": true,
+"file": "letters/w.mp4",
+"from": "isl_fingerspelling",
+"p": 0.99,
+"path": "videos/bgq_A5UEun0_seg000.mp4"
+},
+"X": {
+"checked": true,
+"file": "letters/x.mp4",
+"from": "isl_fingerspelling",
+"p": 0.88,
+"path": "videos/jC6VuHNpTLM_seg002.mp4"
+},
+"Y": {
+"checked": true,
+"file": "letters/y.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/4PoI7IMEJuM_seg000.mp4"
+},
+"Z": {
+"checked": true,
+"file": "letters/z.mp4",
+"from": "isl_fingerspelling",
+"p": 0.98,
+"path": "videos/fyfuHzW0mLg_seg001.mp4"
+}
+},
+"numbers": {
+"0": {
+"checked": true,
+"file": "numbers/0.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "Z/Zero.mp4"
+},
+"1": {
+"checked": true,
+"file": "numbers/1.mp4",
+"from": "islrtc",
+"p": 0.76,
+"path": "Numbers/1_One.mp4"
+},
+"2": {
+"checked": true,
+"file": "numbers/2.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "Numbers/2_Two.mp4"
+},
+"3": {
+"checked": true,
+"file": "numbers/3.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "Numbers/3_Three.mp4"
+},
+"4": {
+"checked": true,
+"file": "numbers/4.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "Numbers/4_Four.mp4"
+},
+"5": {
+"checked": true,
+"file": "numbers/5.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "Numbers/5_Five.mp4"
+},
+"6": {
+"checked": true,
+"file": "numbers/6.mp4",
+"from": "islrtc",
+"p": 0.76,
+"path": "Numbers/6_Six.mp4"
+},
+"7": {
+"checked": true,
+"file": "numbers/7.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "Numbers/7_Seven.mp4"
+},
+"8": {
+"checked": true,
+"file": "numbers/8.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "Numbers/8_Eight.mp4"
+},
+"9": {
+"checked": false,
+"file": "numbers/9.mp4",
+"from": "islrtc",
+"p": 0.16,
+"path": "Numbers/9_Nine.mp4"
+}
+},
+"words": {
+"Absent": {
+"checked": true,
+"file": "words/absent.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "A/Absent.mp4"
+},
+"Accept": {
+"checked": true,
+"file": "words/accept.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "A/Accept.mp4"
+},
+"Accident": {
+"checked": true,
+"file": "words/accident.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "A/Accident.mp4"
+},
+"Actor": {
+"checked": true,
+"file": "words/actor.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Actor__session100__clip002.mp4"
+},
+"Adopt": {
+"checked": true,
+"file": "words/adopt.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "A/Adopt.mp4"
+},
+"Adult": {
+"checked": true,
+"file": "words/adult.mp4",
+"from": "islrtc",
+"p": 0.8,
+"path": "A/Adult (1).mp4"
+},
+"Aeroplane": {
+"checked": true,
+"file": "words/aeroplane.mp4",
+"from": "islrtc",
+"p": 0.59,
+"path": "A/Aeroplane.mp4"
+},
+"Age": {
+"checked": true,
+"file": "words/age.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "A/Age.mp4"
+},
+"Airport": {
+"checked": true,
+"file": "words/airport.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "A/Airport.mp4"
+},
+"Alive": {
+"checked": true,
+"file": "words/alive.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "A/Alive.mp4"
+},
+"All": {
+"checked": true,
+"file": "words/all.mp4",
+"from": "islrtc",
+"p": 0.71,
+"path": "A/All.mp4"
+},
+"Animals": {
+"checked": true,
+"file": "words/animals.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "A/Animals.mp4"
+},
+"Ant": {
+"checked": true,
+"file": "words/ant.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "A/Ant.mp4"
+},
+"Anxiety": {
+"checked": true,
+"file": "words/anxiety.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "A/Anxiety.mp4"
+},
+"Any": {
+"checked": true,
+"file": "words/any.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "A/Any.mp4"
+},
+"Approve": {
+"checked": true,
+"file": "words/approve.mp4",
+"from": "islrtc",
+"p": 0.54,
+"path": "A/Approve_(Sign_2).mp4"
+},
+"Artist": {
+"checked": true,
+"file": "words/artist.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Artist__session106__clip015.mp4"
+},
+"Aunt": {
+"checked": true,
+"file": "words/aunt.mp4",
+"from": "isl_connect",
+"p": 0.88,
+"path": "user001/Aunt__session124__clip028.mp4"
+},
+"Author": {
+"checked": true,
+"file": "words/author.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Author__session121__clip015.mp4"
+},
+"Autumn": {
+"checked": true,
+"file": "words/autumn.mp4",
+"from": "islrtc",
+"p": 0.8,
+"path": "A/Autumn.mp4"
+},
+"Baby": {
+"checked": true,
+"file": "words/baby.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "B/Baby.mp4"
+},
+"Back": {
+"checked": true,
+"file": "words/back.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Back__session113__clip024.mp4"
+},
+"Bad": {
+"checked": true,
+"file": "words/bad.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "B/Bad.mp4"
+},
+"Badge": {
+"checked": true,
+"file": "words/badge.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Badge__session125__clip009.mp4"
+},
+"Bag": {
+"checked": true,
+"file": "words/bag.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "B/Bag.mp4"
+},
+"Bail": {
+"checked": true,
+"file": "words/bail.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Bail__session117__clip016.mp4"
+},
+"Bald": {
+"checked": true,
+"file": "words/bald.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "B/Bald.mp4"
+},
+"Ball": {
+"checked": true,
+"file": "words/ball.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "B/Ball.mp4"
+},
+"Ballet": {
+"checked": true,
+"file": "words/ballet.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "B/Ballet.mp4"
+},
+"Balloon": {
+"checked": true,
+"file": "words/balloon.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "B/Balloon.mp4"
+},
+"Ban": {
+"checked": true,
+"file": "words/ban.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "B/Ban_(Sign_2).mp4"
+},
+"Band-aid": {
+"checked": true,
+"file": "words/band-aid.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "B/Band-Aid.mp4"
+},
+"Bank": {
+"checked": true,
+"file": "words/bank.mp4",
+"from": "islrtc",
+"p": 0.66,
+"path": "B/Bank.mp4"
+},
+"Baseball": {
+"checked": true,
+"file": "words/baseball.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Baseball__session117__clip022.mp4"
+},
+"Basket": {
+"checked": true,
+"file": "words/basket.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "B/Basket.mp4"
+},
+"Basketball": {
+"checked": true,
+"file": "words/basketball.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "B/Basketball.mp4"
+},
+"Bath": {
+"checked": true,
+"file": "words/bath.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Bath__session125__clip008.mp4"
+},
+"Bathroom": {
+"checked": true,
+"file": "words/bathroom.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Bathroom__session113__clip015.mp4"
+},
+"Beach": {
+"checked": true,
+"file": "words/beach.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "B/Beach.mp4"
+},
+"Bear": {
+"checked": true,
+"file": "words/bear.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "B/Bear.mp4"
+},
+"Beat": {
+"checked": true,
+"file": "words/beat.mp4",
+"from": "isl_connect",
+"p": 0.99,
+"path": "user001/Beat__session106__clip019.mp4"
+},
+"Beautiful": {
+"checked": true,
+"file": "words/beautiful.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "B/Beautiful_(Sign_2).mp4"
+},
+"Become": {
+"checked": true,
+"file": "words/become.mp4",
+"from": "isl_connect",
+"p": 0.75,
+"path": "user001/Become__session101__clip017.mp4"
+},
+"Beetroot": {
+"checked": true,
+"file": "words/beetroot.mp4",
+"from": "islrtc",
+"p": 0.51,
+"path": "B/Beetroot.mp4"
+},
+"Before": {
+"checked": true,
+"file": "words/before.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user002/Before__session122__clip007.mp4"
+},
+"Behind": {
+"checked": true,
+"file": "words/behind.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "B/Behind.mp4"
+},
+"Bell": {
+"checked": true,
+"file": "words/bell.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "B/Bell.mp4"
+},
+"Belt": {
+"checked": true,
+"file": "words/belt.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "B/Belt.mp4"
+},
+"Better": {
+"checked": true,
+"file": "words/better.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "B/Better.mp4"
+},
+"Bib": {
+"checked": true,
+"file": "words/bib.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "B/BIB.mp4"
+},
+"Bill": {
+"checked": true,
+"file": "words/bill.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "B/Bill.mp4"
+},
+"Bird": {
+"checked": true,
+"file": "words/bird.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user002/Birds__session126__clip023.mp4"
+},
+"Birthday": {
+"checked": true,
+"file": "words/birthday.mp4",
+"from": "isl_connect",
+"p": 0.88,
+"path": "user001/Birthday__session10__clip013.mp4"
+},
+"Biscuit": {
+"checked": true,
+"file": "words/biscuit.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "B/Biscuit.mp4"
+},
+"Bite": {
+"checked": true,
+"file": "words/bite.mp4",
+"from": "islrtc",
+"p": 0.58,
+"path": "B/Bite.mp4"
+},
+"Black": {
+"checked": true,
+"file": "words/black.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "B/Black.mp4"
+},
+"Blow": {
+"checked": true,
+"file": "words/blow.mp4",
+"from": "isl_connect",
+"p": 0.9,
+"path": "user001/Blow__session10__clip017.mp4"
+},
+"Blue": {
+"checked": true,
+"file": "words/blue.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Blue__session103__clip011.mp4"
+},
+"Boat": {
+"checked": true,
+"file": "words/boat.mp4",
+"from": "islrtc",
+"p": 0.75,
+"path": "B/Boat.mp4"
+},
+"Bolt": {
+"checked": true,
+"file": "words/bolt.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Bolt__session103__clip017.mp4"
+},
+"Book": {
+"checked": true,
+"file": "words/book.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "B/Book.mp4"
+},
+"Bowl": {
+"checked": true,
+"file": "words/bowl.mp4",
+"from": "isl_connect",
+"p": 0.67,
+"path": "user003/Bowl__session12__clip007.mp4"
+},
+"Boy": {
+"checked": true,
+"file": "words/boy.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "B/Boy.mp4"
+},
+"Brain": {
+"checked": true,
+"file": "words/brain.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "B/Brain.mp4"
+},
+"Bread": {
+"checked": true,
+"file": "words/bread.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "B/Bread.mp4"
+},
+"Breathe": {
+"checked": true,
+"file": "words/breathe.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "B/Breathe.mp4"
+},
+"Bright": {
+"checked": true,
+"file": "words/bright.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "B/Bright.mp4"
+},
+"Brother": {
+"checked": true,
+"file": "words/brother.mp4",
+"from": "include",
+"p": 0.93,
+"path": "People_2of5.zip!People/66. Brother/MVI_3778.MOV"
+},
+"Brown": {
+"checked": true,
+"file": "words/brown.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "B/Brown.mp4"
+},
+"Bullock cart": {
+"checked": true,
+"file": "words/bullock-cart.mp4",
+"from": "isl_connect",
+"p": 0.91,
+"path": "user001/Bullockcart__session103__clip001.mp4"
+},
+"Bus": {
+"checked": true,
+"file": "words/bus.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "B/Bus.mp4"
+},
+"Button": {
+"checked": true,
+"file": "words/button.mp4",
+"from": "islrtc",
+"p": 0.8,
+"path": "B/Button.mp4"
+},
+"Cage": {
+"checked": true,
+"file": "words/cage.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "C/Cage.mp4"
+},
+"Calculator": {
+"checked": true,
+"file": "words/calculator.mp4",
+"from": "islrtc",
+"p": 0.85,
+"path": "C/Calculator.mp4"
+},
+"Calf": {
+"checked": true,
+"file": "words/calf.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Calf__session117__clip004.mp4"
+},
+"Call": {
+"checked": true,
+"file": "words/call.mp4",
+"from": "islrtc",
+"p": 0.72,
+"path": "C/Call.mp4"
+},
+"Camera": {
+"checked": true,
+"file": "words/camera.mp4",
+"from": "islrtc",
+"p": 0.58,
+"path": "C/Camera.mp4"
+},
+"Campus": {
+"checked": true,
+"file": "words/campus.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Campus__session111__clip025.mp4"
+},
+"Candle": {
+"checked": true,
+"file": "words/candle.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "C/Candle.mp4"
+},
+"Candy": {
+"checked": true,
+"file": "words/candy.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Candy__session108__clip024.mp4"
+},
+"Capital": {
+"checked": true,
+"file": "words/capital.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Capital__session116__clip016.mp4"
+},
+"Car": {
+"checked": true,
+"file": "words/car.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "C/Car.mp4"
+},
+"Careful": {
+"checked": true,
+"file": "words/careful.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "C/Careful.mp4"
+},
+"Cat": {
+"checked": true,
+"file": "words/cat.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "C/Cat.mp4"
+},
+"Catch": {
+"checked": true,
+"file": "words/catch.mp4",
+"from": "isl_connect",
+"p": 0.72,
+"path": "user001/Catch__session102__clip025.mp4"
+},
+"Cave": {
+"checked": true,
+"file": "words/cave.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "C/Cave.mp4"
+},
+"Cell phone": {
+"checked": true,
+"file": "words/cell-phone.mp4",
+"from": "include",
+"p": 0.96,
+"path": "Electronics_1of2.zip!Electronics/54. Cell phone/MVI_4537.MOV"
+},
+"Century": {
+"checked": true,
+"file": "words/century.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Century__session101__clip011.mp4"
+},
+"Chair": {
+"checked": true,
+"file": "words/chair.mp4",
+"from": "isl_connect",
+"p": 0.58,
+"path": "user001/Chair__session114__clip022.mp4"
+},
+"Change": {
+"checked": true,
+"file": "words/change.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Change__session118__clip025.mp4"
+},
+"Chart": {
+"checked": true,
+"file": "words/chart.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Chart__session116__clip003.mp4"
+},
+"Cheap": {
+"checked": true,
+"file": "words/cheap.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "C/Cheap_(Money).mp4"
+},
+"Child": {
+"checked": true,
+"file": "words/child.mp4",
+"from": "islrtc",
+"p": 0.53,
+"path": "C/Child.mp4"
+},
+"City": {
+"checked": true,
+"file": "words/city.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/City__session102__clip007.mp4"
+},
+"Clarify": {
+"checked": true,
+"file": "words/clarify.mp4",
+"from": "isl_connect",
+"p": 0.71,
+"path": "user001/Clarify__session108__clip000.mp4"
+},
+"Clean": {
+"checked": true,
+"file": "words/clean.mp4",
+"from": "isl_connect",
+"p": 0.88,
+"path": "user001/Clean__session102__clip026.mp4"
+},
+"Clock": {
+"checked": true,
+"file": "words/clock.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "C/Clock.mp4"
+},
+"Close": {
+"checked": true,
+"file": "words/close.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Close__session105__clip021.mp4"
+},
+"Cloth": {
+"checked": true,
+"file": "words/cloth.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "C/Cloth.mp4"
+},
+"Coat": {
+"checked": true,
+"file": "words/coat.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "C/Coat.mp4"
+},
+"Coin": {
+"checked": true,
+"file": "words/coin.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "C/Coin.mp4"
+},
+"Cold": {
+"checked": true,
+"file": "words/cold.mp4",
+"from": "islrtc",
+"p": 0.74,
+"path": "C/Cold.mp4"
+},
+"Colour": {
+"checked": true,
+"file": "words/colour.mp4",
+"from": "islrtc",
+"p": 0.67,
+"path": "C/Colour.mp4"
+},
+"Comb": {
+"checked": true,
+"file": "words/comb.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "C/Comb.mp4"
+},
+"Computer": {
+"checked": true,
+"file": "words/computer.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Computer__session123__clip006.mp4"
+},
+"Concept": {
+"checked": true,
+"file": "words/concept.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Concept__session117__clip021.mp4"
+},
+"Cook": {
+"checked": true,
+"file": "words/cook.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Cook__session102__clip031.mp4"
+},
+"Cool": {
+"checked": true,
+"file": "words/cool.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "C/Cool.mp4"
+},
+"Court": {
+"checked": true,
+"file": "words/court.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "C/Court.mp4"
+},
+"Cow": {
+"checked": true,
+"file": "words/cow.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "C/Cow.mp4"
+},
+"Cry": {
+"checked": true,
+"file": "words/cry.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Cry__session120__clip005.mp4"
+},
+"Cupboard": {
+"checked": true,
+"file": "words/cupboard.mp4",
+"from": "islrtc",
+"p": 0.72,
+"path": "C/Cupboard.mp4"
+},
+"Cure": {
+"checked": true,
+"file": "words/cure.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "C/Cure.mp4"
+},
+"Cute": {
+"checked": true,
+"file": "words/cute.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "C/Cute.mp4"
+},
+"Cycle": {
+"checked": true,
+"file": "words/cycle.mp4",
+"from": "isl_connect",
+"p": 0.79,
+"path": "user001/Cycle__session110__clip016.mp4"
+},
+"Dance": {
+"checked": true,
+"file": "words/dance.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "D/Dance.mp4"
+},
+"Dark": {
+"checked": true,
+"file": "words/dark.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "D/Dark.mp4"
+},
+"Dash": {
+"checked": true,
+"file": "words/dash.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Dash__session118__clip028.mp4"
+},
+"Date": {
+"checked": true,
+"file": "words/date.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "D/Date.mp4"
+},
+"Daughter": {
+"checked": true,
+"file": "words/daughter.mp4",
+"from": "islrtc",
+"p": 0.58,
+"path": "D/Daughter.mp4"
+},
+"Day": {
+"checked": true,
+"file": "words/day.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "D/Day.mp4"
+},
+"Daydream": {
+"checked": true,
+"file": "words/daydream.mp4",
+"from": "islrtc",
+"p": 0.72,
+"path": "D/Daydream.mp4"
+},
+"Deadline": {
+"checked": true,
+"file": "words/deadline.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Deadline__session124__clip023.mp4"
+},
+"Deaf": {
+"checked": true,
+"file": "words/deaf.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "D/Deaf.mp4"
+},
+"Death": {
+"checked": true,
+"file": "words/death.mp4",
+"from": "include",
+"p": 0.87,
+"path": "Society_1of3.zip!Society/2. Death/MVI_4255.MOV"
+},
+"Deer": {
+"checked": true,
+"file": "words/deer.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Deer__session104__clip002.mp4"
+},
+"Discount": {
+"checked": true,
+"file": "words/discount.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "D/Discount.mp4"
+},
+"Doctor": {
+"checked": true,
+"file": "words/doctor.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Doctor__session122__clip024.mp4"
+},
+"Dog": {
+"checked": true,
+"file": "words/dog.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "D/Dog.mp4"
+},
+"Donkey": {
+"checked": true,
+"file": "words/donkey.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Donkey__session117__clip003.mp4"
+},
+"Door": {
+"checked": true,
+"file": "words/door.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "D/Door.mp4"
+},
+"Dream": {
+"checked": true,
+"file": "words/dream.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "D/Dream.mp4"
+},
+"Dress": {
+"checked": true,
+"file": "words/dress.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "D/Dress.mp4"
+},
+"Drink": {
+"checked": true,
+"file": "words/drink.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "D/Drink.mp4"
+},
+"Dry": {
+"checked": true,
+"file": "words/dry.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "D/Dry.mp4"
+},
+"Duck": {
+"checked": true,
+"file": "words/duck.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "D/Duck.mp4"
+},
+"Eagle": {
+"checked": true,
+"file": "words/eagle.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Eagle__session101__clip014.mp4"
+},
+"Earrings": {
+"checked": true,
+"file": "words/earrings.mp4",
+"from": "islrtc",
+"p": 0.72,
+"path": "E/Earrings.mp4"
+},
+"Earthquake": {
+"checked": true,
+"file": "words/earthquake.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "E/Earthquake.mp4"
+},
+"East": {
+"checked": true,
+"file": "words/east.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "E/East.mp4"
+},
+"Easy": {
+"checked": true,
+"file": "words/easy.mp4",
+"from": "isl_connect",
+"p": 0.87,
+"path": "user001/Easy__session113__clip005.mp4"
+},
+"Eat": {
+"checked": true,
+"file": "words/eat.mp4",
+"from": "isl_connect",
+"p": 0.74,
+"path": "user001/Eat__session112__clip008.mp4"
+},
+"Eco": {
+"checked": true,
+"file": "words/eco.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Eco__session119__clip005.mp4"
+},
+"Editor": {
+"checked": true,
+"file": "words/editor.mp4",
+"from": "isl_connect",
+"p": 0.67,
+"path": "user001/Editor__session111__clip016.mp4"
+},
+"Education": {
+"checked": true,
+"file": "words/education.mp4",
+"from": "islrtc",
+"p": 0.69,
+"path": "E/Education.mp4"
+},
+"Election": {
+"checked": true,
+"file": "words/election.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "E/Election.mp4"
+},
+"Elephant": {
+"checked": true,
+"file": "words/elephant.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user002/Elephant__session120__clip020.mp4"
+},
+"Energy": {
+"checked": true,
+"file": "words/energy.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "E/Energy_(Sign).mp4"
+},
+"Enter": {
+"checked": true,
+"file": "words/enter.mp4",
+"from": "isl_connect",
+"p": 0.99,
+"path": "user001/Enter__session102__clip012.mp4"
+},
+"Evening": {
+"checked": true,
+"file": "words/evening.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "E/Evening.mp4"
+},
+"Exercise": {
+"checked": true,
+"file": "words/exercise.mp4",
+"from": "islrtc",
+"p": 0.99,
+"path": "E/Exercise.mp4"
+},
+"Expensive": {
+"checked": true,
+"file": "words/expensive.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Expensive__session113__clip014.mp4"
+},
+"Factory": {
+"checked": true,
+"file": "words/factory.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "F/Factory.mp4"
+},
+"Fall": {
+"checked": true,
+"file": "words/fall.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "F/Fall.mp4"
+},
+"Family": {
+"checked": true,
+"file": "words/family.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Family__session114__clip027.mp4"
+},
+"Famous": {
+"checked": true,
+"file": "words/famous.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "F/Famous.mp4"
+},
+"Fan": {
+"checked": true,
+"file": "words/fan.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "F/Fan.mp4"
+},
+"Farm": {
+"checked": true,
+"file": "words/farm.mp4",
+"from": "islrtc",
+"p": 0.78,
+"path": "F/Farm.mp4"
+},
+"Fast": {
+"checked": true,
+"file": "words/fast.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "F/Fast.mp4"
+},
+"Fat": {
+"checked": true,
+"file": "words/fat.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "F/Fat.mp4"
+},
+"Father": {
+"checked": true,
+"file": "words/father.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "F/Father.mp4"
+},
+"Favourite": {
+"checked": true,
+"file": "words/favourite.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "F/Favourite.mp4"
+},
+"Fear": {
+"checked": true,
+"file": "words/fear.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "F/Fear.mp4"
+},
+"Feel": {
+"checked": true,
+"file": "words/feel.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Feel__session106__clip006.mp4"
+},
+"Few": {
+"checked": true,
+"file": "words/few.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "F/Few.mp4"
+},
+"Find": {
+"checked": true,
+"file": "words/find.mp4",
+"from": "isl_connect",
+"p": 0.77,
+"path": "user003/Find__session112__clip008.mp4"
+},
+"Fine": {
+"checked": true,
+"file": "words/fine.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "F/Fine_(Punishment).mp4"
+},
+"Finish": {
+"checked": true,
+"file": "words/finish.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "F/Finish.mp4"
+},
+"Fire": {
+"checked": true,
+"file": "words/fire.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "F/Fire.mp4"
+},
+"Fish": {
+"checked": true,
+"file": "words/fish.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "F/Fish.mp4"
+},
+"Flag": {
+"checked": true,
+"file": "words/flag.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "F/Flag_(Sign_2).mp4"
+},
+"Flower": {
+"checked": true,
+"file": "words/flower.mp4",
+"from": "islrtc",
+"p": 0.66,
+"path": "F/Flower.mp4"
+},
+"Food": {
+"checked": true,
+"file": "words/food.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "F/Food.mp4"
+},
+"Football": {
+"checked": true,
+"file": "words/football.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "F/Football_(Sign_2).mp4"
+},
+"Fox": {
+"checked": true,
+"file": "words/fox.mp4",
+"from": "islrtc",
+"p": 0.54,
+"path": "F/Fox.mp4"
+},
+"Friend": {
+"checked": true,
+"file": "words/friend.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "F/Friend.mp4"
+},
+"Funny": {
+"checked": true,
+"file": "words/funny.mp4",
+"from": "islrtc",
+"p": 0.7,
+"path": "F/Funny.mp4"
+},
+"Game": {
+"checked": true,
+"file": "words/game.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Game__session109__clip027.mp4"
+},
+"Garden": {
+"checked": true,
+"file": "words/garden.mp4",
+"from": "islrtc",
+"p": 0.53,
+"path": "G/Garden_(Sign_2).mp4"
+},
+"Gate": {
+"checked": true,
+"file": "words/gate.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "G/Gate.mp4"
+},
+"Get": {
+"checked": true,
+"file": "words/get.mp4",
+"from": "islrtc",
+"p": 0.62,
+"path": "G/Get.mp4"
+},
+"Gift": {
+"checked": true,
+"file": "words/gift.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "G/Gift.mp4"
+},
+"Giraffe": {
+"checked": true,
+"file": "words/giraffe.mp4",
+"from": "islrtc",
+"p": 0.6,
+"path": "G/Giraffe.mp4"
+},
+"Girl": {
+"checked": true,
+"file": "words/girl.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "G/Girl.mp4"
+},
+"Give": {
+"checked": true,
+"file": "words/give.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "G/Give.mp4"
+},
+"Glass": {
+"checked": true,
+"file": "words/glass.mp4",
+"from": "islrtc",
+"p": 0.54,
+"path": "G/Glass.mp4"
+},
+"Gloves": {
+"checked": true,
+"file": "words/gloves.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Glove__session100__clip013.mp4"
+},
+"Go": {
+"checked": true,
+"file": "words/go.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Go__session118__clip011.mp4"
+},
+"God": {
+"checked": true,
+"file": "words/god.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "G/God.mp4"
+},
+"Golf": {
+"checked": true,
+"file": "words/golf.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "G/Golf.mp4"
+},
+"Good": {
+"checked": true,
+"file": "words/good.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "G/Good.mp4"
+},
+"Good afternoon": {
+"checked": true,
+"file": "words/good-afternoon.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "G/Good_Afternoon.mp4"
+},
+"Good evening": {
+"checked": true,
+"file": "words/good-evening.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "G/Good_Evening.mp4"
+},
+"Good morning": {
+"checked": true,
+"file": "words/good-morning.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "G/Good_Morning.mp4"
+},
+"Good night": {
+"checked": true,
+"file": "words/good-night.mp4",
+"from": "isl_connect",
+"p": 0.53,
+"path": "user004/Goodnight__session10__clip027.mp4"
+},
+"Google": {
+"checked": true,
+"file": "words/google.mp4",
+"from": "islrtc",
+"p": 0.8,
+"path": "G/Google.mp4"
+},
+"Grandfather": {
+"checked": true,
+"file": "words/grandfather.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Grandfather__session112__clip013.mp4"
+},
+"Grandmother": {
+"checked": true,
+"file": "words/grandmother.mp4",
+"from": "islrtc",
+"p": 0.63,
+"path": "G/Grandmother.mp4"
+},
+"Green": {
+"checked": true,
+"file": "words/green.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "G/Green.mp4"
+},
+"Grey": {
+"checked": true,
+"file": "words/grey.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "G/Grey.mp4"
+},
+"Gun": {
+"checked": true,
+"file": "words/gun.mp4",
+"from": "isl_connect",
+"p": 0.81,
+"path": "user001/Gun__session125__clip011.mp4"
+},
+"Half": {
+"checked": true,
+"file": "words/half.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Half__session102__clip004.mp4"
+},
+"Hammer": {
+"checked": true,
+"file": "words/hammer.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "H/Hammer.mp4"
+},
+"Handcuffs": {
+"checked": true,
+"file": "words/handcuffs.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Handcuffs__session119__clip007.mp4"
+},
+"Handle": {
+"checked": true,
+"file": "words/handle.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Handle__session115__clip017.mp4"
+},
+"Hang": {
+"checked": true,
+"file": "words/hang.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Hang__session115__clip022.mp4"
+},
+"Happy": {
+"checked": true,
+"file": "words/happy.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "H/Happy.mp4"
+},
+"Hard": {
+"checked": true,
+"file": "words/hard.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "H/Hard_(Sign_2).mp4"
+},
+"Hat": {
+"checked": true,
+"file": "words/hat.mp4",
+"from": "isl_connect",
+"p": 0.75,
+"path": "user001/Hat__session100__clip028.mp4"
+},
+"Have": {
+"checked": true,
+"file": "words/have.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "H/Have.mp4"
+},
+"He": {
+"checked": true,
+"file": "words/he.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "H/He.mp4"
+},
+"Head": {
+"checked": true,
+"file": "words/head.mp4",
+"from": "isl_connect",
+"p": 0.85,
+"path": "user001/Head__session114__clip006.mp4"
+},
+"Health": {
+"checked": true,
+"file": "words/health.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "H/Health.mp4"
+},
+"Hearing": {
+"checked": true,
+"file": "words/hearing.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "H/Hearing.mp4"
+},
+"Heart": {
+"checked": true,
+"file": "words/heart.mp4",
+"from": "islrtc",
+"p": 0.67,
+"path": "H/Heart.mp4"
+},
+"Heavy": {
+"checked": true,
+"file": "words/heavy.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "H/Heavy.mp4"
+},
+"Hello": {
+"checked": true,
+"file": "words/hello.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "H/Hello.mp4"
+},
+"Help": {
+"checked": true,
+"file": "words/help.mp4",
+"from": "islrtc",
+"p": 0.71,
+"path": "H/Help.mp4"
+},
+"Her": {
+"checked": true,
+"file": "words/her.mp4",
+"from": "islrtc",
+"p": 0.64,
+"path": "H/Her.mp4"
+},
+"Hide and seek": {
+"checked": true,
+"file": "words/hide-and-seek.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "H/Hide-and-Seek.mp4"
+},
+"Hill": {
+"checked": true,
+"file": "words/hill.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "H/Hill.mp4"
+},
+"His": {
+"checked": true,
+"file": "words/his.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "H/His.mp4"
+},
+"Hit": {
+"checked": true,
+"file": "words/hit.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "H/Hit.mp4"
+},
+"Holiday": {
+"checked": true,
+"file": "words/holiday.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "H/Holiday.mp4"
+},
+"Horse": {
+"checked": true,
+"file": "words/horse.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "H/Horse.mp4"
+},
+"Hot": {
+"checked": true,
+"file": "words/hot.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "H/Hot.mp4"
+},
+"Hour": {
+"checked": true,
+"file": "words/hour.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "H/Hour.mp4"
+},
+"House": {
+"checked": true,
+"file": "words/house.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/House__session122__clip011.mp4"
+},
+"Husband": {
+"checked": true,
+"file": "words/husband.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "H/Husband.mp4"
+},
+"I": {
+"checked": true,
+"file": "words/i.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/I__session101__clip013.mp4"
+},
+"Income": {
+"checked": true,
+"file": "words/income.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "I/Income.mp4"
+},
+"India": {
+"checked": true,
+"file": "words/india.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/India__session121__clip002.mp4"
+},
+"It": {
+"checked": true,
+"file": "words/it.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "I/It.mp4"
+},
+"Jail": {
+"checked": true,
+"file": "words/jail.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "J/Jail.mp4"
+},
+"Jealous": {
+"checked": true,
+"file": "words/jealous.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "J/Jealous.mp4"
+},
+"Jewellery": {
+"checked": true,
+"file": "words/jewellery.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Jewelery__session113__clip012.mp4"
+},
+"Job": {
+"checked": true,
+"file": "words/job.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "J/Job.mp4"
+},
+"Join": {
+"checked": true,
+"file": "words/join.mp4",
+"from": "islrtc",
+"p": 0.71,
+"path": "J/Join.mp4"
+},
+"Judge": {
+"checked": true,
+"file": "words/judge.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Judge__session106__clip010.mp4"
+},
+"Justify": {
+"checked": true,
+"file": "words/justify.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Justify__session101__clip020.mp4"
+},
+"Key": {
+"checked": true,
+"file": "words/key.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "K/Key.mp4"
+},
+"Kid": {
+"checked": true,
+"file": "words/kid.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "K/Kid.mp4"
+},
+"Kidnap": {
+"checked": true,
+"file": "words/kidnap.mp4",
+"from": "islrtc",
+"p": 0.71,
+"path": "K/Kidnap.mp4"
+},
+"King": {
+"checked": true,
+"file": "words/king.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/King__session100__clip021.mp4"
+},
+"Kitchen": {
+"checked": true,
+"file": "words/kitchen.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "K/Kitchen.mp4"
+},
+"Kite": {
+"checked": true,
+"file": "words/kite.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Kite__session103__clip003.mp4"
+},
+"Knife": {
+"checked": true,
+"file": "words/knife.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Knife__session106__clip018.mp4"
+},
+"Knock": {
+"checked": true,
+"file": "words/knock.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Knock__session104__clip014.mp4"
+},
+"Ladder": {
+"checked": true,
+"file": "words/ladder.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Ladder__session106__clip002.mp4"
+},
+"Lamp": {
+"checked": true,
+"file": "words/lamp.mp4",
+"from": "islrtc",
+"p": 0.75,
+"path": "L/Lamp.mp4"
+},
+"Laptop": {
+"checked": true,
+"file": "words/laptop.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "L/Laptop.mp4"
+},
+"Large": {
+"checked": true,
+"file": "words/large.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "L/Large.mp4"
+},
+"Lawyer": {
+"checked": true,
+"file": "words/lawyer.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "L/Lawyer_(Sign_2).mp4"
+},
+"Letter": {
+"checked": true,
+"file": "words/letter.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "L/Letter.mp4"
+},
+"Library": {
+"checked": true,
+"file": "words/library.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "L/Library.mp4"
+},
+"Light": {
+"checked": true,
+"file": "words/light.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "L/Light_(Electricity).mp4"
+},
+"Lightning": {
+"checked": true,
+"file": "words/lightning.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "L/Lightning.mp4"
+},
+"Lion": {
+"checked": true,
+"file": "words/lion.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "L/Lion.mp4"
+},
+"Little": {
+"checked": true,
+"file": "words/little.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Little__session109__clip016.mp4"
+},
+"Liver": {
+"checked": true,
+"file": "words/liver.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "L/Liver.mp4"
+},
+"Location": {
+"checked": true,
+"file": "words/location.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "L/Location.mp4"
+},
+"Lock": {
+"checked": true,
+"file": "words/lock.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "L/Lock.mp4"
+},
+"Long": {
+"checked": true,
+"file": "words/long.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "L/Long.mp4"
+},
+"Loud": {
+"checked": true,
+"file": "words/loud.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "L/Loud.mp4"
+},
+"Low": {
+"checked": true,
+"file": "words/low.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "L/Low.mp4"
+},
+"Lunch": {
+"checked": true,
+"file": "words/lunch.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "L/Lunch.mp4"
+},
+"Man": {
+"checked": true,
+"file": "words/man.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "M/Man.mp4"
+},
+"Manager": {
+"checked": true,
+"file": "words/manager.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "M/Manager.mp4"
+},
+"Mango": {
+"checked": true,
+"file": "words/mango.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "M/Mango.mp4"
+},
+"Market": {
+"checked": true,
+"file": "words/market.mp4",
+"from": "isl_connect",
+"p": 0.89,
+"path": "user001/Market__session109__clip018.mp4"
+},
+"Marry": {
+"checked": true,
+"file": "words/marry.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Marry__session123__clip003.mp4"
+},
+"Mask": {
+"checked": true,
+"file": "words/mask.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Mask__session118__clip012.mp4"
+},
+"Mass": {
+"checked": true,
+"file": "words/mass.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Mass__session125__clip006.mp4"
+},
+"Mat": {
+"checked": true,
+"file": "words/mat.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "M/Mat.mp4"
+},
+"Mean": {
+"checked": true,
+"file": "words/mean.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "M/Mean_(Sign_2).mp4"
+},
+"Medicine": {
+"checked": true,
+"file": "words/medicine.mp4",
+"from": "islrtc",
+"p": 0.54,
+"path": "M/Medicine.mp4"
+},
+"Meeting": {
+"checked": true,
+"file": "words/meeting.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "M/Meeting.mp4"
+},
+"Monday": {
+"checked": true,
+"file": "words/monday.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "M/Monday.mp4"
+},
+"Monkey": {
+"checked": true,
+"file": "words/monkey.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "M/Monkey.mp4"
+},
+"Monsoon": {
+"checked": true,
+"file": "words/monsoon.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "M/Monsoon.mp4"
+},
+"Month": {
+"checked": true,
+"file": "words/month.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "M/Month.mp4"
+},
+"Moon": {
+"checked": true,
+"file": "words/moon.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "M/Moon_(Sign_2).mp4"
+},
+"Morning": {
+"checked": true,
+"file": "words/morning.mp4",
+"from": "islrtc",
+"p": 0.65,
+"path": "M/Morning.mp4"
+},
+"Mother": {
+"checked": true,
+"file": "words/mother.mp4",
+"from": "islrtc",
+"p": 0.75,
+"path": "M/Mother.mp4"
+},
+"Motor": {
+"checked": true,
+"file": "words/motor.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "M/Motor.mp4"
+},
+"Mouse": {
+"checked": true,
+"file": "words/mouse.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "M/Mouse.mp4"
+},
+"Mouth": {
+"checked": true,
+"file": "words/mouth.mp4",
+"from": "isl_connect",
+"p": 0.67,
+"path": "user004/Mouth__session109__clip001.mp4"
+},
+"Movie": {
+"checked": true,
+"file": "words/movie.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "M/Movie.mp4"
+},
+"Mug": {
+"checked": true,
+"file": "words/mug.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Mug__session117__clip013.mp4"
+},
+"Music": {
+"checked": true,
+"file": "words/music.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "M/Music.mp4"
+},
+"Myself": {
+"checked": true,
+"file": "words/myself.mp4",
+"from": "islrtc",
+"p": 0.66,
+"path": "M/Myself.mp4"
+},
+"Narrow": {
+"checked": true,
+"file": "words/narrow.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Narrow__session106__clip021.mp4"
+},
+"Necklace": {
+"checked": true,
+"file": "words/necklace.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "N/Necklace.mp4"
+},
+"Neighbor": {
+"checked": true,
+"file": "words/neighbor.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Neighbor__session11__clip001.mp4"
+},
+"New": {
+"checked": true,
+"file": "words/new.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "N/New.mp4"
+},
+"Newsreader": {
+"checked": true,
+"file": "words/newsreader.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Newsreader__session123__clip018.mp4"
+},
+"Next": {
+"checked": true,
+"file": "words/next.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/After__session115__clip005.mp4"
+},
+"Nice": {
+"checked": true,
+"file": "words/nice.mp4",
+"from": "isl_connect",
+"p": 0.65,
+"path": "user001/Nice__session124__clip008.mp4"
+},
+"Night": {
+"checked": true,
+"file": "words/night.mp4",
+"from": "isl_connect",
+"p": 0.53,
+"path": "user001/Night__session106__clip011.mp4"
+},
+"No": {
+"checked": true,
+"file": "words/no.mp4",
+"from": "islrtc",
+"p": 0.74,
+"path": "N/No_(Sign_2).mp4"
+},
+"Noise": {
+"checked": true,
+"file": "words/noise.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Noise__session115__clip012.mp4"
+},
+"Noon": {
+"checked": true,
+"file": "words/noon.mp4",
+"from": "isl_connect",
+"p": 0.74,
+"path": "user001/Noon__session110__clip005.mp4"
+},
+"Nose": {
+"checked": true,
+"file": "words/nose.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "N/Nose.mp4"
+},
+"Offer": {
+"checked": true,
+"file": "words/offer.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "O/Offer.mp4"
+},
+"Office": {
+"checked": true,
+"file": "words/office.mp4",
+"from": "islrtc",
+"p": 0.61,
+"path": "O/Office.mp4"
+},
+"Official": {
+"checked": true,
+"file": "words/official.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "O/Official.mp4"
+},
+"Oil": {
+"checked": true,
+"file": "words/oil.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "O/Oil.mp4"
+},
+"Old": {
+"checked": true,
+"file": "words/old.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "O/Old_(Things_Time).mp4"
+},
+"Once": {
+"checked": true,
+"file": "words/once.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "O/Once.mp4"
+},
+"Onion": {
+"checked": true,
+"file": "words/onion.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "O/Onion.mp4"
+},
+"Open": {
+"checked": true,
+"file": "words/open.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "O/Open.mp4"
+},
+"Our": {
+"checked": true,
+"file": "words/our.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "O/Our.mp4"
+},
+"Owl": {
+"checked": true,
+"file": "words/owl.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "O/Owl.mp4"
+},
+"Packing": {
+"checked": true,
+"file": "words/packing.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Packing__session102__clip018.mp4"
+},
+"Pain": {
+"checked": true,
+"file": "words/pain.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "P/Pain.mp4"
+},
+"Paint": {
+"checked": true,
+"file": "words/paint.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "P/Paint.mp4"
+},
+"Pair": {
+"checked": true,
+"file": "words/pair.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "P/Pair.mp4"
+},
+"Panic": {
+"checked": true,
+"file": "words/panic.mp4",
+"from": "islrtc",
+"p": 0.8,
+"path": "P/Panic.mp4"
+},
+"Papaya": {
+"checked": true,
+"file": "words/papaya.mp4",
+"from": "islrtc",
+"p": 0.59,
+"path": "P/Papaya.mp4"
+},
+"Paper": {
+"checked": true,
+"file": "words/paper.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Paper__session124__clip013.mp4"
+},
+"Paperclip": {
+"checked": true,
+"file": "words/paperclip.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Paperclip__session112__clip028.mp4"
+},
+"Parachute": {
+"checked": true,
+"file": "words/parachute.mp4",
+"from": "islrtc",
+"p": 0.89,
+"path": "P/Parachute.mp4"
+},
+"Party": {
+"checked": true,
+"file": "words/party.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "P/Party.mp4"
+},
+"Peel": {
+"checked": true,
+"file": "words/peel.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Peel__session115__clip024.mp4"
+},
+"Pen": {
+"checked": true,
+"file": "words/pen.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "P/Pen_(Sign_2).mp4"
+},
+"Photograph": {
+"checked": true,
+"file": "words/photograph.mp4",
+"from": "isl_connect",
+"p": 0.6,
+"path": "user001/Photgraph__session113__clip013.mp4"
+},
+"Picture": {
+"checked": true,
+"file": "words/picture.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "P/Picture.mp4"
+},
+"Pin": {
+"checked": true,
+"file": "words/pin.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Pin__session104__clip009.mp4"
+},
+"Pineapple": {
+"checked": true,
+"file": "words/pineapple.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Pineapple__session102__clip023.mp4"
+},
+"Pink": {
+"checked": true,
+"file": "words/pink.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "P/Pink.mp4"
+},
+"Pizza": {
+"checked": true,
+"file": "words/pizza.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "P/Pizza_(Sign_2).mp4"
+},
+"Plan": {
+"checked": true,
+"file": "words/plan.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Plan__session118__clip023.mp4"
+},
+"Please": {
+"checked": true,
+"file": "words/please.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "P/Please.mp4"
+},
+"Plumber": {
+"checked": true,
+"file": "words/plumber.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Plumber__session112__clip026.mp4"
+},
+"Police": {
+"checked": true,
+"file": "words/police.mp4",
+"from": "islrtc",
+"p": 0.7,
+"path": "P/Police.mp4"
+},
+"Poor": {
+"checked": true,
+"file": "words/poor.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "P/Poor.mp4"
+},
+"Potato": {
+"checked": true,
+"file": "words/potato.mp4",
+"from": "islrtc",
+"p": 0.56,
+"path": "P/Potato.mp4"
+},
+"President": {
+"checked": true,
+"file": "words/president.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "P/President.mp4"
+},
+"Price": {
+"checked": true,
+"file": "words/price.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Price__session108__clip013.mp4"
+},
+"Priest": {
+"checked": false,
+"file": "words/priest.mp4",
+"from": "include",
+"p": 0.0,
+"path": "Jobs_1of2.zip!Jobs/91. Priest/MVI_4486.MOV"
+},
+"Proof": {
+"checked": true,
+"file": "words/proof.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "P/Proof.mp4"
+},
+"Pumpkin": {
+"checked": true,
+"file": "words/pumpkin.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "P/Pumpkin.mp4"
+},
+"Queen": {
+"checked": true,
+"file": "words/queen.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "Q/Queen.mp4"
+},
+"Quiet": {
+"checked": true,
+"file": "words/quiet.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "Q/Quiet.mp4"
+},
+"Quota": {
+"checked": true,
+"file": "words/quota.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Quota__session113__clip026.mp4"
+},
+"Radio": {
+"checked": true,
+"file": "words/radio.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "R/Radio.mp4"
+},
+"Rain": {
+"checked": true,
+"file": "words/rain.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "R/Rain_(Heavy_Rain).mp4"
+},
+"Rainbow": {
+"checked": true,
+"file": "words/rainbow.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "R/Rainbow.mp4"
+},
+"Range": {
+"checked": true,
+"file": "words/range.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Range__session100__clip009.mp4"
+},
+"Rank": {
+"checked": true,
+"file": "words/rank.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "R/Rank.mp4"
+},
+"Ready": {
+"checked": true,
+"file": "words/ready.mp4",
+"from": "islrtc",
+"p": 0.75,
+"path": "R/Ready.mp4"
+},
+"Red": {
+"checked": true,
+"file": "words/red.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "R/Red.mp4"
+},
+"Regret": {
+"checked": true,
+"file": "words/regret.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "R/Regret.mp4"
+},
+"Restaurant": {
+"checked": true,
+"file": "words/restaurant.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Restaurant__session121__clip007.mp4"
+},
+"Rich": {
+"checked": true,
+"file": "words/rich.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "R/Rich.mp4"
+},
+"Ring": {
+"checked": true,
+"file": "words/ring.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "R/Ring.mp4"
+},
+"Road": {
+"checked": true,
+"file": "words/road.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "R/Road.mp4"
+},
+"Rose": {
+"checked": true,
+"file": "words/rose.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "R/Rose.mp4"
+},
+"Rush": {
+"checked": true,
+"file": "words/rush.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Rush__session109__clip030.mp4"
+},
+"Sad": {
+"checked": true,
+"file": "words/sad.mp4",
+"from": "islrtc",
+"p": 0.91,
+"path": "S/Sad.mp4"
+},
+"Salt": {
+"checked": true,
+"file": "words/salt.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "S/Salt.mp4"
+},
+"Same": {
+"checked": true,
+"file": "words/same.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Same__session117__clip002.mp4"
+},
+"Samosa": {
+"checked": true,
+"file": "words/samosa.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Samosa__session100__clip023.mp4"
+},
+"Sandwich": {
+"checked": true,
+"file": "words/sandwich.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Sandwich__session116__clip002.mp4"
+},
+"Saturday": {
+"checked": true,
+"file": "words/saturday.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "S/Saturday.mp4"
+},
+"Scar": {
+"checked": true,
+"file": "words/scar.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Scar__session114__clip017.mp4"
+},
+"School": {
+"checked": true,
+"file": "words/school.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/School__session103__clip006.mp4"
+},
+"Scissors": {
+"checked": true,
+"file": "words/scissors.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user002/Scissors__session116__clip002.mp4"
+},
+"Sea": {
+"checked": true,
+"file": "words/sea.mp4",
+"from": "isl_connect",
+"p": 0.84,
+"path": "user001/Sea__session112__clip011.mp4"
+},
+"Season": {
+"checked": true,
+"file": "words/season.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Season.mp4"
+},
+"Secretary": {
+"checked": true,
+"file": "words/secretary.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "S/Secretary.mp4"
+},
+"She": {
+"checked": true,
+"file": "words/she.mp4",
+"from": "islrtc",
+"p": 0.85,
+"path": "S/She.mp4"
+},
+"Sheep": {
+"checked": true,
+"file": "words/sheep.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "S/Sheep.mp4"
+},
+"Shirt": {
+"checked": true,
+"file": "words/shirt.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "S/Shirt.mp4"
+},
+"Shoes": {
+"checked": true,
+"file": "words/shoes.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Shoes.mp4"
+},
+"Shoot": {
+"checked": true,
+"file": "words/shoot.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "S/Shoot.mp4"
+},
+"Shooting": {
+"checked": true,
+"file": "words/shooting.mp4",
+"from": "islrtc",
+"p": 0.57,
+"path": "S/Shooting_(Sport).mp4"
+},
+"Shop": {
+"checked": true,
+"file": "words/shop.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Shop.mp4"
+},
+"Short": {
+"checked": true,
+"file": "words/short.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Short.mp4"
+},
+"Shy": {
+"checked": true,
+"file": "words/shy.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "S/Shy_(Sign_2).mp4"
+},
+"Sink": {
+"checked": true,
+"file": "words/sink.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Sink__session118__clip004.mp4"
+},
+"Sister": {
+"checked": true,
+"file": "words/sister.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "S/Sister.mp4"
+},
+"Sit": {
+"checked": true,
+"file": "words/sit.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "S/Sit_(Sign_2).mp4"
+},
+"Slope": {
+"checked": true,
+"file": "words/slope.mp4",
+"from": "islrtc",
+"p": 0.79,
+"path": "S/Slope.mp4"
+},
+"Slow": {
+"checked": true,
+"file": "words/slow.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Slow__session101__clip027.mp4"
+},
+"Small": {
+"checked": true,
+"file": "words/small.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "S/Small.mp4"
+},
+"Snake": {
+"checked": true,
+"file": "words/snake.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "S/Snake.mp4"
+},
+"Snow": {
+"checked": true,
+"file": "words/snow.mp4",
+"from": "islrtc",
+"p": 0.85,
+"path": "S/Snow.mp4"
+},
+"Soap": {
+"checked": true,
+"file": "words/soap.mp4",
+"from": "isl_connect",
+"p": 0.85,
+"path": "user001/Soap__session114__clip018.mp4"
+},
+"Sofa": {
+"checked": true,
+"file": "words/sofa.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "S/Sofa.mp4"
+},
+"Son": {
+"checked": true,
+"file": "words/son.mp4",
+"from": "islrtc",
+"p": 0.77,
+"path": "S/Son.mp4"
+},
+"Soon": {
+"checked": true,
+"file": "words/soon.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "S/Soon.mp4"
+},
+"Soup": {
+"checked": true,
+"file": "words/soup.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "S/Soup_(Sign_2).mp4"
+},
+"Spider": {
+"checked": true,
+"file": "words/spider.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "S/Spider_(Sign_3).mp4"
+},
+"Spoon": {
+"checked": true,
+"file": "words/spoon.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Spoon__session115__clip007.mp4"
+},
+"Sports": {
+"checked": true,
+"file": "words/sports.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "S/Sports.mp4"
+},
+"Spring": {
+"checked": true,
+"file": "words/spring.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Spring__session116__clip019.mp4"
+},
+"Square": {
+"checked": true,
+"file": "words/square.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Square__session122__clip020.mp4"
+},
+"Squirrel": {
+"checked": true,
+"file": "words/squirrel.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Squirrel.mp4"
+},
+"Stay": {
+"checked": true,
+"file": "words/stay.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Stay__session118__clip013.mp4"
+},
+"Student": {
+"checked": true,
+"file": "words/student.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Student__session107__clip003.mp4"
+},
+"Summer": {
+"checked": true,
+"file": "words/summer.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "S/Summer.mp4"
+},
+"Sun": {
+"checked": true,
+"file": "words/sun.mp4",
+"from": "islrtc",
+"p": 0.6,
+"path": "S/Sun.mp4"
+},
+"Sunday": {
+"checked": true,
+"file": "words/sunday.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "S/Sunday.mp4"
+},
+"Support": {
+"checked": true,
+"file": "words/support.mp4",
+"from": "islrtc",
+"p": 0.92,
+"path": "S/Support.mp4"
+},
+"Sweater": {
+"checked": true,
+"file": "words/sweater.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "S/Sweater.mp4"
+},
+"Swelling": {
+"checked": true,
+"file": "words/swelling.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Swelling__session117__clip024.mp4"
+},
+"Swim": {
+"checked": true,
+"file": "words/swim.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "S/Swim.mp4"
+},
+"Syrup": {
+"checked": true,
+"file": "words/syrup.mp4",
+"from": "isl_connect",
+"p": 0.9,
+"path": "user001/Syrup__session106__clip001.mp4"
+},
+"T-shirt": {
+"checked": true,
+"file": "words/t-shirt.mp4",
+"from": "include",
+"p": 0.71,
+"path": "Clothes_2of2.zip!Clothes/42. T-Shirt/MVI_3704.MOV"
+},
+"Tall": {
+"checked": true,
+"file": "words/tall.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Tall__session105__clip013.mp4"
+},
+"Tape": {
+"checked": true,
+"file": "words/tape.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Tape__session105__clip017.mp4"
+},
+"Tea": {
+"checked": true,
+"file": "words/tea.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user002/Tea__session121__clip001.mp4"
+},
+"Teacher": {
+"checked": true,
+"file": "words/teacher.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "T/Teacher.mp4"
+},
+"Team": {
+"checked": true,
+"file": "words/team.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user004/Team__session105__clip025.mp4"
+},
+"Tear": {
+"checked": true,
+"file": "words/tear.mp4",
+"from": "isl_connect",
+"p": 0.99,
+"path": "user001/Tear__session101__clip019.mp4"
+},
+"Technology": {
+"checked": true,
+"file": "words/technology.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "T/Technology.mp4"
+},
+"Telescope": {
+"checked": true,
+"file": "words/telescope.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Telescope__session101__clip028.mp4"
+},
+"Television": {
+"checked": true,
+"file": "words/television.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "T/Television.mp4"
+},
+"Temple": {
+"checked": true,
+"file": "words/temple.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "T/Temple.mp4"
+},
+"Thank you": {
+"checked": true,
+"file": "words/thank-you.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "T/Thank_You.mp4"
+},
+"They": {
+"checked": true,
+"file": "words/they.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "T/They.mp4"
+},
+"Thief": {
+"checked": true,
+"file": "words/thief.mp4",
+"from": "isl_connect",
+"p": 0.68,
+"path": "user001/Thief__session101__clip029.mp4"
+},
+"Thin": {
+"checked": true,
+"file": "words/thin.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "T/Thin.mp4"
+},
+"Things": {
+"checked": true,
+"file": "words/things.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "T/Things.mp4"
+},
+"Thirsty": {
+"checked": true,
+"file": "words/thirsty.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "T/Thirsty.mp4"
+},
+"Thursday": {
+"checked": true,
+"file": "words/thursday.mp4",
+"from": "islrtc",
+"p": 0.52,
+"path": "T/Thursday.mp4"
+},
+"Tight": {
+"checked": true,
+"file": "words/tight.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "T/Tight_(Clothes).mp4"
+},
+"Time": {
+"checked": true,
+"file": "words/time.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "T/Time.mp4"
+},
+"Today": {
+"checked": true,
+"file": "words/today.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Today__session105__clip009.mp4"
+},
+"Tomato": {
+"checked": true,
+"file": "words/tomato.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "T/Tomato.mp4"
+},
+"Tomorrow": {
+"checked": true,
+"file": "words/tomorrow.mp4",
+"from": "islrtc",
+"p": 0.99,
+"path": "T/Tomorrow.mp4"
+},
+"Tonight": {
+"checked": true,
+"file": "words/tonight.mp4",
+"from": "islrtc",
+"p": 0.71,
+"path": "T/Tonight.mp4"
+},
+"Tonsil": {
+"checked": true,
+"file": "words/tonsil.mp4",
+"from": "isl_connect",
+"p": 0.92,
+"path": "user001/Tonsil__session103__clip018.mp4"
+},
+"Tool": {
+"checked": true,
+"file": "words/tool.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "T/Tool.mp4"
+},
+"Toothbrush": {
+"checked": true,
+"file": "words/toothbrush.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Tootbrush__session102__clip003.mp4"
+},
+"Toothpaste": {
+"checked": true,
+"file": "words/toothpaste.mp4",
+"from": "islrtc",
+"p": 0.85,
+"path": "T/Toothpaste.mp4"
+},
+"Toothpick": {
+"checked": true,
+"file": "words/toothpick.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "T/Toothpick.mp4"
+},
+"Tortoise": {
+"checked": true,
+"file": "words/tortoise.mp4",
+"from": "islrtc",
+"p": 0.72,
+"path": "T/Tortoise.mp4"
+},
+"Touch": {
+"checked": true,
+"file": "words/touch.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "T/Touch.mp4"
+},
+"Town": {
+"checked": true,
+"file": "words/town.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "T/Town.mp4"
+},
+"Train ticket": {
+"checked": true,
+"file": "words/train-ticket.mp4",
+"from": "include",
+"p": 0.94,
+"path": "Means_of_Transportation_2of2.zip!Means_of_Transportation/16. train ticket/MVI_3132.MOV"
+},
+"Transport": {
+"checked": true,
+"file": "words/transport.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "T/Transport.mp4"
+},
+"Travel": {
+"checked": true,
+"file": "words/travel.mp4",
+"from": "islrtc",
+"p": 0.95,
+"path": "T/Travel.mp4"
+},
+"Truck": {
+"checked": true,
+"file": "words/truck.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "T/Truck_(Sign_2).mp4"
+},
+"Tuesday": {
+"checked": true,
+"file": "words/tuesday.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "T/Tuesday.mp4"
+},
+"Ugly": {
+"checked": true,
+"file": "words/ugly.mp4",
+"from": "isl_connect",
+"p": 0.95,
+"path": "user001/Ugly__session101__clip006.mp4"
+},
+"Uncle": {
+"checked": true,
+"file": "words/uncle.mp4",
+"from": "islrtc",
+"p": 0.88,
+"path": "U/Uncle.mp4"
+},
+"Under": {
+"checked": true,
+"file": "words/under.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Under__session101__clip018.mp4"
+},
+"Universe": {
+"checked": true,
+"file": "words/universe.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Universe__session123__clip017.mp4"
+},
+"University": {
+"checked": true,
+"file": "words/university.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "U/University.mp4"
+},
+"Up": {
+"checked": true,
+"file": "words/up.mp4",
+"from": "isl_connect",
+"p": 0.9,
+"path": "user001/Up__session108__clip006.mp4"
+},
+"Upset": {
+"checked": true,
+"file": "words/upset.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Upset__session116__clip021.mp4"
+},
+"Van": {
+"checked": true,
+"file": "words/van.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "V/Van.mp4"
+},
+"Vehicle": {
+"checked": true,
+"file": "words/vehicle.mp4",
+"from": "islrtc",
+"p": 0.68,
+"path": "V/Vehicle.mp4"
+},
+"Vocabulary": {
+"checked": true,
+"file": "words/vocabulary.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "V/Vocabulary.mp4"
+},
+"Wait": {
+"checked": true,
+"file": "words/wait.mp4",
+"from": "isl_connect",
+"p": 0.98,
+"path": "user001/Wait__session100__clip006.mp4"
+},
+"Waiter": {
+"checked": true,
+"file": "words/waiter.mp4",
+"from": "islrtc",
+"p": 0.51,
+"path": "W/Waiter.mp4"
+},
+"Walk": {
+"checked": true,
+"file": "words/walk.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "W/Walk.mp4"
+},
+"Wanted": {
+"checked": true,
+"file": "words/wanted.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Wanted__session103__clip009.mp4"
+},
+"War": {
+"checked": true,
+"file": "words/war.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "W/War.mp4"
+},
+"Warm": {
+"checked": true,
+"file": "words/warm.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "W/Warm.mp4"
+},
+"Wash face": {
+"checked": true,
+"file": "words/wash-face.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Washface__session105__clip002.mp4"
+},
+"Wash hands": {
+"checked": true,
+"file": "words/wash-hands.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Washhands__session104__clip029.mp4"
+},
+"Waste": {
+"checked": true,
+"file": "words/waste.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Waste__session105__clip026.mp4"
+},
+"Water": {
+"checked": true,
+"file": "words/water.mp4",
+"from": "islrtc",
+"p": 0.81,
+"path": "W/Water.mp4"
+},
+"Waterfall": {
+"checked": true,
+"file": "words/waterfall.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "W/Waterfall_(Sign_2).mp4"
+},
+"Watermelon": {
+"checked": true,
+"file": "words/watermelon.mp4",
+"from": "islrtc",
+"p": 0.76,
+"path": "W/Watermelon.mp4"
+},
+"Way": {
+"checked": true,
+"file": "words/way.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "W/Way.mp4"
+},
+"We": {
+"checked": true,
+"file": "words/we.mp4",
+"from": "islrtc",
+"p": 0.86,
+"path": "W/We.mp4"
+},
+"Weak": {
+"checked": true,
+"file": "words/weak.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "W/Weak_(Sign_2).mp4"
+},
+"Wednesday": {
+"checked": true,
+"file": "words/wednesday.mp4",
+"from": "islrtc",
+"p": 0.83,
+"path": "W/Wednesday.mp4"
+},
+"Weekly": {
+"checked": true,
+"file": "words/weekly.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "W/Weekly.mp4"
+},
+"Wet": {
+"checked": true,
+"file": "words/wet.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "W/Wet.mp4"
+},
+"What": {
+"checked": true,
+"file": "words/what.mp4",
+"from": "isl_connect",
+"p": 0.65,
+"path": "user001/What__session105__clip016.mp4"
+},
+"Where": {
+"checked": true,
+"file": "words/where.mp4",
+"from": "islrtc",
+"p": 0.98,
+"path": "W/Where.mp4"
+},
+"Which": {
+"checked": true,
+"file": "words/which.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "W/Which.mp4"
+},
+"White": {
+"checked": true,
+"file": "words/white.mp4",
+"from": "islrtc",
+"p": 0.94,
+"path": "W/White.mp4"
+},
+"Why": {
+"checked": true,
+"file": "words/why.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "W/Why_(Sign_2).mp4"
+},
+"Wide": {
+"checked": true,
+"file": "words/wide.mp4",
+"from": "isl_connect",
+"p": 0.96,
+"path": "user001/Wide__session101__clip009.mp4"
+},
+"Wife": {
+"checked": true,
+"file": "words/wife.mp4",
+"from": "islrtc",
+"p": 0.9,
+"path": "W/Wife.mp4"
+},
+"Window": {
+"checked": true,
+"file": "words/window.mp4",
+"from": "islrtc",
+"p": 0.97,
+"path": "W/Window.mp4"
+},
+"Winter": {
+"checked": true,
+"file": "words/winter.mp4",
+"from": "isl_connect",
+"p": 0.53,
+"path": "user001/Winter__session102__clip016.mp4"
+},
+"Wolf": {
+"checked": true,
+"file": "words/wolf.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "W/Wolf.mp4"
+},
+"Woman": {
+"checked": true,
+"file": "words/woman.mp4",
+"from": "isl_connect",
+"p": 0.93,
+"path": "user001/Female__session114__clip005.mp4"
+},
+"Work": {
+"checked": true,
+"file": "words/work.mp4",
+"from": "islrtc",
+"p": 0.93,
+"path": "W/Work.mp4"
+},
+"Year": {
+"checked": true,
+"file": "words/year.mp4",
+"from": "islrtc",
+"p": 0.96,
+"path": "Y/Year.mp4"
+},
+"Yes": {
+"checked": true,
+"file": "words/yes.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Yes__session105__clip014.mp4"
+},
+"Yesterday": {
+"checked": true,
+"file": "words/yesterday.mp4",
+"from": "islrtc",
+"p": 0.78,
+"path": "Y/Yesterday.mp4"
+},
+"You": {
+"checked": true,
+"file": "words/you.mp4",
+"from": "isl_connect",
+"p": 0.88,
+"path": "user001/You__session117__clip011.mp4"
+},
+"You all": {
+"checked": true,
+"file": "words/you-all.mp4",
+"from": "include",
+"p": 0.94,
+"path": "Pronouns_2of2.zip!Pronouns/46. you (plural)/MVI_0021.MOV"
+},
+"Young": {
+"checked": true,
+"file": "words/young.mp4",
+"from": "islrtc",
+"p": 0.87,
+"path": "Y/Young.mp4"
+},
+"Younger": {
+"checked": true,
+"file": "words/younger.mp4",
+"from": "islrtc",
+"p": 0.73,
+"path": "Y/Younger.mp4"
+},
+"Younger sister": {
+"checked": true,
+"file": "words/younger-sister.mp4",
+"from": "isl_connect",
+"p": 0.94,
+"path": "user001/Youngersister__session111__clip006.mp4"
+},
+"Your": {
+"checked": true,
+"file": "words/your.mp4",
+"from": "isl_connect",
+"p": 0.97,
+"path": "user001/Your__session100__clip025.mp4"
+},
+"Yourself": {
+"checked": true,
+"file": "words/yourself.mp4",
+"from": "islrtc",
+"p": 0.7,
+"path": "Y/Yourself.mp4"
+},
+"Zebra": {
+"checked": true,
+"file": "words/zebra.mp4",
+"from": "islrtc",
+"p": 0.85,
+"path": "Z/Zebra.mp4"
+},
+"Zipper": {
+"checked": true,
+"file": "words/zipper.mp4",
+"from": "islrtc",
+"p": 0.82,
+"path": "Z/Zipper.mp4"
+},
+"Zoo": {
+"checked": true,
+"file": "words/zoo.mp4",
+"from": "islrtc",
+"p": 0.84,
+"path": "Z/Zoo.mp4"
+}
+}
+}

@@ -1,6 +1,6 @@
 // Learning content for the academy. Everything here is grouping and guidance written for this site:
 // the sign lists come from model/meta.json, so only signs the model can read are ever shown.
-// There are no sign photos or handshape descriptions yet; each sign links to reference videos instead.
+// The reference videos are listed in signs.js.
 
 const list = (s) => s.split(',').map((w) => w.trim()).filter(Boolean);
 
@@ -31,12 +31,6 @@ const HELP = {
   words: 'A word sign. Keep your head, both shoulders and both hands in view, make the sign once, then lower your hands.',
 };
 export const howTo = (kind) => HELP[kind];
-
-/** Reference videos from ISLRTC and others, found by search: the same link the old practice panel used. */
-export function referenceLink(sign, kind) {
-  const what = kind === 'words' ? '' : `${kind.slice(0, -1)} `;
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(`Indian Sign Language ISLRTC ${what}${sign}`)}`;
-}
 
 /**
  * Builds the lessons from what the model knows. Signs a lesson names that the model cannot read are dropped,

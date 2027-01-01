@@ -29,7 +29,7 @@ ISL video ─► 16 frames (uniform) ─► │                                 
 
 * **Practice:** it gives you a sign to make and checks it, hands-free. Practice signs stay out of the sentence.
 
-The site is laid out as a small learning app (Home, Studio, Learn, Practice, Progress). The **Studio** is the recogniser above. **Learn** groups the signs the models know into lessons (`web/content.js`); there are no sign photos yet, so each sign links to reference videos. **Practice** has a daily challenge, a random sign, a 60-second sprint and a word-order quiz whose answers come from the same sentence rules. **Progress** is worked out from the learner's own camera attempts, kept in the browser's localStorage (`web/store.js`). The first page introduces the site and asks people to sign in or make an account (username and password), or to choose **Try as guest**, which keeps progress in that browser only; the app opens after that, `/?guest#/studio` opens it straight as a guest, and progress follows the account across devices: `web/account.js` sends their practice records to `web/api/account.js`, a Vercel Function that stores them in Postgres. Video is never sent. The function needs a `DATABASE_URL`; without one, the first page is skipped and the app is open to everyone. It makes its own tables. The models load the first time the Studio is opened.
+The site is laid out as a small learning app (Home, Studio, Text to sign, Learn, Practice, Progress). The **Studio** is the recogniser above. **Learn** groups the signs the models know into lessons (`web/content.js`); each sign opens a short video of it. **Text to sign** plays the videos for a word, a letter, a number or a sentence; words without a video are fingerspelled (`web/tosign.js`, `web/signs.js`). **Practice** has a daily challenge, a random sign, a 60-second sprint and a word-order quiz whose answers come from the same sentence rules. **Progress** is worked out from the learner's own camera attempts, kept in the browser's localStorage (`web/store.js`). The first page introduces the site and asks people to sign in or make an account (username and password), or to choose **Try as guest**, which keeps progress in that browser only; the app opens after that, `/?guest#/studio` opens it straight as a guest, and progress follows the account across devices: `web/account.js` sends their practice records to `web/api/account.js`, a Vercel Function that stores them in Postgres. Video is never sent. The function needs a `DATABASE_URL`; without one, the first page is skipped and the app is open to everyone. It makes its own tables. The models load the first time the Studio is opened.
 
 Run it locally: `python3 -m http.server -d web 8000`, then open http://localhost:8000.
 
@@ -53,6 +53,10 @@ The word model was chosen and its settings tuned on 2 validation signers, then t
 **Lighting** (120 clips, changed by software): unchanged 80%, dim 76%, yellow light 81%, very dark and noisy 65%, overexposed 49%.
 
 **Limits.** With 499 words to choose from, the original 50 words are recognised less often than by the earlier 50-word model (80% against 95% on the same 120 clips). Fast signing without pauses is not supported. Weak letters are X, O, U, M and K; Q and R fail when the tracker sees only one hand. Numbers were tested on photos, not live signing. Regional signs differ, and the model may know only one of them. Fairness across skin tones, Safari and phones has not been measured.
+
+### Reference videos
+
+`web/signs/` holds one short silent clip for every sign, cut from the project's datasets by `python -m islvit.data.reference_clips` (see the top of the file). Words come from the ISLRTC dictionary first, then ISL-Connect, then INCLUDE. Signs differ by region, so the word model checks each clip and one it reads correctly is preferred; `checked` in `signs.json` records this, with the original file of every clip. Numbers come from ISLRTC and letters, slowed down 3 times, from ISL-Fingerspelling (CC BY-NC 4.0, **non-commercial use only**), which was cut from YouTube videos; many of the letter clips show the ISH News logo, and credit for them goes to ISH News. A sign without a clip links to a search of ISLRTC's own YouTube channel.
 
 ### Rebuild
 
@@ -91,6 +95,7 @@ src/islvit/
   data/extract_frames.py  uniform sampling, MediaPipe signer crop
   data/datasets.py        frame / clip datasets, augmentation, leaky split for the leakage study
   data/isl_connect.py     real-world clips from ISL-Connect, read the way the website reads video
+  data/reference_clips.py short reference videos for the website (web/signs/)
   data/signers.py         semi-automatic signer labelling
   models/                 DeiT / CNN backbones, temporal heads, end-to-end VideoClassifier
   train_frame.py          stage 1 (AMP, checkpoint + resume, early stopping on val)

@@ -1,9 +1,10 @@
 // Home, Learn, Practice and Progress pages. Everything shown is worked out from model/meta.json,
 // content.js and the learner's own records in store.js.
-import { ACHIEVEMENTS, GLOSSES, LEVELS, dailySigns, howTo, lessonOf, referenceLink } from './content.js';
+import { ACHIEVEMENTS, GLOSSES, LEVELS, dailySigns, howTo, lessonOf } from './content.js';
 import { bars, heat, line, ring } from './charts.js';
 import { hand } from './hand.js';
 import { sentence } from './sentence.js';
+import { clip, youtube } from './signs.js';
 import * as store from './store.js';
 import { signedIn } from './account.js';
 
@@ -110,7 +111,7 @@ export function renderLearn(app, arg) {
       <button class="btn primary" type="button" data-lesson-practise="${active.id}">${icon('camera')}Practise this lesson</button></div>
     </header>
     <ul class="sign-grid ${active.kind}">${active.signs.map((s) => signCard(s, active, sum)).join('')}</ul>
-    <p class="small muted footnote">Levels are a rough guide by topic. Photos of each sign are not included yet, so each sign links to reference videos instead.</p>`;
+    <p class="small muted footnote">Levels are a rough guide by topic. Choose a sign to watch a video of it.</p>`;
 }
 
 function signCard(s, lesson, sum) {
@@ -125,27 +126,27 @@ function searchResults(app, q, sum) {
   for (const l of app.lessons) if (!l.track) for (const s of l.signs) if (s.toLowerCase().includes(q)) hits.push([s, l]);
   hits.sort((a, b) => b[0].toLowerCase().startsWith(q) - a[0].toLowerCase().startsWith(q));
   $('lesson').innerHTML = `<header class="lesson-head"><div><h2 class="lesson-title">${hits.length ? plural(hits.length, 'sign') : 'No matches'}</h2>
-    <p class="muted">${hits.length ? `Matching “${esc($('search').value.trim())}”.` : `“${esc($('search').value.trim())}” is not a sign the studio knows yet. You can fingerspell it in Letters mode.`}</p></div></header>
+    <p class="muted">${hits.length ? `Matching “${esc($('search').value.trim())}”.` : `“${esc($('search').value.trim())}” is not a sign the studio knows yet. `}</p>${hits.length ? '' : `<div class="row"><a class="btn primary" href="#/sign/${encodeURIComponent(q)}">${icon('video')}See it fingerspelled</a><a class="btn" href="${youtube(q)}" target="_blank" rel="noopener noreferrer">Search ISLRTC on YouTube</a></div>`}</div></header>
     <ul class="sign-grid">${hits.slice(0, 80).map(([s, l]) => signCard(s, l, sum)).join('')}</ul>`;
 }
 
 /** The detail sheet for one sign. */
 export function openSign(app, sign, kind) {
   const lesson = lessonOf(app.lessons, sign, kind), sum = store.summary(app.lessons), st = sum.stats.get(`${kind}:${sign}`);
-  const status = store.statusOf(sum.stats, sign, kind);
+  const status = store.statusOf(sum.stats, sign, kind), ours = clip(sign, kind);
   $('sheetBody').innerHTML = `<button class="btn icon ghost close" type="button" data-close aria-label="Close">${icon('x')}</button>
-    <div class="sheet-art"><div class="sheet-hand"></div><span class="glyph ${kind === 'words' ? 'w' : ''}">${esc(sign)}</span></div>
+    <div class="sheet-art">${ours ? `<video src="${ours.src}" autoplay loop muted playsinline controls aria-label="${esc(sign)} in Indian Sign Language"></video>` : `<div class="sheet-hand"></div><span class="glyph ${kind === 'words' ? 'w' : ''}">${esc(sign)}</span>`}</div>
     <div class="sheet-copy">
       <p class="level l${lesson?.level ?? 2}">${lesson ? `${esc(lesson.name)} · ${LEVELS[lesson.level]}` : 'Sign'}</p>
       <h2 id="sheetTitle" class="lesson-title">${esc(sign)}</h2>
       <p>${esc(howTo(kind))}</p>
       <dl class="mini"><div><dt>Status</dt><dd>${status === 'mastered' ? 'Mastered' : status === 'learning' ? 'Learning' : 'Not tried yet'}</dd></div>
         <div><dt>Correct readings</dt><dd>${st?.right ?? 0} of ${st?.tries ?? 0} tries</dd></div></dl>
-      <p class="small muted">No photo of this sign yet. Reference videos from ISLRTC and others open on YouTube.</p>
+      <p class="small muted">${ours ? `Video: ${ours.source}.${ours.checked ? '' : ' Signs differ by region, and the studio may expect another version of this one.'}` : 'We have no video of this sign yet. The button searches the official ISLRTC channel.'}</p>
       <div class="row"><button class="btn primary" type="button" data-practise-one="${esc(sign)}" data-kind="${kind}">${icon('camera')}Practise with camera</button>
-      <a class="btn" href="${referenceLink(sign, kind)}" target="_blank" rel="noopener noreferrer">${icon('video')}Watch reference videos</a></div>
+      ${ours ? '' : `<a class="btn" href="${youtube(kind === 'words' ? sign : `${KIND[kind]} ${sign}`)}" target="_blank" rel="noopener noreferrer">${icon('video')}Search ISLRTC on YouTube</a>`}</div>
     </div>`;
-  hand($('sheetBody').querySelector('.sheet-hand'));
+  const art = $('sheetBody').querySelector('.sheet-hand'); if (art) hand(art);
   const d = $('sheet'); if (!d.open) d.showModal();
 }
 

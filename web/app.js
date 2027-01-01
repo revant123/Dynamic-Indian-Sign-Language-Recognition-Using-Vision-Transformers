@@ -2,6 +2,7 @@ import { FilesetResolver, HandLandmarker, PoseLandmarker } from 'https://cdn.jsd
 import * as ort from 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs';
 import { Cutter, FEAT, HAND_FEAT, Speller, T, bodySeen, features, handFeatures, isSigning, realHands, sample, softmax, toPoints } from './core.js';
 import { sentence } from './sentence.js';
+import { clip, youtube } from './signs.js';
 
 ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
 ort.env.wasm.numThreads = 1;
@@ -120,13 +121,17 @@ function practise(w) {
   const b = document.createElement('b'); b.textContent = target;
   $('target').replaceChildren(mode === 'words' ? 'Sign this word:' : mode === 'letters' ? 'Sign this letter:' : 'Sign this number:', b); pop(b);
   $('practiceNote').textContent = stream ? '' : 'Start your camera to try it.'; $('practiceNote').className = 'note';
-  $('next').textContent = 'Another one'; $('endPractice').hidden = $('how').hidden = false;
-  $('how').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`Indian Sign Language ISLRTC ${mode === 'words' ? '' : mode.slice(0, -1) + ' '}${target}`)}`;
+  $('next').textContent = 'Another one'; $('endPractice').hidden = false;
+  const ours = clip(target, mode);                       // our own video if there is one, else a search of ISLRTC's channel
+  $('how').hidden = !!ours; $('showSign').hidden = !ours;
+  $('how').href = youtube(mode === 'words' ? target : `${mode.slice(0, -1)} ${target}`);
+  $('howVideo').hidden = true; $('showSign').textContent = 'Show me the sign';
+  if (ours) { $('howVideo').src = ours.src; $('howVideo').setAttribute('aria-label', `${target} in Indian Sign Language`); } else $('howVideo').removeAttribute('src');
   emit('isl:target', { target, kind: mode });
 }
 function endPractice() {
   target = null; score = 0; $('target').textContent = 'Get a sign to make, and see if it is read correctly.'; $('practiceNote').textContent = ''; $('practiceNote').className = 'note';
-  $('next').textContent = 'Start practising'; $('endPractice').hidden = $('how').hidden = true;
+  $('next').textContent = 'Start practising'; $('endPractice').hidden = $('how').hidden = $('showSign').hidden = $('howVideo').hidden = true; $('howVideo').pause();
   emit('isl:practice-end');
 }
 function judge(w, top = []) {
@@ -349,6 +354,10 @@ $('copy').onclick = async () => {
   const label = $('copy').lastElementChild;
   try { await navigator.clipboard.writeText($('sentence').textContent); label.textContent = 'Copied'; } catch { label.textContent = 'Could not copy'; }
   setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+};
+$('showSign').onclick = () => {
+  const v = $('howVideo'); v.hidden = !v.hidden; $('showSign').textContent = v.hidden ? 'Show me the sign' : 'Hide the video';
+  if (v.hidden) v.pause(); else v.play().catch(() => {});
 };
 $('next').onclick = () => practise();
 $('endPractice').onclick = () => { endPractice(); $('next').focus(); };

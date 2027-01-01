@@ -76,8 +76,8 @@ def signed_part(times: np.ndarray, kps: np.ndarray, t: int = 16) -> np.ndarray |
     return kps[keep[np.abs(times[keep][None] - want[:, None]).argmin(1)]]
 
 
-def read_points(path: str, rate: float = 12.0) -> np.ndarray | None:
-    """(16, 75, 3) points of the signed part of a video, or None if no raised hands were found."""
+def track(path: str, rate: float = 12.0) -> tuple[np.ndarray, np.ndarray]:
+    """Times (s) and points (N, 75, 3) of a whole video."""
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     step, i, times, kps = max(1, round(fps / rate)), 0, [], []
@@ -94,7 +94,13 @@ def read_points(path: str, rate: float = 12.0) -> np.ndarray | None:
                 kps.append(k)
         i += 1
     cap.release()
-    return signed_part(np.array(times), np.array(kps)) if kps else None
+    return np.array(times), np.array(kps)
+
+
+def read_points(path: str, rate: float = 12.0) -> np.ndarray | None:
+    """(16, 75, 3) points of the signed part of a video, or None if no raised hands were found."""
+    times, kps = track(path, rate)
+    return signed_part(times, kps) if len(kps) else None
 
 
 def fetch(rel: str, dest: Path, tries: int = 5) -> None:

@@ -114,3 +114,30 @@ def test_sentences():
     got = node(f"import {{sentence}} from '{(WEB / 'sentence.js').as_uri()}'; import fs from 'fs';"
                "console.log(JSON.stringify(JSON.parse(fs.readFileSync(0)).map(sentence)))", tokens)
     assert dict(zip(cases, got)) == cases
+
+
+@needs_node
+def test_text_becomes_signs():
+    names = json.loads((WEB / "model" / "meta.json").read_text())["words"]["names"]
+    cases = {
+        "Good morning, teacher!": "Good morning|Teacher",
+        "I am drinking water": "I|-|Drink|Water",
+        "She went to the market yesterday": "She|Go|-|-|Market|Yesterday",
+        "my t-shirt is big": "M,Y|T-shirt|-|Large",
+        "Ravi 21": "R,A,V,I|2,1",
+        "b": "B", "i": "I", "7": "7", "the": "T,H,E", "I don't swim": "I|No|Swim", "news": "N,E,W,S", "stories dancing": "S,T,O,R,I,E,S|Dance",
+        "José": "J,O,S,E", "नमस्ते": "-", "": "", "<b>hi</b>": "B,H,I|B",
+    }
+    got = node(f"import {{plan}} from '{(WEB / 'signs.js').as_uri()}'; import fs from 'fs'; const [t, w] = JSON.parse(fs.readFileSync(0));"
+               "console.log(JSON.stringify(t.map(x => plan(x, w).map(p => p.signs.map(s => s.sign).join(',') || '-').join('|'))))", [list(cases), names])
+    assert dict(zip(cases, got)) == cases
+
+
+def test_every_sign_has_its_video():
+    meta, index = (json.loads((WEB / f).read_text()) for f in ("model/meta.json", "signs/signs.json"))
+    for kind in ("words", "letters", "numbers"):
+        assert set(index[kind]) == set(meta[kind]["names"]) - {"none"}, kind
+        for sign, clip in index[kind].items():
+            assert (WEB / "signs" / clip["file"]).stat().st_size > 2000, sign
+    used = {c["file"] for kind in index.values() for c in kind.values()}
+    assert used == {str(p.relative_to(WEB / "signs")) for p in (WEB / "signs").rglob("*.mp4")}

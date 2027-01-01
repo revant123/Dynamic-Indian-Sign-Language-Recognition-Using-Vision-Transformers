@@ -6,11 +6,14 @@ import { buildLessons, dailySigns, LESSONS } from './content.js';
 import { NAMES, openSign, quizClick, quizKey, renderHome, renderLearn, renderPractice, renderProgress, startQuiz } from './pages.js';
 import * as store from './store.js';
 import { signedIn } from './account.js';
+import { signsReady } from './signs.js';
+import { renderToSign, stopSigns } from './tosign.js';
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const app = { lessons: [] };
-try { app.lessons = buildLessons(await rec.metaReady); } catch (e) {
+const app = { lessons: [], words: [] };
+await signsReady;
+try { const meta = await rec.metaReady; app.lessons = buildLessons(meta); app.words = meta.words.names; } catch (e) {
   console.error(e);
   app.lessons = LESSONS.filter((l) => l.kind !== 'words');      // letters and numbers still work without the word list
 }
@@ -27,13 +30,14 @@ theme(document.documentElement.dataset.theme || 'dark');
 $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); theme(t); };
 
 /* ---------- pages ---------- */
-const VIEWS = ['home', 'studio', 'learn', 'practice', 'progress'];
-const TITLES = { home: 'Home', studio: 'Recognition studio', learn: 'Learn', practice: 'Practice arena', progress: 'Progress' };
+const VIEWS = ['home', 'studio', 'sign', 'learn', 'practice', 'progress'];
+const TITLES = { home: 'Home', studio: 'Recognition studio', sign: 'Text to sign', learn: 'Learn', practice: 'Practice arena', progress: 'Progress' };
 let shown = null;
 const parse = () => { const [, v = '', ...rest] = location.hash.replace(/^#/, '').split('/'); return { view: VIEWS.includes(v) ? v : 'home', arg: rest.length ? decodeURIComponent(rest.join('/')) : null }; };
 
 function render(view, arg) {
   if (view === 'home') renderHome(app);
+  if (view === 'sign') renderToSign(app.words, arg);
   if (view === 'learn') renderLearn(app, arg);
   if (view === 'practice') renderPractice(app);
   if (view === 'progress') renderProgress(app);
@@ -44,6 +48,7 @@ function show() {
   if (key === shown) return;
   const from = shown?.split('/')[0];
   if (from === 'studio' && view !== 'studio') { if (run.type) finish(false); rec.endPractice(); rec.stopCamera(); }
+  if (from === 'sign' && view !== 'sign') stopSigns();
   const swap = () => {
     for (const s of document.querySelectorAll('[data-view]')) s.hidden = s.dataset.view !== view;
     for (const a of document.querySelectorAll('[data-route]')) a.removeAttribute('aria-current');
@@ -170,6 +175,8 @@ $('startSprint').onclick = () => start('sprint', document.querySelector('input[n
 $('startQuiz').onclick = startQuiz;
 $('quiz').addEventListener('click', quizClick);
 document.addEventListener('keydown', (e) => { if (parse().view === 'practice' && !e.target.closest('input, textarea')) quizKey(e); });
+$('signForm').onsubmit = (e) => { e.preventDefault(); const t = $('signText').value.trim(); go(t ? `#/sign/${encodeURIComponent(t)}` : '#/sign'); };
+$('sheet').addEventListener('close', () => $('sheet').querySelector('video')?.pause());
 $('search').oninput = () => renderLearn(app, parse().arg);
 
 show();

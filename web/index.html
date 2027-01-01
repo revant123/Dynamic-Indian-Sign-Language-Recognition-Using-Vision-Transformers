@@ -72,6 +72,7 @@
     <h2 id="insideTitle" class="title">What is inside</h2>
     <ul class="features">
       <li><svg aria-hidden="true"><use href="#i-studio"/></svg><h3>Studio</h3><p>Sign to your camera or upload a video. It reads 499 words, the letters A to Z and the numbers 0 to 9, and turns them into sentences.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-video"/></svg><h3>Text to sign</h3><p>Type a word, a letter, a number or a sentence and watch real signers show it.</p></li>
       <li><svg aria-hidden="true"><use href="#i-book"/></svg><h3>Learn</h3><p>Lessons that start with the alphabet and numbers, then move on to everyday words.</p></li>
       <li><svg aria-hidden="true"><use href="#i-target"/></svg><h3>Practice</h3><p>A daily challenge, a 60-second sprint and a quiz on word order.</p></li>
       <li><svg aria-hidden="true"><use href="#i-chart"/></svg><h3>Progress</h3><p>Your mastered signs, accuracy and daily streak, saved to your account.</p></li>
@@ -91,6 +92,7 @@
     <nav class="nav">
       <a href="#/" data-route="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
       <a href="#/studio" data-route="studio"><svg aria-hidden="true"><use href="#i-studio"/></svg><span>Studio</span></a>
+      <a href="#/sign" data-route="sign"><svg aria-hidden="true"><use href="#i-video"/></svg><span>Text<i> to sign</i></span></a>
       <a href="#/learn" data-route="learn"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Learn</span></a>
       <a href="#/practice" data-route="practice"><svg aria-hidden="true"><use href="#i-target"/></svg><span>Practice</span></a>
       <a href="#/progress" data-route="progress"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Progress</span></a>
@@ -223,8 +225,10 @@
             <div class="row">
               <button id="next" class="btn small" disabled>Start practising</button>
               <button id="endPractice" class="btn small ghost" hidden>Stop</button>
-              <a id="how" class="link" target="_blank" rel="noopener noreferrer" hidden>Find a video of it</a>
+              <button id="showSign" class="btn small ghost" type="button" hidden>Show me the sign</button>
+              <a id="how" class="link" target="_blank" rel="noopener noreferrer" hidden>Find it on ISLRTC’s YouTube</a>
             </div>
+            <video id="howVideo" class="how-video" loop muted playsinline controls hidden></video>
           </div>
         </aside>
       </div>
@@ -264,6 +268,40 @@
           <table id="scores"></table>
           <p>“Confidence” is how sure the model is about this one sign. It is not the same as overall accuracy. Some words have different signs in different parts of India, and the model may only know one of them.</p>
         </details>
+      </div>
+    </section>
+
+    <!-- ============ TEXT TO SIGN ============ -->
+    <section class="page tosign" data-view="sign" aria-labelledby="signTitle" hidden>
+      <header class="page-head">
+        <h1 id="signTitle" class="title">Text to sign</h1>
+        <p class="sub">Type a word, a letter, a number or a sentence and watch it signed. Words without a video are spelled letter by letter.</p>
+        <form class="sign-form" id="signForm">
+          <label class="sr" for="signText">Text to show in sign language</label>
+          <input id="signText" maxlength="200" autocomplete="off" placeholder="For example: Good morning teacher" enterkeyhint="go">
+          <button class="btn primary"><svg aria-hidden="true"><use href="#i-play"/></svg>Show signs</button>
+        </form>
+        <p class="small muted">Try <a href="#/sign/Hello%20friend">Hello friend</a>, <a href="#/sign/I%20drink%20water">I drink water</a>, <a href="#/sign/B">B</a>, <a href="#/sign/2027">2027</a> or <a href="#/sign/Ravi">Ravi</a>.</p>
+      </header>
+      <div class="sign-layout">
+        <div>
+          <p class="empty" id="signEmpty">The signs play here.</p>
+          <figure class="sign-player" id="signPlayer" hidden>
+            <video id="signVideo" muted playsinline></video>
+            <figcaption><b id="signNow" aria-live="polite"></b><span id="signOf"></span></figcaption>
+            <div class="row">
+              <button class="btn primary" id="signPlay" type="button"><span>Play</span></button>
+              <label>Speed <select id="signSpeed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label>
+              <label><input type="checkbox" id="signLoop"> Repeat</label>
+            </div>
+            <p class="small muted" id="signSource"></p>
+          </figure>
+        </div>
+        <div>
+          <ol class="sign-plan" id="signPlan" aria-label="What you typed, sign by sign. Choose one to play it."></ol>
+          <p class="small muted">Signs play in the order you typed. Real ISL has its own word order: time first, and the verb near the end.</p>
+          <p class="small muted">Video credits: <a href="https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded" target="_blank" rel="noopener noreferrer">ISLRTC dictionary</a>, <a href="https://huggingface.co/datasets/bsenselab/ISL-Connect-videos" target="_blank" rel="noopener noreferrer">ISL-Connect</a> and <a href="https://zenodo.org/records/4010759" target="_blank" rel="noopener noreferrer">INCLUDE</a> (both CC BY 4.0), and for letters ISH News through <a href="https://huggingface.co/datasets/kirandevraj/ISL-Fingerspelling" target="_blank" rel="noopener noreferrer">ISL-Fingerspelling</a> (CC BY-NC 4.0). Clips are shortened, resized and silent; letters are slowed down. This is a student project for non-commercial use.</p>
+        </div>
       </div>
     </section>
 
