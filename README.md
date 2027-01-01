@@ -2,6 +2,10 @@
 
 Recognises dynamic, word-level Indian Sign Language (ISL) signs from video and converts them to text. A pretrained **DeiT-Small** Vision Transformer encodes each frame. A lightweight **temporal attention head** then reads the 16 frame embeddings in order to recognise the motion that makes up a word sign. Trained and evaluated on **INCLUDE-50** (IIT Madras / AI4Bharat) on a free Colab T4.
 
+**Live demo: [isl-to-text-tan.vercel.app](https://isl-to-text-tan.vercel.app/?guest#/studio)** (opens as a guest; reads 499 words, A–Z and 0–9 from a camera or video)
+
+**Stack:** Python · PyTorch · Vision Transformer (DeiT) · MediaPipe · OpenCV · ONNX Runtime Web · JavaScript · HTML · CSS · Node.js · PostgreSQL · Vercel · pytest
+
 Final-year major project, Department of Computing Technologie, SRM Institute of Science and Technology.
 Team: Revant Shukla , Sujal Pareek · Guide: Navneet Nayan Sir 
 
@@ -18,6 +22,27 @@ ISL video ─► 16 frames (uniform) ─► │                                 
 * **Appearance stream (ViT).** Sees the hands' texture, finger detail and face. Training happens in two stages: fine-tune DeiT-Small on frames, then train a temporal head on the cached frame embeddings.
 * **Pose stream (skeleton).** 33 body and 2×21 hand landmarks per frame. Each frame becomes body-relative hand positions (where the hands are) plus wrist-relative hand shapes (what the handshape is), and a 4-layer transformer reads the sequence. It ignores background and lighting, and it runs in real time on a laptop CPU. This is the input type behind the strongest published INCLUDE results (AI4Bharat's OpenHands, and HWGAT).
 * **Fusion.** The two streams make different mistakes. Their log-probabilities are mixed with a weight `w` chosen on the validation videos only.
+
+### Results on INCLUDE-50 (50 signs, 192 test videos)
+
+| Model | Test accuracy | Videos right |
+|---|---|---|
+| DeiT-Small + temporal transformer | 93.8% | 180 of 192 |
+| Skeleton transformer | 93.8% | 180 of 192 |
+| **Both fused** (equal weight, chosen on validation videos) | **97.9%** | **188 of 192** |
+
+INCLUDE does not say who is signing, so the same person may appear in training and test videos. Expect lower accuracy on new people. The website uses skeleton models only; its results are [below](#results).
+
+### From lab videos to other recordings
+
+The lab score did not carry over. These are separately trained 50-word skeleton models, so their lab scores differ from the table above.
+
+| 50-word skeleton model | INCLUDE lab videos (192) | BridgeConn sign dictionary (46 clips) |
+|---|---|---|
+| Trained on lab videos only, first run | 90.1% | 23.9% |
+| + augmented clips and everyday videos of new signers | 91.1% | 54.3% |
+
+The dictionary test is small, so single runs vary: retraining the lab-only model five times gave 30–39% on it, not 23.9%. Over three runs each, the average rose from 38.4% to 53.6%.
 
 ## Website: words, letters, numbers and sentences
 
@@ -155,7 +180,8 @@ The browser opens at http://127.0.0.1:8000. Allow the camera and click **Start**
 - [x] INCLUDE-50 frames extracted on Kaggle (958 videos, all pose-cropped)
 - [x] Pose stream + fusion, live signer crop matching training
 - [x] One-file model bundle + one-command demo (`python -m islvit.demo`)
-- [ ] Train on Kaggle (notebook 2) and try the live demo
+- [x] Trained on Kaggle: 97.9% fused on the INCLUDE-50 test videos
+- [x] 499-word, letter and number models, live in the browser
 - [ ] Signer labelling and unseen-signer test
 - [ ] Fill in the results in `paper/`
 
